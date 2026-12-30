@@ -7,20 +7,10 @@ sources:
     title: 小米汽车官网 YU7 车型页
     url: https://www.xiaomiev.com/yu7
     retrievedAt: "2026-12-30"
-  - id: yu7-zol
-    type: other
-    title: ZOL 小米YU7 2025款参数配置
-    url: https://detail.zol.com.cn/series/2530/70154/param_10908551_0_1.html
-    retrievedAt: "2026-12-30"
-  - id: yu7-autohome
-    type: other
-    title: 汽车之家 小米YU7 上市报道（参数披露）
-    url: https://www.autohome.com.cn/news/202506/1306973.html
-    retrievedAt: "2026-12-30"
 trims:
   - id: xiaomi-yu7-2025-rwd
     name: 2025款 超长续航后驱版
-    sourceIds: [yu7-official, yu7-zol, yu7-autohome]
+    sourceIds: [yu7-official]
     specs:
       price: 25.35
       level: large
@@ -74,7 +64,7 @@ trims:
 
   - id: xiaomi-yu7-2025-pro-awd
     name: 2025款 超长续航四驱Pro版
-    sourceIds: [yu7-official, yu7-zol, yu7-autohome]
+    sourceIds: [yu7-official]
     specs:
       price: 27.99
       level: large
@@ -128,7 +118,7 @@ trims:
 
   - id: xiaomi-yu7-2025-max-awd
     name: 2025款 超长续航高性能四驱Max版
-    sourceIds: [yu7-official, yu7-zol, yu7-autohome]
+    sourceIds: [yu7-official]
     specs:
       price: 32.99
       level: large

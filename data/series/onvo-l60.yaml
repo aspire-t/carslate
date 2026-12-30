@@ -12,15 +12,10 @@ sources:
     title: 乐道官网 乐道L60 车型页
     url: https://www.onvo.cn/l60
     retrievedAt: "2026-12-30"
-  - id: l60-pcauto
-    type: other
-    title: 太平洋汽车 乐道L60 参数配置
-    url: https://price.pcauto.com.cn/sg30472/config.html
-    retrievedAt: "2026-12-30"
 trims:
   - id: onvo-l60-2026-pro-60
     name: 2026款 Pro 60kWh
-    sourceIds: [l60-official-config, l60-official, l60-pcauto]
+    sourceIds: [l60-official-config, l60-official]
     specs:
       price: 19.28
       level: midsize
@@ -76,7 +71,7 @@ trims:
 
   - id: onvo-l60-2026-maxplus-85
     name: 2026款 Max+ 85kWh
-    sourceIds: [l60-official-config, l60-official, l60-pcauto]
+    sourceIds: [l60-official-config, l60-official]
     specs:
       price: 23.18
       level: midsize
@@ -132,7 +127,7 @@ trims:
 
   - id: onvo-l60-2026-ultraplus-85
     name: 2026款 Ultra+ 85kWh
-    sourceIds: [l60-official-config, l60-official, l60-pcauto]
+    sourceIds: [l60-official-config, l60-official]
     specs:
       price: 25.18
       level: midsize

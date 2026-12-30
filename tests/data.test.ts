@@ -25,6 +25,20 @@ test('校验通过且无错误无警告', () => {
   assert.deepEqual(issues.filter((i) => i.level === 'warning'), []);
 });
 
+test('来源仅限品牌官网与工信部公告', () => {
+  for (const s of dataset.series) {
+    for (const src of s.sources) {
+      assert.ok(['official', 'miit'].includes(src.type), `${s.slug} 来源 ${src.id} 类型不合法`);
+      assert.ok(
+        !/autohome|dongchedi|zol\.com\.cn|pcauto|yiche/i.test(src.url),
+        `${s.slug} 来源 ${src.id} 使用了第三方汽车媒体`
+      );
+      assert.match(src.url, /^https?:\/\//);
+      assert.match(src.retrievedAt, /^\d{4}-\d{2}-\d{2}$/);
+    }
+  }
+});
+
 test('必填字段全部存在且类型正确', () => {
   for (const t of dataset.trims) {
     for (const f of FIELDS.filter((f) => f.required)) {

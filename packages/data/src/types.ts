@@ -2,8 +2,8 @@ export type SpecValue = number | string | boolean;
 
 export interface Source {
   id: string;
-  /** miit = 工信部公告，official = 品牌官网配置页，other = 其他公开来源 */
-  type: 'miit' | 'official' | 'other';
+  /** 数据只允许来自品牌官网或工信部公告 */
+  type: 'official' | 'miit';
   title: string;
   url: string;
   /** ISO 日期，例如 2026-12-30 */

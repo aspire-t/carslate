@@ -50,7 +50,10 @@ export function validateDataset(series: Series[]): ValidationIssue[] {
       if (!src.id) err('来源缺少 id');
       if (sourceIds.has(src.id)) err(`来源 id 重复: ${src.id}`);
       sourceIds.add(src.id);
-      if (!['miit', 'official', 'other'].includes(src.type)) err(`来源 ${src.id} type 不合法`);
+      if (!['miit', 'official'].includes(src.type)) err(`来源 ${src.id} type 不合法（只允许 official 品牌官网或 miit 工信部公告）`);
+      if (/autohome\.com\.cn|dongchedi\.com|zol\.com\.cn|pcauto\.com\.cn|yiche\.com/i.test(src.url ?? '')) {
+        err(`来源 ${src.id} 不允许使用第三方汽车媒体数据`);
+      }
       if (!src.title?.trim()) err(`来源 ${src.id} 缺少 title`);
       if (!/^https?:\/\//.test(src.url ?? '')) err(`来源 ${src.id} url 不合法`);
       if (!checkDate(src.retrievedAt ?? '')) err(`来源 ${src.id} retrievedAt 不合法: ${src.retrievedAt}`);

@@ -7,20 +7,10 @@ sources:
     title: 特斯拉中国官网 Model Y 车型页
     url: https://www.tesla.cn/modely
     retrievedAt: "2026-12-30"
-  - id: modely-autohome
-    type: other
-    title: 汽车之家 Model Y 2025款参数配置
-    url: https://www.autohome.com.cn/config/spec/72016.html
-    retrievedAt: "2026-12-30"
-  - id: modely-dcd
-    type: other
-    title: 懂车帝 Model Y 2025款参数页
-    url: https://www.dongchedi.com/auto/params-carIds-244790-244354
-    retrievedAt: "2026-12-30"
 trims:
   - id: tesla-model-y-2025-rwd
     name: 2025款 后轮驱动版
-    sourceIds: [modely-tesla, modely-autohome, modely-dcd]
+    sourceIds: [modely-tesla]
     specs:
       price: 26.35
       level: midsize
@@ -75,7 +65,7 @@ trims:
 
   - id: tesla-model-y-2025-lr-awd
     name: 2025款 改款 长续航全轮驱动版
-    sourceIds: [modely-tesla, modely-autohome, modely-dcd]
+    sourceIds: [modely-tesla]
     specs:
       price: 31.35
       level: midsize

@@ -7,15 +7,10 @@ sources:
     title: 小鹏汽车官网 2025款G6参数配置表
     url: https://www.xiaopeng.com/g6_2025/configuration.html
     retrievedAt: "2026-12-30"
-  - id: g6-autohome
-    type: other
-    title: 汽车之家 小鹏G6 2025款 625长续航Max旗舰版参数配置
-    url: https://www.autohome.com.cn/config/spec/72159.html
-    retrievedAt: "2026-12-30"
 trims:
   - id: xpeng-g6-2025-625-tech
     name: 2025款 625 长续航 Max 科技版
-    sourceIds: [g6-official, g6-autohome]
+    sourceIds: [g6-official]
     specs:
       price: 17.68
       level: midsize
@@ -70,7 +65,7 @@ trims:
 
   - id: xpeng-g6-2025-625-flagship
     name: 2025款 625 长续航 Max 旗舰版
-    sourceIds: [g6-official, g6-autohome]
+    sourceIds: [g6-official]
     specs:
       price: 18.68
       level: midsize
@@ -125,7 +120,7 @@ trims:
 
   - id: xpeng-g6-2025-725-flagship
     name: 2025款 725 超长续航 Max 旗舰版
-    sourceIds: [g6-official, g6-autohome]
+    sourceIds: [g6-official]
     specs:
       price: 19.88
       level: midsize

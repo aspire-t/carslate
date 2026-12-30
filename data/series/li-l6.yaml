@@ -7,20 +7,10 @@ sources:
     title: 理想汽车官网 理想L6 车型页
     url: https://www.lixiang.com/l6
     retrievedAt: "2026-12-30"
-  - id: l6-autohome
-    type: other
-    title: 汽车之家 理想L6 2025款 Pro 智能焕新版参数配置
-    url: https://www.autohome.com.cn/config/spec/72753.html
-    retrievedAt: "2026-12-30"
-  - id: l6-pcauto
-    type: other
-    title: 太平洋汽车 理想L6 2025款参数配置
-    url: https://price.pcauto.com.cn/m134162/config.html
-    retrievedAt: "2026-12-30"
 trims:
   - id: li-l6-2025-pro
     name: 2025款 Pro 智能焕新版
-    sourceIds: [l6-official, l6-autohome, l6-pcauto]
+    sourceIds: [l6-official]
     specs:
       price: 24.98
       level: large
@@ -75,7 +65,7 @@ trims:
 
   - id: li-l6-2025-max
     name: 2025款 Max 智能焕新版
-    sourceIds: [l6-official, l6-autohome, l6-pcauto]
+    sourceIds: [l6-official]
     specs:
       price: 27.98
       level: large

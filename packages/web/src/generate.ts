@@ -36,7 +36,6 @@ function esc(value: unknown): string {
 const SOURCE_TYPE_LABELS: Record<Source['type'], string> = {
   miit: '工信部公告',
   official: '品牌官网',
-  other: '公开来源',
 };
 
 function fieldLabel(key: string, value: unknown): string {
@@ -363,7 +362,7 @@ ${renderCompareTable(compareResult)}
 
   const body = `<section class="hero">
   <h1>${esc(series.brand)} ${esc(series.series)} 参数配置与对比</h1>
-  <p>${esc(series.brand)} ${esc(series.series)} 共 ${trims.length} 个在售配置，指导价 ${esc(priceRange)}。以下参数来自公开来源，采集日期 ${esc(updated)}。</p>
+  <p>${esc(series.brand)} ${esc(series.series)} 共 ${trims.length} 个在售配置，指导价 ${esc(priceRange)}。以下参数来自品牌官网与工信部公告，采集日期 ${esc(updated)}。</p>
   <div class="meta"><span>${trims.length} 个配置</span><span>最近采集：${esc(updated)}</span></div>
 </section>
 
