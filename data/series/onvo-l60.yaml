@@ -1,0 +1,187 @@
+brand: 乐道
+series: L60
+slug: onvo-l60
+sources:
+  - id: l60-official-config
+    type: official
+    title: 乐道官网 乐道L60 详细配置表
+    url: https://configuration.onvo.cn/alpsConfigList?carType=L60
+    retrievedAt: "2026-12-30"
+  - id: l60-official
+    type: official
+    title: 乐道官网 乐道L60 车型页
+    url: https://www.onvo.cn/l60
+    retrievedAt: "2026-12-30"
+  - id: l60-pcauto
+    type: other
+    title: 太平洋汽车 乐道L60 参数配置
+    url: https://price.pcauto.com.cn/sg30472/config.html
+    retrievedAt: "2026-12-30"
+trims:
+  - id: onvo-l60-2026-pro-60
+    name: 2026款 Pro 60kWh
+    sourceIds: [l60-official-config, l60-official, l60-pcauto]
+    specs:
+      price: 19.28
+      level: midsize
+      bodyType: suv
+      energyType: bev
+      seats: 5
+      year: 2026
+      length: 4828
+      width: 1930
+      height: 1616
+      wheelbase: 2950
+      curbWeight: 1885
+      trunkVolume: 763
+      dragCoefficient: 0.229
+      batteryCapacity: 60
+      batteryType: lfp
+      platform800v: true
+      cltcRange: 560
+      cltcConsumption: 11.9
+      motorPower: 240
+      motorTorque: 305
+      zeroTo100: 5.9
+      topSpeed: 200
+      driveType: rwd
+      fastChargeTime30to80: 25
+      v2lPower: 3.3
+      heatPump: true
+      frontSuspension: macpherson
+      rearSuspension: multilink
+      airSuspension: false
+      cdcDamping: true
+      minTurningRadius: 5.4
+      adasLevel: L2plusplus
+      adasChip: 英伟达 Orin-X
+      lidarCount: 1
+      cameraCount: 11
+      radarCount: 1
+      highwayNoa: true
+      cityNoa: true
+      screenSize: 17.2
+      hud: true
+      frontSeatHeat: true
+      frontSeatVent: true
+      frontSeatMassage: true
+      rearSeatHeat: true
+      fridge: false
+      sunroof: panoramic
+      audioBrand: ONVO SOUND
+      speakerCount: 18
+      wirelessCharging: true
+      powerTailgate: true
+      rearScreen: true
+
+  - id: onvo-l60-2026-maxplus-85
+    name: 2026款 Max+ 85kWh
+    sourceIds: [l60-official-config, l60-official, l60-pcauto]
+    specs:
+      price: 23.18
+      level: midsize
+      bodyType: suv
+      energyType: bev
+      seats: 5
+      year: 2026
+      length: 4828
+      width: 1930
+      height: 1616
+      wheelbase: 2950
+      curbWeight: 1895
+      trunkVolume: 763
+      dragCoefficient: 0.229
+      batteryCapacity: 85
+      batteryType: nmc
+      platform800v: true
+      cltcRange: 730
+      cltcConsumption: 12.1
+      motorPower: 240
+      motorTorque: 305
+      zeroTo100: 5.9
+      topSpeed: 200
+      driveType: rwd
+      fastChargeTime30to80: 25
+      v2lPower: 3.3
+      heatPump: true
+      frontSuspension: macpherson
+      rearSuspension: multilink
+      airSuspension: false
+      cdcDamping: true
+      minTurningRadius: 5.4
+      adasLevel: L2plusplus
+      adasChip: 英伟达 Orin-X
+      lidarCount: 1
+      cameraCount: 11
+      radarCount: 1
+      highwayNoa: true
+      cityNoa: true
+      screenSize: 17.2
+      hud: true
+      frontSeatHeat: true
+      frontSeatVent: true
+      frontSeatMassage: true
+      rearSeatHeat: true
+      fridge: false
+      sunroof: panoramic
+      audioBrand: ONVO SOUND
+      speakerCount: 18
+      wirelessCharging: true
+      powerTailgate: true
+      rearScreen: true
+
+  - id: onvo-l60-2026-ultraplus-85
+    name: 2026款 Ultra+ 85kWh
+    sourceIds: [l60-official-config, l60-official, l60-pcauto]
+    specs:
+      price: 25.18
+      level: midsize
+      bodyType: suv
+      energyType: bev
+      seats: 5
+      year: 2026
+      length: 4828
+      width: 1930
+      height: 1616
+      wheelbase: 2950
+      curbWeight: 1965
+      trunkVolume: 763
+      dragCoefficient: 0.229
+      batteryCapacity: 85
+      batteryType: nmc
+      platform800v: true
+      cltcRange: 700
+      cltcConsumption: 12.7
+      motorPower: 340
+      motorTorque: 440
+      zeroTo100: 4.6
+      topSpeed: 203
+      driveType: awd
+      fastChargeTime30to80: 25
+      v2lPower: 3.3
+      heatPump: true
+      frontSuspension: macpherson
+      rearSuspension: multilink
+      airSuspension: false
+      cdcDamping: true
+      minTurningRadius: 5.75
+      adasLevel: L2plusplus
+      adasChip: 英伟达 Orin-X
+      lidarCount: 1
+      cameraCount: 11
+      radarCount: 1
+      highwayNoa: true
+      cityNoa: true
+      screenSize: 17.2
+      hud: true
+      frontSeatHeat: true
+      frontSeatVent: true
+      frontSeatMassage: true
+      rearSeatHeat: true
+      fridge: false
+      sunroof: panoramic
+      audioBrand: ONVO SOUND
+      speakerCount: 18
+      wirelessCharging: true
+      powerTailgate: true
+      rearScreen: true

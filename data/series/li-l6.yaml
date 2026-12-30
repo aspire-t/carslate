@@ -1,0 +1,129 @@
+brand: 理想
+series: L6
+slug: li-l6
+sources:
+  - id: l6-official
+    type: official
+    title: 理想汽车官网 理想L6 车型页
+    url: https://www.lixiang.com/l6
+    retrievedAt: "2026-12-30"
+  - id: l6-autohome
+    type: other
+    title: 汽车之家 理想L6 2025款 Pro 智能焕新版参数配置
+    url: https://www.autohome.com.cn/config/spec/72753.html
+    retrievedAt: "2026-12-30"
+  - id: l6-pcauto
+    type: other
+    title: 太平洋汽车 理想L6 2025款参数配置
+    url: https://price.pcauto.com.cn/m134162/config.html
+    retrievedAt: "2026-12-30"
+trims:
+  - id: li-l6-2025-pro
+    name: 2025款 Pro 智能焕新版
+    sourceIds: [l6-official, l6-autohome, l6-pcauto]
+    specs:
+      price: 24.98
+      level: large
+      bodyType: suv
+      energyType: erev
+      seats: 5
+      year: 2025
+      length: 4925
+      width: 1960
+      height: 1735
+      wheelbase: 2920
+      curbWeight: 2330
+      trunkVolume: 751
+      dragCoefficient: 0.269
+      batteryCapacity: 36.8
+      batteryType: lfp
+      platform800v: false
+      cltcRange: 212
+      cltcConsumption: 21.1
+      motorPower: 300
+      motorTorque: 529
+      zeroTo100: 5.4
+      topSpeed: 180
+      driveType: awd
+      fastChargePower: 75
+      v2lPower: 3.5
+      heatPump: true
+      frontSuspension: double_wishbone
+      rearSuspension: multilink
+      airSuspension: false
+      cdcDamping: true
+      minTurningRadius: 5.9
+      adasLevel: L2
+      adasChip: 地平线征程6M
+      lidarCount: 1
+      cameraCount: 11
+      radarCount: 1
+      highwayNoa: true
+      cityNoa: false
+      screenSize: 15.7
+      hud: true
+      frontSeatHeat: true
+      frontSeatVent: true
+      frontSeatMassage: true
+      rearSeatHeat: true
+      fridge: false
+      sunroof: panoramic
+      speakerCount: 19
+      wirelessCharging: true
+      powerTailgate: true
+      rearScreen: false
+
+  - id: li-l6-2025-max
+    name: 2025款 Max 智能焕新版
+    sourceIds: [l6-official, l6-autohome, l6-pcauto]
+    specs:
+      price: 27.98
+      level: large
+      bodyType: suv
+      energyType: erev
+      seats: 5
+      year: 2025
+      length: 4925
+      width: 1960
+      height: 1735
+      wheelbase: 2920
+      curbWeight: 2345
+      trunkVolume: 751
+      dragCoefficient: 0.269
+      batteryCapacity: 36.8
+      batteryType: lfp
+      platform800v: false
+      cltcRange: 212
+      cltcConsumption: 21.1
+      motorPower: 300
+      motorTorque: 529
+      zeroTo100: 5.4
+      topSpeed: 180
+      driveType: awd
+      fastChargePower: 75
+      v2lPower: 3.5
+      heatPump: true
+      frontSuspension: double_wishbone
+      rearSuspension: multilink
+      airSuspension: false
+      cdcDamping: true
+      minTurningRadius: 5.9
+      adasLevel: L2
+      adasChip: 英伟达 Drive Thor-U
+      lidarCount: 1
+      cameraCount: 11
+      radarCount: 1
+      highwayNoa: true
+      cityNoa: true
+      screenSize: 15.7
+      hud: true
+      frontSeatHeat: true
+      frontSeatVent: true
+      frontSeatMassage: true
+      rearSeatHeat: true
+      fridge: true
+      sunroof: panoramic
+      speakerCount: 19
+      wirelessCharging: true
+      powerTailgate: true
+      rearScreen: false

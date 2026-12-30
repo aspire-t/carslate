@@ -1,0 +1,18 @@
+{
+  "name": "@carcompare/mcp",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/server.js",
+  "bin": {
+    "carcompare-mcp": "dist/server.js"
+  },
+  "scripts": {
+    "build": "node --import tsx src/build.ts"
+  },
+  "dependencies": {
+    "@carcompare/data": "*",
+    "@modelcontextprotocol/sdk": "^1.32.0",
+    "zod": "^4.0.0"
+  }
+}

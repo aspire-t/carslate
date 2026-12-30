@@ -1,0 +1,129 @@
+brand: 特斯拉
+series: Model Y
+slug: tesla-model-y
+sources:
+  - id: modely-tesla
+    type: official
+    title: 特斯拉中国官网 Model Y 车型页
+    url: https://www.tesla.cn/modely
+    retrievedAt: "2026-12-30"
+  - id: modely-autohome
+    type: other
+    title: 汽车之家 Model Y 2025款参数配置
+    url: https://www.autohome.com.cn/config/spec/72016.html
+    retrievedAt: "2026-12-30"
+  - id: modely-dcd
+    type: other
+    title: 懂车帝 Model Y 2025款参数页
+    url: https://www.dongchedi.com/auto/params-carIds-244790-244354
+    retrievedAt: "2026-12-30"
+trims:
+  - id: tesla-model-y-2025-rwd
+    name: 2025款 后轮驱动版
+    sourceIds: [modely-tesla, modely-autohome, modely-dcd]
+    specs:
+      price: 26.35
+      level: midsize
+      bodyType: suv
+      energyType: bev
+      seats: 5
+      year: 2025
+      length: 4797
+      width: 1920
+      height: 1624
+      wheelbase: 2890
+      curbWeight: 1921
+      trunkVolume: 822
+      dragCoefficient: 0.22
+      batteryCapacity: 62.5
+      batteryType: lfp
+      platform800v: false
+      cltcRange: 593
+      cltcConsumption: 11.9
+      motorPower: 220
+      motorTorque: 410
+      zeroTo100: 5.9
+      topSpeed: 201
+      driveType: rwd
+      fastChargePower: 170
+      v2lPower: 0
+      heatPump: true
+      frontSuspension: double_wishbone
+      rearSuspension: multilink
+      airSuspension: false
+      cdcDamping: false
+      minTurningRadius: 6.065
+      adasLevel: L2
+      adasChip: 特斯拉 AI4
+      lidarCount: 0
+      cameraCount: 8
+      radarCount: 0
+      highwayNoa: false
+      cityNoa: false
+      screenSize: 15.4
+      hud: false
+      frontSeatHeat: true
+      frontSeatVent: true
+      frontSeatMassage: false
+      rearSeatHeat: true
+      fridge: false
+      sunroof: panoramic
+      speakerCount: 9
+      wirelessCharging: true
+      powerTailgate: true
+      rearScreen: true
+
+  - id: tesla-model-y-2025-lr-awd
+    name: 2025款 改款 长续航全轮驱动版
+    sourceIds: [modely-tesla, modely-autohome, modely-dcd]
+    specs:
+      price: 31.35
+      level: midsize
+      bodyType: suv
+      energyType: bev
+      seats: 5
+      year: 2025
+      length: 4797
+      width: 1920
+      height: 1624
+      wheelbase: 2890
+      curbWeight: 1992
+      trunkVolume: 822
+      dragCoefficient: 0.22
+      batteryCapacity: 78.4
+      batteryType: nmc
+      platform800v: false
+      cltcRange: 750
+      cltcConsumption: 12.2
+      motorPower: 331
+      motorTorque: 559
+      zeroTo100: 4.3
+      topSpeed: 201
+      driveType: awd
+      fastChargePower: 250
+      v2lPower: 0
+      heatPump: true
+      frontSuspension: double_wishbone
+      rearSuspension: multilink
+      airSuspension: false
+      cdcDamping: false
+      minTurningRadius: 6.065
+      adasLevel: L2
+      adasChip: 特斯拉 AI4
+      lidarCount: 0
+      cameraCount: 8
+      radarCount: 0
+      highwayNoa: false
+      cityNoa: false
+      screenSize: 15.4
+      hud: false
+      frontSeatHeat: true
+      frontSeatVent: true
+      frontSeatMassage: false
+      rearSeatHeat: true
+      fridge: false
+      sunroof: panoramic
+      speakerCount: 16
+      wirelessCharging: true
+      powerTailgate: true
+      rearScreen: true

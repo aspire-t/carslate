@@ -1,0 +1,30 @@
+{
+  "name": "carcompare",
+  "private": true,
+  "version": "0.1.0",
+  "description": "15-30万新能源车对比数据层：公开对比页 + MCP/API",
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "validate": "node --import tsx packages/data/src/cli.ts validate",
+    "coverage": "node --import tsx packages/data/src/cli.ts coverage",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "build:web": "node --import tsx packages/web/src/generate.ts",
+    "build:mcp": "node --import tsx packages/mcp/src/build.ts",
+    "build": "npm run build:web && npm run build:mcp",
+    "dev:web": "node --import tsx packages/web/src/serve.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "esbuild": "^0.27.1",
+    "yaml": "^2.8.2"
+  }
+}

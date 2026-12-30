@@ -1,0 +1,182 @@
+brand: 小米汽车
+series: YU7
+slug: xiaomi-yu7
+sources:
+  - id: yu7-official
+    type: official
+    title: 小米汽车官网 YU7 车型页
+    url: https://www.xiaomiev.com/yu7
+    retrievedAt: "2026-12-30"
+  - id: yu7-zol
+    type: other
+    title: ZOL 小米YU7 2025款参数配置
+    url: https://detail.zol.com.cn/series/2530/70154/param_10908551_0_1.html
+    retrievedAt: "2026-12-30"
+  - id: yu7-autohome
+    type: other
+    title: 汽车之家 小米YU7 上市报道（参数披露）
+    url: https://www.autohome.com.cn/news/202506/1306973.html
+    retrievedAt: "2026-12-30"
+trims:
+  - id: xiaomi-yu7-2025-rwd
+    name: 2025款 超长续航后驱版
+    sourceIds: [yu7-official, yu7-zol, yu7-autohome]
+    specs:
+      price: 25.35
+      level: large
+      bodyType: suv
+      energyType: bev
+      seats: 5
+      year: 2025
+      length: 4999
+      width: 1996
+      height: 1608
+      wheelbase: 3000
+      curbWeight: 2315
+      trunkVolume: 678
+      dragCoefficient: 0.245
+      batteryCapacity: 96.3
+      batteryType: lfp
+      platform800v: true
+      cltcRange: 835
+      cltcConsumption: 13.3
+      motorPower: 235
+      motorTorque: 528
+      zeroTo100: 5.88
+      topSpeed: 240
+      driveType: rwd
+      fastChargeTime30to80: 21
+      v2lPower: 6.6
+      heatPump: true
+      frontSuspension: double_wishbone
+      rearSuspension: multilink
+      airSuspension: false
+      cdcDamping: true
+      minTurningRadius: 5.7
+      adasLevel: L2plusplus
+      adasChip: 英伟达 Drive Thor
+      lidarCount: 1
+      cameraCount: 11
+      radarCount: 1
+      highwayNoa: true
+      cityNoa: true
+      screenSize: 16.1
+      hud: true
+      frontSeatHeat: true
+      frontSeatVent: true
+      frontSeatMassage: false
+      rearSeatHeat: true
+      fridge: false
+      sunroof: panoramic
+      wirelessCharging: true
+      powerTailgate: true
+      rearScreen: false
+
+  - id: xiaomi-yu7-2025-pro-awd
+    name: 2025款 超长续航四驱Pro版
+    sourceIds: [yu7-official, yu7-zol, yu7-autohome]
+    specs:
+      price: 27.99
+      level: large
+      bodyType: suv
+      energyType: bev
+      seats: 5
+      year: 2025
+      length: 4999
+      width: 1996
+      height: 1600
+      wheelbase: 3000
+      curbWeight: 2425
+      trunkVolume: 678
+      dragCoefficient: 0.245
+      batteryCapacity: 96.3
+      batteryType: lfp
+      platform800v: true
+      cltcRange: 770
+      cltcConsumption: 14.4
+      motorPower: 365
+      motorTorque: 690
+      zeroTo100: 4.27
+      topSpeed: 240
+      driveType: awd
+      fastChargeTime30to80: 21
+      v2lPower: 6.6
+      heatPump: true
+      frontSuspension: double_wishbone
+      rearSuspension: multilink
+      airSuspension: true
+      cdcDamping: true
+      minTurningRadius: 5.7
+      adasLevel: L2plusplus
+      adasChip: 英伟达 Drive Thor
+      lidarCount: 1
+      cameraCount: 11
+      radarCount: 1
+      highwayNoa: true
+      cityNoa: true
+      screenSize: 16.1
+      hud: true
+      frontSeatHeat: true
+      frontSeatVent: true
+      frontSeatMassage: false
+      rearSeatHeat: true
+      fridge: false
+      sunroof: panoramic
+      wirelessCharging: true
+      powerTailgate: true
+      rearScreen: false
+
+  - id: xiaomi-yu7-2025-max-awd
+    name: 2025款 超长续航高性能四驱Max版
+    sourceIds: [yu7-official, yu7-zol, yu7-autohome]
+    specs:
+      price: 32.99
+      level: large
+      bodyType: suv
+      energyType: bev
+      seats: 5
+      year: 2025
+      length: 4999
+      width: 1996
+      height: 1600
+      wheelbase: 3000
+      curbWeight: 2405
+      trunkVolume: 678
+      dragCoefficient: 0.245
+      batteryCapacity: 101.7
+      batteryType: nmc
+      platform800v: true
+      cltcRange: 760
+      cltcConsumption: 14.8
+      motorPower: 508
+      motorTorque: 866
+      zeroTo100: 3.23
+      topSpeed: 253
+      driveType: awd
+      fastChargeTime30to80: 12
+      v2lPower: 6.6
+      heatPump: true
+      frontSuspension: double_wishbone
+      rearSuspension: multilink
+      airSuspension: true
+      cdcDamping: true
+      minTurningRadius: 5.7
+      adasLevel: L2plusplus
+      adasChip: 英伟达 Drive Thor
+      lidarCount: 1
+      cameraCount: 11
+      radarCount: 1
+      highwayNoa: true
+      cityNoa: true
+      screenSize: 16.1
+      hud: true
+      frontSeatHeat: true
+      frontSeatVent: true
+      frontSeatMassage: true
+      rearSeatHeat: true
+      fridge: false
+      sunroof: panoramic
+      speakerCount: 25
+      wirelessCharging: true
+      powerTailgate: true
+      rearScreen: false

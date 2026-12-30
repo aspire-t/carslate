@@ -1,0 +1,179 @@
+brand: 小鹏
+series: G6
+slug: xpeng-g6
+sources:
+  - id: g6-official
+    type: official
+    title: 小鹏汽车官网 2025款G6参数配置表
+    url: https://www.xiaopeng.com/g6_2025/configuration.html
+    retrievedAt: "2026-12-30"
+  - id: g6-autohome
+    type: other
+    title: 汽车之家 小鹏G6 2025款 625长续航Max旗舰版参数配置
+    url: https://www.autohome.com.cn/config/spec/72159.html
+    retrievedAt: "2026-12-30"
+trims:
+  - id: xpeng-g6-2025-625-tech
+    name: 2025款 625 长续航 Max 科技版
+    sourceIds: [g6-official, g6-autohome]
+    specs:
+      price: 17.68
+      level: midsize
+      bodyType: suv
+      energyType: bev
+      seats: 5
+      year: 2025
+      length: 4758
+      width: 1920
+      height: 1650
+      wheelbase: 2890
+      curbWeight: 2030
+      trunkVolume: 647
+      dragCoefficient: 0.248
+      batteryCapacity: 68.5
+      batteryType: lfp
+      platform800v: true
+      cltcRange: 625
+      cltcConsumption: 12.5
+      motorPower: 218
+      motorTorque: 450
+      zeroTo100: 6.4
+      topSpeed: 202
+      driveType: rwd
+      fastChargePower: 382
+      fastChargeTime30to80: 12
+      v2lPower: 6
+      heatPump: true
+      frontSuspension: double_wishbone
+      rearSuspension: multilink
+      airSuspension: false
+      cdcDamping: false
+      adasLevel: L2plusplus
+      adasChip: 2× 英伟达 Orin-X
+      lidarCount: 0
+      cameraCount: 11
+      radarCount: 3
+      highwayNoa: true
+      cityNoa: true
+      screenSize: 15.6
+      hud: false
+      frontSeatHeat: true
+      frontSeatVent: true
+      frontSeatMassage: false
+      rearSeatHeat: false
+      fridge: false
+      sunroof: panoramic
+      speakerCount: 13
+      wirelessCharging: true
+      powerTailgate: true
+      rearScreen: false
+
+  - id: xpeng-g6-2025-625-flagship
+    name: 2025款 625 长续航 Max 旗舰版
+    sourceIds: [g6-official, g6-autohome]
+    specs:
+      price: 18.68
+      level: midsize
+      bodyType: suv
+      energyType: bev
+      seats: 5
+      year: 2025
+      length: 4758
+      width: 1920
+      height: 1650
+      wheelbase: 2890
+      curbWeight: 2030
+      trunkVolume: 647
+      dragCoefficient: 0.248
+      batteryCapacity: 68.5
+      batteryType: lfp
+      platform800v: true
+      cltcRange: 625
+      cltcConsumption: 12.5
+      motorPower: 218
+      motorTorque: 450
+      zeroTo100: 6.4
+      topSpeed: 202
+      driveType: rwd
+      fastChargePower: 382
+      fastChargeTime30to80: 12
+      v2lPower: 6
+      heatPump: true
+      frontSuspension: double_wishbone
+      rearSuspension: multilink
+      airSuspension: false
+      cdcDamping: false
+      adasLevel: L2plusplus
+      adasChip: 2× 英伟达 Orin-X
+      lidarCount: 0
+      cameraCount: 12
+      radarCount: 3
+      highwayNoa: true
+      cityNoa: true
+      screenSize: 15.6
+      hud: false
+      frontSeatHeat: true
+      frontSeatVent: true
+      frontSeatMassage: true
+      rearSeatHeat: true
+      fridge: false
+      sunroof: panoramic
+      speakerCount: 18
+      wirelessCharging: true
+      powerTailgate: true
+      rearScreen: false
+
+  - id: xpeng-g6-2025-725-flagship
+    name: 2025款 725 超长续航 Max 旗舰版
+    sourceIds: [g6-official, g6-autohome]
+    specs:
+      price: 19.88
+      level: midsize
+      bodyType: suv
+      energyType: bev
+      seats: 5
+      year: 2025
+      length: 4758
+      width: 1920
+      height: 1650
+      wheelbase: 2890
+      curbWeight: 2116
+      trunkVolume: 647
+      dragCoefficient: 0.248
+      batteryCapacity: 80.8
+      batteryType: lfp
+      platform800v: true
+      cltcRange: 725
+      cltcConsumption: 12.8
+      motorPower: 218
+      motorTorque: 450
+      zeroTo100: 6.3
+      topSpeed: 202
+      driveType: rwd
+      fastChargePower: 451
+      fastChargeTime30to80: 12
+      v2lPower: 6
+      heatPump: true
+      frontSuspension: double_wishbone
+      rearSuspension: multilink
+      airSuspension: false
+      cdcDamping: false
+      adasLevel: L2plusplus
+      adasChip: 2× 英伟达 Orin-X
+      lidarCount: 0
+      cameraCount: 12
+      radarCount: 3
+      highwayNoa: true
+      cityNoa: true
+      screenSize: 15.6
+      hud: false
+      frontSeatHeat: true
+      frontSeatVent: true
+      frontSeatMassage: true
+      rearSeatHeat: true
+      fridge: false
+      sunroof: panoramic
+      speakerCount: 18
+      wirelessCharging: true
+      powerTailgate: true
+      rearScreen: false
