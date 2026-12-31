@@ -1,9 +1,9 @@
 {
-  "name": "@carcompare/web",
+  "name": "@carslate/web",
   "version": "0.1.0",
   "private": true,
   "type": "module",
   "dependencies": {
-    "@carcompare/data": "*"
+    "@carslate/data": "*"
   }
 }

@@ -4,8 +4,8 @@ import { fileURLToPath } from 'node:url';
 import { parse } from 'yaml';
 import type { Dataset, LoadedSeries, LoadedTrim, Series, Trim } from './types.js';
 
-export const DATA_DIR = process.env.CARCOMPARE_DATA_DIR
-  ? process.env.CARCOMPARE_DATA_DIR.replace(/\/?$/, '/')
+export const DATA_DIR = process.env.CARSLATE_DATA_DIR
+  ? process.env.CARSLATE_DATA_DIR.replace(/\/?$/, '/')
   : fileURLToPath(new URL('../../../data/', import.meta.url));
 export const SERIES_DIR = join(DATA_DIR, 'series');
 

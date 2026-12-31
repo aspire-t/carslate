@@ -18,7 +18,7 @@ import {
   type GuideFilters,
   type LoadedTrim,
   type ReviewDimension,
-} from '@carcompare/data';
+} from '@carslate/data';
 import type { AssistantToolContext, ToolDefinition } from './types.js';
 
 export const SYSTEM_PROMPT = `你是车参 CarCompare 的选车助手，帮助用户在 15–30 万新能源车里按自己的需求筛选、理解参数、对比并准备到店核对的清单。

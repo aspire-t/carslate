@@ -7,7 +7,7 @@ import {
   loadReviewDataset,
   type Dataset,
   type ReviewDataset,
-} from '@carcompare/data';
+} from '@carslate/data';
 import {
   compareTrimsTool,
   filterCarsTool,
@@ -24,14 +24,14 @@ function jsonContent(value: unknown, isError = false) {
   };
 }
 
-export function createCarCompareServer(
+export function createCarslateServer(
   dataset: Dataset = loadDataset(),
   reviews: ReviewDataset = loadReviewDataset()
 ): McpServer {
-  const siteUrl = (process.env.SITE_URL || 'https://carcompare.example').replace(/\/$/, '');
+  const siteUrl = (process.env.SITE_URL || 'https://carslate.example').replace(/\/$/, '');
   const ctx: ToolContext = { dataset, reviews, siteUrl };
 
-  const server = new McpServer({ name: 'carcompare', version: '0.1.0' });
+  const server = new McpServer({ name: 'carslate', version: '0.1.0' });
 
   server.registerTool(
     'search_cars',
@@ -131,16 +131,16 @@ export function createCarCompareServer(
 }
 
 async function main(): Promise<void> {
-  const server = createCarCompareServer();
+  const server = createCarslateServer();
   const transport = new StdioServerTransport();
   await server.connect(transport);
-  console.error('[carcompare-mcp] stdio server ready');
+  console.error('[carslate-mcp] stdio server ready');
 }
 
 const entry = process.argv[1] ? pathToFileURL(process.argv[1]).href : '';
 if (import.meta.url === entry) {
   main().catch((err) => {
-    console.error('[carcompare-mcp] fatal:', err);
+    console.error('[carslate-mcp] fatal:', err);
     process.exit(1);
   });
 }

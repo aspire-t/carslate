@@ -16,7 +16,7 @@ import {
   type ReviewerViewsResult,
   type Source,
   type SpecValue,
-} from '@carcompare/data';
+} from '@carslate/data';
 
 export const DISCLAIMER =
   '数据来自品牌官网与工信部公告等公开信息，每条参数附带来源与采集日期；仅陈述客观参数与差异，不做主观推荐。';

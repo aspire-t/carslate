@@ -3,7 +3,7 @@
  * 最多保留 SHORTLIST_MAX 个；读写异常不抛出，避免阻断页面。
  */
 
-export const SHORTLIST_KEY = 'carcompare.candidates.v1';
+export const SHORTLIST_KEY = 'carslate.candidates.v1';
 export const SHORTLIST_MAX = 4;
 
 export interface ShortlistStorage {

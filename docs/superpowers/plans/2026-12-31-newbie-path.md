@@ -265,7 +265,7 @@ git commit -m "feat(web): build only curated static comparisons and expose full 
   - `filterGuideTrims(items: CarIndexItem[], filters: GuideFilters): CarIndexItem[]`（保持原顺序，不排序）
   - `prioritizedGroups(focus?: FocusArea): FieldGroup[]`（无 focus 用基础顺序；space→body 提前，range→charging、powertrain 提前，smart→adas 提前，comfort→cabin 提前，power→powertrain 提前，其余保持原相对顺序）
 - `shortlist.ts`：
-  - `SHORTLIST_KEY = 'carcompare.candidates.v1'`；`SHORTLIST_MAX = 4`
+  - `SHORTLIST_KEY = 'carslate.candidates.v1'`；`SHORTLIST_MAX = 4`
   - `readShortlist(storage)`（去重、截断 4、异常返回 `[]`）、`addToShortlist(storage, id): { ids: string[]; result: 'added' | 'duplicate' | 'full' }`、`removeFromShortlist(storage, id)`、`clearShortlist(storage)`
   - storage 接口 `{ getItem(k: string): string | null; setItem(k: string, v: string): void }`
 - `checklist.ts`：

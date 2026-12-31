@@ -1,4 +1,4 @@
-import type { Dataset, ReviewDataset } from '@carcompare/data';
+import type { Dataset, ReviewDataset } from '@carslate/data';
 
 export interface ToolCall {
   id: string;

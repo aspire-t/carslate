@@ -2,11 +2,11 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
-import { createCarCompareServer } from '../packages/mcp/src/server';
-import { loadDataset, loadReviewDataset } from '@carcompare/data';
+import { createCarslateServer } from '../packages/mcp/src/server';
+import { loadDataset, loadReviewDataset } from '@carslate/data';
 
 async function connect() {
-  const server = createCarCompareServer(loadDataset());
+  const server = createCarslateServer(loadDataset());
   const client = new Client({ name: 'test-client', version: '0.1.0' });
   const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();
   await Promise.all([server.connect(serverTransport), client.connect(clientTransport)]);

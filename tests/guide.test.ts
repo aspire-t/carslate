@@ -9,7 +9,7 @@ import {
   type FieldGroup,
   type FocusArea,
   type GuideFilters,
-} from '@carcompare/data';
+} from '@carslate/data';
 
 function item(id: string, over: Partial<CarIndexItem> = {}): CarIndexItem {
   return {

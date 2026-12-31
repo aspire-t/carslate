@@ -12,8 +12,8 @@ import {
   FIELD_MAP,
   CORE_FIELD_KEYS,
   requiredFields,
-} from '@carcompare/data';
-import type { SpecValue } from '@carcompare/data';
+} from '@carslate/data';
+import type { SpecValue } from '@carslate/data';
 
 const dataset = loadDataset();
 

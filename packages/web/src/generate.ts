@@ -23,7 +23,7 @@ import {
   type Source,
   type Dataset,
   type SeriesReviewView,
-} from '@carcompare/data';
+} from '@carslate/data';
 import { loadPopularPairs } from './popular.js';
 import { buildReviewIndex, renderReviewerViewsSection } from './reviews.js';
 import { renderAssistantPageBody } from './assistant-page.js';
@@ -33,7 +33,7 @@ const WEB_ROOT = join(HERE, '..');
 const DIST = process.env.WEB_DIST?.trim()
   ? resolve(process.env.WEB_DIST)
   : join(WEB_ROOT, 'dist');
-const SITE_URL = (process.env.SITE_URL || 'https://carcompare.example').replace(/\/$/, '');
+const SITE_URL = (process.env.SITE_URL || 'https://carslate.example').replace(/\/$/, '');
 const CHAT_API_URL = process.env.CHAT_API_URL?.trim() || '';
 const CHAT_ENABLED = CHAT_API_URL !== '';
 const ASSISTANT_NAV_LINK = CHAT_ENABLED

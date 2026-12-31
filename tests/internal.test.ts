@@ -211,7 +211,7 @@ test('fetch-rank 响应校验：拒绝 API 错误码与缺少 data.list / data.p
 
 test('fetch-rank 失败保护：错误载荷 / 0 条记录 / 分页上限均抛错且不覆盖已有文件', async () => {
   const { run } = await loadFetchRank();
-  const dir = mkdtempSync(join(tmpdir(), 'carcompare-fetch-rank-'));
+  const dir = mkdtempSync(join(tmpdir(), 'carslate-fetch-rank-'));
   try {
     const rawPath = join(dir, 'sales-raw-2026.json');
     const original = '{"keep":"original"}\n';

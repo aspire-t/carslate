@@ -147,7 +147,7 @@ function listHtmlFiles(dir: string): string[] {
 }
 
 test('构建开关：未设置 CHAT_API_URL 时不生成助手页与任何入口', async () => {
-  const dist = mkdtempSync(join(tmpdir(), 'carcompare-web-off-'));
+  const dist = mkdtempSync(join(tmpdir(), 'carslate-web-off-'));
   try {
     await runBuild(dist, '');
     assert.equal(existsSync(join(dist, 'assistant.html')), false);
@@ -163,7 +163,7 @@ test('构建开关：未设置 CHAT_API_URL 时不生成助手页与任何入口
 });
 
 test('构建开关：设置 CHAT_API_URL 时生成助手页、入口与打包脚本且无密钥', async () => {
-  const dist = mkdtempSync(join(tmpdir(), 'carcompare-web-on-'));
+  const dist = mkdtempSync(join(tmpdir(), 'carslate-web-on-'));
   try {
     await runBuild(dist, '/api/chat');
     assert.equal(existsSync(join(dist, 'assistant.html')), true);

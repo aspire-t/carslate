@@ -2,7 +2,7 @@ import { existsSync, readFileSync, statSync } from 'node:fs';
 import http from 'node:http';
 import { extname, resolve, sep } from 'node:path';
 import { pathToFileURL, fileURLToPath } from 'node:url';
-import { loadDataset, loadReviewDataset, type Dataset, type ReviewDataset } from '@carcompare/data';
+import { loadDataset, loadReviewDataset, type Dataset, type ReviewDataset } from '@carslate/data';
 import { runAgentTurn } from './agent.js';
 import { loadSettings } from './config.js';
 import { createOpenAIClient } from './model.js';
@@ -115,7 +115,7 @@ export function createAssistantServer(opts: CreateAssistantServerOptions = {}): 
   const webDist = env.WEB_DIST?.trim()
     ? resolve(env.WEB_DIST)
     : DEFAULT_WEB_DIST;
-  const siteUrl = (env.SITE_URL || 'https://carcompare.example').replace(/\/$/, '');
+  const siteUrl = (env.SITE_URL || 'https://carslate.example').replace(/\/$/, '');
 
   const windows = new Map<string, { start: number; count: number }>();
 
@@ -306,13 +306,13 @@ async function main(): Promise<void> {
   const server = createAssistantServer();
   const port = Number(process.env.PORT) || 8787;
   server.listen(port, () => {
-    console.log(`[carcompare-assistant] listening on http://localhost:${port}`);
+    console.log(`[carslate-assistant] listening on http://localhost:${port}`);
   });
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   main().catch((err) => {
-    console.error('[carcompare-assistant] fatal:', err);
+    console.error('[carslate-assistant] fatal:', err);
     process.exit(1);
   });
 }

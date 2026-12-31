@@ -10,7 +10,7 @@ import {
   removeFromShortlist,
   type ChecklistSection,
   type ShortlistStorage,
-} from '@carcompare/data';
+} from '@carslate/data';
 
 class MemoryStorage implements ShortlistStorage {
   map = new Map<string, string>();
@@ -23,7 +23,7 @@ class MemoryStorage implements ShortlistStorage {
 }
 
 test('候选清单：常量', () => {
-  assert.equal(SHORTLIST_KEY, 'carcompare.candidates.v1');
+  assert.equal(SHORTLIST_KEY, 'carslate.candidates.v1');
   assert.equal(SHORTLIST_MAX, 4);
 });
 

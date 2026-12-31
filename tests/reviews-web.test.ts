@@ -6,7 +6,7 @@ import {
   buildSeriesReviewView,
   type ReviewDataset,
   type SeriesRef,
-} from '@carcompare/data';
+} from '@carslate/data';
 import { buildReviewIndex, renderReviewerViewsSection } from '../packages/web/src/reviews';
 
 const series: SeriesRef = { slug: 'test-car', brand: '测试品牌', series: '测试车型' };

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { FIELDS, FIELD_MAP, GLOSSARY } from '@carcompare/data';
+import { FIELDS, FIELD_MAP, GLOSSARY } from '@carslate/data';
 
 const FORBIDDEN = /推荐|最好|最优|值得|更强|更划算|必买/;
 

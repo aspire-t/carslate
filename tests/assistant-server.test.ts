@@ -214,7 +214,7 @@ test('助手服务：ALLOWED_ORIGIN 开启 CORS，OPTIONS 返回 204', async () 
 });
 
 test('助手服务：静态文件从 WEB_DIST 提供且拒绝路径穿越', async () => {
-  const root = mkdtempSync(join(tmpdir(), 'carcompare-assistant-web-'));
+  const root = mkdtempSync(join(tmpdir(), 'carslate-assistant-web-'));
   const dist = join(root, 'dist');
   mkdirSync(dist);
   writeFileSync(join(dist, 'index.html'), '<!doctype html><h1>车参助手</h1>');

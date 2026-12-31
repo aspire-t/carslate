@@ -124,9 +124,9 @@ MCP 服务通过 stdio 提供五个工具，返回 JSON 文本，均带来源/�
 ```json
 {
   "mcp": {
-    "carcompare": {
+    "carslate": {
       "type": "local",
-      "command": ["node", "/path/to/carcompare/packages/mcp/dist/server.js"],
+      "command": ["node", "/path/to/carslate/packages/mcp/dist/server.js"],
       "enabled": true
     }
   }
@@ -134,11 +134,11 @@ MCP 服务通过 stdio 提供五个工具，返回 JSON 文本，均带来源/�
 ```
 
 开发时可直接运行：`node --import tsx packages/mcp/src/server.ts`。
-通过环境变量 `CARCOMPARE_DATA_DIR` 可指定其他数据目录，`SITE_URL` 用于拼接页面链接。
+通过环境变量 `CARSLATE_DATA_DIR` 可指定其他数据目录，`SITE_URL` 用于拼接页面链接。
 
 ## 站内对话助手
 
-`packages/assistant` 是一个独立的 Node HTTP 服务，复用 `@carcompare/data` 的参数与观点查询能力，不依赖 `packages/mcp`。它只依据车参公开数据回答问题，不评分、不排名、不推荐购买哪辆；引用车评人观点时逐条注明车评人、平台、发布日期与原文链接。
+`packages/assistant` 是一个独立的 Node HTTP 服务，复用 `@carslate/data` 的参数与观点查询能力，不依赖 `packages/mcp`。它只依据车参公开数据回答问题，不评分、不排名、不推荐购买哪辆；引用车评人观点时逐条注明车评人、平台、发布日期与原文链接。
 
 启动：
 
@@ -154,7 +154,7 @@ npm run dev:assistant
 - 模型配置（三者都非空才视为已配置）：`LLM_BASE_URL`（OpenAI 兼容 `/chat/completions` 基础地址）、`LLM_API_KEY`、`LLM_MODEL`。未配置时 `GET /api/health` 返回 `configured: false`，`POST /api/chat` 返回 503
 - `PORT`：助手服务监听端口，默认 `8787`
 - `WEB_DIST`：静态站产物目录，默认 `packages/web/dist/`
-- `SITE_URL`：工具返回的页面链接所用站点地址，默认 `https://carcompare.example`
+- `SITE_URL`：工具返回的页面链接所用站点地址，默认 `https://carslate.example`
 - `ALLOWED_ORIGIN`：需要跨域调用时允许的来源；为空则不强加 CORS 响应头
 - `TRUST_PROXY=1`：信任反向代理的 `X-Forwarded-For` 作为限流客户端 IP
 - 可选限制：`MAX_BODY_BYTES`、`MAX_MESSAGES`、`MAX_MESSAGE_CHARS`、`MAX_TOOL_ROUNDS`、`REQUEST_TIMEOUT_MS`、`RATE_LIMIT_PER_MINUTE`

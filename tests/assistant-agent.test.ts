@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { loadDataset, loadReviewDataset } from '@carcompare/data';
+import { loadDataset, loadReviewDataset } from '@carslate/data';
 import { runAgentTurn } from '../packages/assistant/src/agent';
 import { createOpenAIClient } from '../packages/assistant/src/model';
 import type { AgentEvent, ChatMessage, ModelClient } from '../packages/assistant/src/types';

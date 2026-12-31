@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { loadDataset, loadReviewDataset } from '@carcompare/data';
+import { loadDataset, loadReviewDataset } from '@carslate/data';
 import { loadSettings } from '../packages/assistant/src/config';
 import { executeTool, SYSTEM_PROMPT, TOOL_DEFINITIONS } from '../packages/assistant/src/tools';
 

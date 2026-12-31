@@ -4,7 +4,7 @@ import {
   type ReviewDimension,
   type SeriesRef,
   type SeriesReviewView,
-} from '@carcompare/data';
+} from '@carslate/data';
 
 function esc(value: unknown): string {
   return String(value ?? '').replace(/[&<>"']/g, (c) => {

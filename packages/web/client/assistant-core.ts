@@ -9,7 +9,7 @@ export interface ChatEvent {
   text?: string;
 }
 
-export const STORAGE_KEY = 'carcompare.assistant.messages.v1';
+export const STORAGE_KEY = 'carslate.assistant.messages.v1';
 export const DEFAULT_MAX_MESSAGES = 20;
 
 export function isChatMessage(value: unknown): value is ChatMessage {

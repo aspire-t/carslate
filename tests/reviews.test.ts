@@ -11,7 +11,7 @@ import {
   validateReviews,
   type ReviewDataset,
   type SeriesRef,
-} from '@carcompare/data';
+} from '@carslate/data';
 
 function validReviewData(): ReviewDataset {
   return {

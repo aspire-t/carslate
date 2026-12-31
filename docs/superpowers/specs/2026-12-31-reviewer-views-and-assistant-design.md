@@ -136,14 +136,14 @@
 架构：
 
 - 新增 `packages/assistant`：Node HTTP 服务，提供 `POST /api/chat`，可选托管 `packages/web/dist` 静态文件（由 `WEB_DIST` 环境变量或默认路径决定）；`GET /api/health` 返回是否已配置模型。
-- 助手不依赖 `packages/mcp`：它直接基于 `@carcompare/data` 的纯函数包装自己的工具调用（输出形状面向模型，不需要与 MCP 输出一致）；车评人观点的查询/分组纯逻辑放在 `packages/data`，由 MCP 与助手共用；现有 MCP 工具输出保持不变。
+- 助手不依赖 `packages/mcp`：它直接基于 `@carslate/data` 的纯函数包装自己的工具调用（输出形状面向模型，不需要与 MCP 输出一致）；车评人观点的查询/分组纯逻辑放在 `packages/data`，由 MCP 与助手共用；现有 MCP 工具输出保持不变。
 - 模型配置只从服务端环境变量读取：`LLM_BASE_URL`、`LLM_API_KEY`、`LLM_MODEL`；采用 OpenAI 兼容 `/chat/completions` 与工具调用。缺任一配置时 `/api/chat` 返回 503、`/api/health` 报未启用；静态站入口的生成由构建时的 `CHAT_API_URL` 决定（见下方「页面与入口」）。
 - 对话无状态：浏览器在 `sessionStorage` 保存当前会话消息（关闭标签页即清空），每次请求把最近消息发给服务端；服务端不持久化、不记录对话内容、不设账号。
 - `POST /api/chat` 请求体 `{ messages: [{ role: 'user' | 'assistant', content: string }] }`，响应为 SSE 流（`text/event-stream`）：文本增量事件、可选工具调用状态事件、结束事件；限制消息条数与总字符数、单次请求体大小、每 IP 简单内存频率限制、模型请求超时、最多工具调用轮数（如 6 轮）。错误返回统一提示，不泄露内部信息。
 
 工具与数据复用：
 
-- 助手工具直接复用 `@carcompare/data` 的纯逻辑，与静态页/MCP 同源：`guide_candidates`（引导硬条件筛选与分组顺序）、`search_cars`、`get_trim`、`compare_trims`、`explain_parameters`（词典）、`make_checklist`（到店清单）、`get_reviewer_views`（车评人观点）。
+- 助手工具直接复用 `@carslate/data` 的纯逻辑，与静态页/MCP 同源：`guide_candidates`（引导硬条件筛选与分组顺序）、`search_cars`、`get_trim`、`compare_trims`、`explain_parameters`（词典）、`make_checklist`（到店清单）、`get_reviewer_views`（车评人观点）。
 - 工具返回 JSON 文本，附来源/日期/免责声明；不新增独立的数据副本。
 - 系统提示词固定规则（写入代码与测试）：
   1. 只依据工具返回的数据回答；未查到就明确说未收录，不编造参数、价格、观点、来源。
@@ -172,7 +172,7 @@
 - 首批内容录入仍为当前现有的 5 个样板车系 × 11 位车评人中实际存在的评测；后续 58 车系扩容按同一流程补录，不要求一次性覆盖全部车系与车评人的组合。
 - 数据层新增 review 模块与校验，不改变现有配置参数校验口径；第三方平台名称的泄漏守卫按「非目标与反目标」中收窄后的口径调整。
 - 页面/API 基于现有静态生成器追加；车系页使用现有样式体系。
-- 助手依赖现有 `@carcompare/data` 的引导、查询、对比、词典、清单函数与新增的 review 模块；不依赖 `packages/mcp`；MCP 与助手共用 `@carcompare/data` 中的 review 查询纯逻辑。
+- 助手依赖现有 `@carslate/data` 的引导、查询、对比、词典、清单函数与新增的 review 模块；不依赖 `packages/mcp`；MCP 与助手共用 `@carslate/data` 中的 review 查询纯逻辑。
 - 首批数据录入是主要人工工作量：5 个车系 × 11 位车评人中实际存在的评测，人工核对原评测、时间点和链接；无法确认或找不到的内容不录。
 
 ## 测试与验收

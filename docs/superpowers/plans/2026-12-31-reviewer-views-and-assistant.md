@@ -4,7 +4,7 @@
 
 **Goal:** 为车参增加独立的车评人观点数据层、车系页观点区块与静态 API、MCP `get_reviewer_views` 工具，以及基于同一数据层的站内对话选车助手。
 
-**Architecture:** 车评人观点放在独立的 `data/reviewers.yaml` 与 `data/reviews/<slug>.yaml`，由 `@carcompare/data` 的 review 模块加载、校验与查询；静态生成器据此生成车系页区块与 `/api/reviews/*.json`；MCP 与新的 `packages/assistant` 共用 review 查询纯逻辑；助手通过 OpenAI 兼容接口做工具调用，SSE 返回，不持久化对话。
+**Architecture:** 车评人观点放在独立的 `data/reviewers.yaml` 与 `data/reviews/<slug>.yaml`，由 `@carslate/data` 的 review 模块加载、校验与查询；静态生成器据此生成车系页区块与 `/api/reviews/*.json`；MCP 与新的 `packages/assistant` 共用 review 查询纯逻辑；助手通过 OpenAI 兼容接口做工具调用，SSE 返回，不持久化对话。
 
 **Tech Stack:** TypeScript、Node 20、`node:test`、tsx、esbuild、yaml、Node 内置 `http`/`fetch`。
 
@@ -237,7 +237,7 @@ git commit -m "feat(web): render reviewer views and review APIs"
 **Interfaces:**
 - `tools.ts`：`ToolContext` 增加 `reviews: ReviewDataset`；新增
   `getReviewerViewsTool(ctx: ToolContext, args: { series: string; dimension?: ReviewDimension }): ReviewerViewsResult`：调用 `findReviewerViews(ctx.reviews, ctx.dataset.series.map(s => ({ slug: s.slug, brand: s.brand, series: s.series })), args.series, args.dimension)`。
-- `server.ts`：`createCarCompareServer(dataset: Dataset = loadDataset(), reviews: ReviewDataset = loadReviewDataset()): McpServer`；`ctx` 带 `reviews`；注册工具 `get_reviewer_views`，inputSchema `series: z.string()`、`dimension: z.enum(['space','range','smart','comfort','power','other']).optional()`；描述说明只返回车评人观点转述与出处、不汇总评分或推荐；handler 返回 `jsonContent(getReviewerViewsTool(ctx, args))`。现有四个工具输出不变。
+- `server.ts`：`createCarslateServer(dataset: Dataset = loadDataset(), reviews: ReviewDataset = loadReviewDataset()): McpServer`；`ctx` 带 `reviews`；注册工具 `get_reviewer_views`，inputSchema `series: z.string()`、`dimension: z.enum(['space','range','smart','comfort','power','other']).optional()`；描述说明只返回车评人观点转述与出处、不汇总评分或推荐；handler 返回 `jsonContent(getReviewerViewsTool(ctx, args))`。现有四个工具输出不变。
 
 - [ ] **Step 1: 写失败测试**
 
@@ -295,7 +295,7 @@ git commit -m "feat(mcp): add get_reviewer_views tool"
 - Test: `tests/assistant-tools.test.ts`
 
 **Interfaces:**
-- `packages/assistant/package.json`：`{ "name": "@carcompare/assistant", "version": "0.1.0", "private": true, "type": "module", "dependencies": { "@carcompare/data": "*" } }`
+- `packages/assistant/package.json`：`{ "name": "@carslate/assistant", "version": "0.1.0", "private": true, "type": "module", "dependencies": { "@carslate/data": "*" } }`
 - `types.ts`：
   - `ChatMessage { role: 'system' | 'user' | 'assistant' | 'tool'; content: string | null; tool_calls?: ToolCall[]; tool_call_id?: string }`
   - `ToolCall { id: string; type: 'function'; function: { name: string; arguments: string } }`
@@ -318,7 +318,7 @@ git commit -m "feat(mcp): add get_reviewer_views tool"
     - `explain_parameters`: `keys?` string[], `query?` string
     - `make_checklist`: `trimId` string
     - `get_reviewer_views`: `series` string, `dimension?` (`space|range|smart|comfort|power|other`)
-  - `executeTool(name: string, args: Record<string, unknown>, ctx: AssistantToolContext): string`：返回 JSON 字符串；未知工具返回 `{"error":"未知工具: ..."}`；参数不合法返回 `{"error":"..."}`；不抛异常。各工具复用 `@carcompare/data` 的 `buildIndex`、`filterCars`、`filterGuideTrims`、`prioritizedGroups`、`compareTrims`、`formatValue`、`FIELD_MAP`、`GLOSSARY`、`buildChecklist`、`findReviewerViews`。`guide_candidates` 返回 `{ total, candidates, prioritizedGroups }`（candidate 含 id/brand/series/name/priceWan/energyType/bodyType/seats/cltcRange/coverage/page）；`search_cars` 返回 `{ query, total, returned, cars }`；`get_trim` 返回规格（label/display/raw/unit）、coverage、sources、page；`compare_trims` 默认只保留 `row.differs === true` 的行，不输出 `best`/`facts`；`explain_parameters` 返回匹配的 `{ key, label, definition, measurement, impact }`；`make_checklist` 返回 `{ trim, sections }`；`get_reviewer_views` 返回 `findReviewerViews` 结果。所有结果 JSON 不含评分/排名字段。
+  - `executeTool(name: string, args: Record<string, unknown>, ctx: AssistantToolContext): string`：返回 JSON 字符串；未知工具返回 `{"error":"未知工具: ..."}`；参数不合法返回 `{"error":"..."}`；不抛异常。各工具复用 `@carslate/data` 的 `buildIndex`、`filterCars`、`filterGuideTrims`、`prioritizedGroups`、`compareTrims`、`formatValue`、`FIELD_MAP`、`GLOSSARY`、`buildChecklist`、`findReviewerViews`。`guide_candidates` 返回 `{ total, candidates, prioritizedGroups }`（candidate 含 id/brand/series/name/priceWan/energyType/bodyType/seats/cltcRange/coverage/page）；`search_cars` 返回 `{ query, total, returned, cars }`；`get_trim` 返回规格（label/display/raw/unit）、coverage、sources、page；`compare_trims` 默认只保留 `row.differs === true` 的行，不输出 `best`/`facts`；`explain_parameters` 返回匹配的 `{ key, label, definition, measurement, impact }`；`make_checklist` 返回 `{ trim, sections }`；`get_reviewer_views` 返回 `findReviewerViews` 结果。所有结果 JSON 不含评分/排名字段。
 
 - [ ] **Step 1: 写失败测试**
 
@@ -344,7 +344,7 @@ Expected: FAIL。
 
 - [ ] **Step 2: 实现配置与工具**
 
-创建 `packages/assistant/package.json` 和上述源文件；运行 `npm install` 让 workspace 链接 `@carcompare/assistant`（不改功能代码）。按 Interfaces 实现；系统提示词与工具描述用中文，明确不得代替用户下结论。
+创建 `packages/assistant/package.json` 和上述源文件；运行 `npm install` 让 workspace 链接 `@carslate/assistant`（不改功能代码）。按 Interfaces 实现；系统提示词与工具描述用中文，明确不得代替用户下结论。
 
 - [ ] **Step 3: 运行测试与类型检查**
 
@@ -480,7 +480,7 @@ git commit -m "feat(assistant): add HTTP chat server with SSE and safeguards"
 - `assistant-page.ts`：
   - `assistantHealthUrl(chatApiUrl: string): string`：用 `new URL(chatApiUrl, 'http://placeholder.invalid')` 解析；若 pathname 以 `/chat` 结尾则把最后一段换成 `health`（保留相对/绝对形式，例如 `/api/chat` → `/api/health`、`https://a.com/api/chat` → `https://a.com/api/health`）；否则返回同源 `/api/health`（相对形式的路径保持相对）。
   - `renderAssistantPageBody(chatApiUrl: string): string`：返回页面主体 HTML（不含 `<html>`/layout），包含：标题「问车参」、说明「回答由 AI 基于车参公开数据生成，请以页面参数、来源与车评人原评测为准」、`<div id="assistant-app" data-chat-url="${esc(chatApiUrl)}" data-health-url="${esc(assistantHealthUrl(chatApiUrl))}">`、消息区 `#assistant-messages`、快捷提问按钮（`data-prompt`：按预算筛候选、对比两款配置、车评人怎么看空间）、表单 `#assistant-form`（textarea/发送/停止/清空）、状态区 `#assistant-status`；无模型密钥或内联脚本；HTML 转义。
-- `packages/web/client/assistant.ts`：浏览器脚本（打包为 IIFE）。读取 app 的 `data-chat-url`/`data-health-url`；启动时 `fetch(healthUrl)`，`configured === false` 时禁用输入并显示「助手暂不可用」；`sessionStorage` 键 `carcompare.assistant.messages.v1` 保存 user/assistant 消息（try/catch 容错，清空按钮清除）；提交时把历史 + 新消息 POST 到 chat URL，按 SSE 解析 `data: ` 行 JSON：`status` 更新状态文案、`delta` 追加助手消息文本、`error` 显示错误、`done` 结束；支持停止（AbortController）、失败重试提示；渲染用 DOM `textContent`，不用 `innerHTML` 插入用户/模型文本；只发送 user/assistant 消息。
+- `packages/web/client/assistant.ts`：浏览器脚本（打包为 IIFE）。读取 app 的 `data-chat-url`/`data-health-url`；启动时 `fetch(healthUrl)`，`configured === false` 时禁用输入并显示「助手暂不可用」；`sessionStorage` 键 `carslate.assistant.messages.v1` 保存 user/assistant 消息（try/catch 容错，清空按钮清除）；提交时把历史 + 新消息 POST 到 chat URL，按 SSE 解析 `data: ` 行 JSON：`status` 更新状态文案、`delta` 追加助手消息文本、`error` 显示错误、`done` 结束；支持停止（AbortController）、失败重试提示；渲染用 DOM `textContent`，不用 `innerHTML` 插入用户/模型文本；只发送 user/assistant 消息。
 - `generate.ts`：
   - 读取 `const CHAT_API_URL = process.env.CHAT_API_URL?.trim() || ''` 与 `const CHAT_ENABLED = CHAT_API_URL !== ''`。
   - `layout` 的导航在 `CHAT_ENABLED` 时增加 `<a href="/assistant.html">问车参</a>`；`renderGuidePage` 在 `CHAT_ENABLED` 时加一个指向 `/assistant.html` 的入口；`renderSeriesPage` 在 `CHAT_ENABLED` 时在 hero 区域加「问车参」入口。
