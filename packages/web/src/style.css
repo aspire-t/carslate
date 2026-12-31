@@ -115,6 +115,22 @@ h3.group-title { font-size: 15px; margin: 0; padding: 10px 12px; background: #f1
 .trim-card dt { color: var(--muted); }
 .trim-card dd { margin: 0; }
 
+.glossary-nav { margin: 4px 0 8px; }
+.glossary-entry, .glossary-group, .glossary-list [id] { scroll-margin-top: 68px; }
+.glossary-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+.glossary-entry {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+.glossary-entry:target, .glossary-group:target { border-color: var(--accent); }
+.glossary-entry h3 { margin: 0 0 8px; font-size: 15px; }
+.glossary-entry dl { margin: 0; font-size: 13px; line-height: 1.7; }
+.glossary-entry dt { color: var(--muted); font-size: 12px; margin-top: 6px; }
+.glossary-entry dt:first-child { margin-top: 0; }
+.glossary-entry dd { margin: 0; }
+
 .pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
 .pill { font-size: 13px; border: 1px solid var(--border); background: var(--surface); border-radius: 999px; padding: 4px 12px; }
 .pill:hover { border-color: var(--accent); text-decoration: none; }
@@ -127,4 +143,7 @@ footer.site .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-conte
   .count { margin-left: 0; padding-bottom: 0; }
   th, td { padding: 8px 8px; }
   body { font-size: 14px; }
+  .glossary-list { grid-template-columns: 1fr; }
+  .glossary-entry { padding: 12px 14px; }
+  .glossary-entry dl { font-size: 14px; }
 }

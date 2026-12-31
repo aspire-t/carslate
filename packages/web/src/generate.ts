@@ -9,6 +9,10 @@ import {
   validateDataset,
   formatValue,
   FIELD_MAP,
+  FIELDS,
+  GROUP_LABELS,
+  GLOSSARY,
+  type FieldGroup,
   type CompareResult,
   type LoadedSeries,
   type LoadedTrim,
@@ -42,6 +46,10 @@ function fieldLabel(key: string, value: unknown): string {
   const field = FIELD_MAP.get(key);
   if (!field) return value === null || value === undefined ? '—' : String(value);
   return formatValue(field, value as never);
+}
+
+function fieldLink(key: string, text: string): string {
+  return `<a href="/dictionary.html#field-${esc(key)}">${esc(text)}</a>`;
 }
 
 function latestDate(sources: Source[]): string {
@@ -86,6 +94,7 @@ ${opts.headExtra ?? ''}
       <a href="/#series">按车系浏览</a>
       <a href="/#trims">全部配置</a>
       <a href="/#popular">热门对比</a>
+      <a href="/dictionary.html">参数解读</a>
       <a href="/api/cars.json">数据 API</a>
     </nav>
   </div>
@@ -138,7 +147,7 @@ function renderCompareTable(result: CompareResult, opts: { linkSeries?: boolean 
           const cells = row.cells
             .map((c) => `<td class="${isNum ? 'num' : ''}">${esc(c.display)}</td>`)
             .join('');
-          return `<tr data-differs="${row.differs ? 1 : 0}"><td>${esc(row.label)}${row.unit ? `（${esc(row.unit)}）` : ''}</td>${cells}</tr>`;
+          return `<tr data-differs="${row.differs ? 1 : 0}"><td>${fieldLink(row.key, row.label)}${row.unit ? `（${esc(row.unit)}）` : ''}</td>${cells}</tr>`;
         })
         .join('\n');
       return `<tbody>
@@ -310,15 +319,15 @@ function renderSeriesPage(series: LoadedSeries, dataset: Dataset): string {
   const cards = trims
     .map((t) => {
       const items: Array<[string, string]> = [
-        ['指导价', fieldLabel('price', t.specs.price)],
-        ['CLTC 纯电续航', fieldLabel('cltcRange', t.specs.cltcRange)],
-        ['电池容量', fieldLabel('batteryCapacity', t.specs.batteryCapacity)],
-        ['电机功率', fieldLabel('motorPower', t.specs.motorPower)],
-        ['0-100km/h', fieldLabel('zeroTo100', t.specs.zeroTo100)],
-        ['驱动形式', fieldLabel('driveType', t.specs.driveType)],
+        ['price', fieldLabel('price', t.specs.price)],
+        ['cltcRange', fieldLabel('cltcRange', t.specs.cltcRange)],
+        ['batteryCapacity', fieldLabel('batteryCapacity', t.specs.batteryCapacity)],
+        ['motorPower', fieldLabel('motorPower', t.specs.motorPower)],
+        ['zeroTo100', fieldLabel('zeroTo100', t.specs.zeroTo100)],
+        ['driveType', fieldLabel('driveType', t.specs.driveType)],
       ];
       const dl = items
-        .map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`)
+        .map(([k, v]) => `<dt>${fieldLink(k, FIELD_MAP.get(k)?.label ?? k)}</dt><dd>${esc(v)}</dd>`)
         .join('');
       return `<div class="trim-card" id="trim-${esc(t.id)}">
   <h3>${esc(t.name)}</h3>
@@ -494,6 +503,61 @@ ${renderCompareTable(result, { linkSeries: true })}
   });
 }
 
+function renderDictionaryPage(): string {
+  const groupOrder: FieldGroup[] = [];
+  for (const f of FIELDS) {
+    if (!groupOrder.includes(f.group)) groupOrder.push(f.group);
+  }
+
+  const navLinks = groupOrder
+    .map((g) => `<a class="pill" href="#group-${esc(g)}">${esc(GROUP_LABELS[g])}</a>`)
+    .join('');
+
+  const sections = groupOrder
+    .map((g) => {
+      const fields = FIELDS.filter((f) => f.group === g);
+      const entries = fields
+        .map((f) => {
+          const entry = GLOSSARY[f.key];
+          const unitLine = f.unit ? `<dt>单位</dt><dd>${esc(f.unit)}</dd>` : '';
+          return `<article class="glossary-entry" id="field-${esc(f.key)}">
+  <h3>${esc(entry?.label ?? f.label)}</h3>
+  <dl>
+    <dt>定义</dt><dd>${esc(entry?.definition ?? '')}</dd>
+    ${unitLine}
+    <dt>测量口径</dt><dd>${esc(entry?.measurement ?? '')}</dd>
+    <dt>对用车的影响</dt><dd>${esc(entry?.impact ?? '')}</dd>
+  </dl>
+</article>`;
+        })
+        .join('\n');
+      return `<section class="glossary-group" id="group-${esc(g)}">
+  <h2 class="section-title">${esc(GROUP_LABELS[g])}</h2>
+  <div class="glossary-list">
+${entries}
+  </div>
+</section>`;
+    })
+    .join('\n');
+
+  const body = `<section class="hero">
+  <h1>参数解读词典</h1>
+  <p>逐个说明车参对比字段的定义、单位与测量口径，以及它影响哪些用车体验。只陈述事实，不做优劣评价与购买判断。</p>
+  <div class="meta"><span>共 ${FIELDS.length} 个字段 · ${groupOrder.length} 个分组</span></div>
+</section>
+
+<nav class="pills glossary-nav">${navLinks}</nav>
+
+${sections}`;
+
+  return layout({
+    title: '参数解读词典',
+    description: '新能源车参数解读：逐项说明价格、续航、电池、动力、补能、底盘、智驾与座舱字段的定义、测量口径与用车影响。',
+    path: '/dictionary.html',
+    body,
+  });
+}
+
 function writeFile(path: string, content: string): void {
   mkdirSync(dirname(path), { recursive: true });
   writeFileSync(path, content, 'utf8');
@@ -516,6 +580,9 @@ async function main(): Promise<void> {
 
   // 首页
   writeFile(join(DIST, 'index.html'), renderIndexPage(dataset));
+
+  // 参数解读词典页
+  writeFile(join(DIST, 'dictionary.html'), renderDictionaryPage());
 
   // 车系页
   for (const s of dataset.series) {
@@ -587,6 +654,7 @@ async function main(): Promise<void> {
   // sitemap 与 robots
   const urls = [
     '/',
+    '/dictionary.html',
     ...dataset.series.map((s) => `/series/${s.slug}.html`),
     ...(() => {
       const list: string[] = [];

@@ -12,6 +12,7 @@ export {
   type CompareTrim,
 } from './compare.js';
 export { buildIndex, filterCars, type CarIndexItem, type CarFilter } from './query.js';
+export { GLOSSARY, type GlossaryEntry } from './glossary.js';
 
 import type { Dataset, LoadedSeries, LoadedTrim } from './types.js';
 
