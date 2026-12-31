@@ -1,6 +1,14 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import {
+  existsSync,
+  mkdtempSync,
+  readFileSync,
+  readdirSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
+import { tmpdir } from 'node:os';
 import { extname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -115,4 +123,134 @@ test('公开产物 packages/web/dist 不含 internal/ 或内部销量/媒体标�
   };
   walk(dist, '');
   assert.deepEqual(leaks, [], `公开产物发现内部数据/来源泄漏: ${leaks.join('; ')}`);
+});
+
+interface FetchRankModule {
+  assertRankPayload: (payload: unknown) => { list: unknown[]; paging: Record<string, unknown> };
+  run: (options?: Record<string, unknown>) => Promise<Record<string, unknown[]>>;
+}
+
+async function loadFetchRank(): Promise<FetchRankModule> {
+  // @ts-ignore 内部 .mjs 工具脚本没有类型声明
+  return (await import('../internal/sales/fetch-rank.mjs')) as FetchRankModule;
+}
+
+function jsonResponse(payload: unknown): unknown {
+  return { ok: true, status: 200, json: async () => payload };
+}
+
+function rankResponse(records: unknown[], hasMore: boolean): unknown {
+  return jsonResponse({
+    status: 0,
+    message: 'success',
+    data: {
+      list: records,
+      paging: { count: records.length, has_more: hasMore, offset: 0, total: 0 },
+    },
+  });
+}
+
+function fakeMonthRecords(energyType: number): Array<Record<string, unknown>> {
+  return [
+    {
+      series_id: energyType,
+      series_name: `测试${energyType}`,
+      brand_name: '测试',
+      count: 100 + energyType,
+      min_price: 20,
+      max_price: 25,
+    },
+  ];
+}
+
+test('fetch-rank 响应校验：拒绝 API 错误码与缺少 data.list / data.paging 的载荷', async () => {
+  const { assertRankPayload } = await loadFetchRank();
+  assert.doesNotThrow(() =>
+    assertRankPayload({ status: 0, message: 'success', data: { list: [], paging: { has_more: false } } })
+  );
+  assert.throws(() => assertRankPayload(null), /JSON 对象/);
+  assert.throws(
+    () => assertRankPayload({ status: 4001, message: '风控拦截', data: { list: [], paging: {} } }),
+    /错误码/
+  );
+  assert.throws(() => assertRankPayload({ status: 0, data: { paging: {} } }), /data\.list/);
+  assert.throws(() => assertRankPayload({ status: 0, data: { list: [] } }), /data\.paging/);
+});
+
+test('fetch-rank 失败保护：错误载荷 / 0 条记录 / 分页上限均抛错且不覆盖已有文件', async () => {
+  const { run } = await loadFetchRank();
+  const dir = mkdtempSync(join(tmpdir(), 'carcompare-fetch-rank-'));
+  try {
+    const rawPath = join(dir, 'sales-raw-2026.json');
+    const original = '{"keep":"original"}\n';
+
+    // 1) HTTP 200 但返回 API 错误码
+    writeFileSync(rawPath, original);
+    await assert.rejects(
+      run({
+        rawPath,
+        months: ['202601'],
+        attempts: 1,
+        log: () => {},
+        fetchImpl: async () => jsonResponse({ status: 4001, message: '风控拦截' }),
+      }),
+      /错误码/
+    );
+    assert.equal(readFileSync(rawPath, 'utf8'), original);
+
+    // 2) 某个能源类型返回 0 条记录
+    writeFileSync(rawPath, original);
+    await assert.rejects(
+      run({
+        rawPath,
+        months: ['202601'],
+        attempts: 1,
+        log: () => {},
+        fetchImpl: async (url: string) => {
+          const energy = Number(new URL(url).searchParams.get('new_energy_type'));
+          return rankResponse(energy === 2 ? [] : fakeMonthRecords(energy), false);
+        },
+      }),
+      /0 条记录/
+    );
+    assert.equal(readFileSync(rawPath, 'utf8'), original);
+
+    // 3) 达到分页上限（has_more 始终为 true）
+    writeFileSync(rawPath, original);
+    await assert.rejects(
+      run({
+        rawPath,
+        months: ['202601'],
+        attempts: 1,
+        maxPages: 2,
+        log: () => {},
+        fetchImpl: async (url: string) => {
+          const energy = Number(new URL(url).searchParams.get('new_energy_type'));
+          return rankResponse(fakeMonthRecords(energy), true);
+        },
+      }),
+      /分页上限/
+    );
+    assert.equal(readFileSync(rawPath, 'utf8'), original);
+
+    // 4) 全部月份成功后才原子覆盖，且不残留临时文件
+    await run({
+      rawPath,
+      months: ['202601', '202602'],
+      attempts: 1,
+      log: () => {},
+      fetchImpl: async (url: string) => {
+        const u = new URL(url);
+        const energy = Number(u.searchParams.get('new_energy_type'));
+        return rankResponse(fakeMonthRecords(energy), false);
+      },
+    });
+    const written = JSON.parse(readFileSync(rawPath, 'utf8')) as Record<string, unknown[]>;
+    assert.deepEqual(Object.keys(written), ['202601', '202602']);
+    assert.equal(written['202601'].length, 4);
+    assert.equal(written['202602'].length, 4);
+    assert.equal(readdirSync(dir).filter((name) => name.endsWith('.tmp')).length, 0);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });

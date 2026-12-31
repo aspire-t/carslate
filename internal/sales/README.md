@@ -14,7 +14,7 @@
 | 文件 | 说明 |
 | --- | --- |
 | `sales-raw-2026.json` | 2026-01..2026-11 每月懂车帝新能源排行原始记录：`new_energy_type=1..4` 分页抓取后按 `series_id` 合并去重（同一车系保留单月最高 `count`，并标注 `energyType`）。 |
-| `fetch-rank.mjs` | 重新抓取原始数据并覆盖 `sales-raw-2026.json`。 |
+| `fetch-rank.mjs` | 重新抓取原始数据；校验响应（HTTP 状态、API 错误码、`data.list`/`data.paging`），某月某能源类型 0 条记录或达到分页上限即抛错退出；全部月份成功后才通过临时文件 rename 覆盖 `sales-raw-2026.json`，失败保留原文件。 |
 | `analyze.mjs` | 从 `sales-raw-2026.json` 计算 58 个车系并集与分层标记，写入 `top20-series-2026.json`。 |
 | `top20-series-2026.json` | 选品清单（58 个车系），按清单顺序供 `data/series/` 分批录入使用。 |
 
