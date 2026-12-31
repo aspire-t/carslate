@@ -1,6 +1,14 @@
 import { filterCars, type CarFilter, type CarIndexItem } from '../../data/src/query';
 import { FIELD_MAP } from '../../data/src/fields';
 import { formatValue } from '../../data/src/compare';
+import {
+  addToShortlist,
+  SHORTLIST_MAX,
+  type ShortlistStorage,
+} from '../../data/src/shortlist';
+import { bootGuidePage } from './guide-page';
+import { bootShortlistPage } from './shortlist-page';
+import { bootLocalComparePage } from './local-compare-page';
 
 function el<T extends HTMLElement>(id: string): T | null {
   return document.getElementById(id) as T | null;
@@ -94,5 +102,46 @@ function bootCompare(): void {
   apply();
 }
 
+function getStorage(): ShortlistStorage | null {
+  try {
+    return window.localStorage;
+  } catch {
+    return null;
+  }
+}
+
+function bootAddCandidate(): void {
+  document.addEventListener('click', (event) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    const button = target.closest('button.add-candidate');
+    if (!(button instanceof HTMLButtonElement)) return;
+    const id = button.dataset.trimId;
+    if (!id) return;
+
+    const control = button.closest('.candidate-control');
+    const msg = control?.querySelector<HTMLElement>('.candidate-msg') ?? null;
+    const storage = getStorage();
+    if (!storage) {
+      if (msg) msg.textContent = '浏览器未允许使用本地存储，无法保存候选';
+      return;
+    }
+
+    const outcome = addToShortlist(storage, id);
+    if (!msg) return;
+    if (outcome.result === 'added') {
+      msg.textContent = `已加入候选清单（${outcome.ids.length}/${SHORTLIST_MAX}）`;
+    } else if (outcome.result === 'duplicate') {
+      msg.textContent = '该配置已在候选清单中';
+    } else {
+      msg.textContent = `候选清单已满（最多 ${SHORTLIST_MAX} 个），请先到「我的候选」移除`;
+    }
+  });
+}
+
 bootIndex();
 bootCompare();
+bootAddCandidate();
+bootGuidePage();
+bootShortlistPage(getStorage());
+bootLocalComparePage(getStorage());

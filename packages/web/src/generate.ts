@@ -84,6 +84,7 @@ function layout(opts: {
   jsonLd?: unknown[];
   scripts?: string[];
   headExtra?: string;
+  noindex?: boolean;
 }): string {
   const fullTitle = opts.title.includes('车参') ? opts.title : `${opts.title} - 车参 CarCompare`;
   const canonical = `${SITE_URL}${opts.path}`;
@@ -91,6 +92,7 @@ function layout(opts: {
     .map((item) => `<script type="application/ld+json">${JSON.stringify(item).replace(/</g, '\\u003c')}</script>`)
     .join('\n');
   const scripts = (opts.scripts ?? []).map((src) => `<script src="${src}" defer></script>`).join('\n');
+  const robots = opts.noindex ? '<meta name="robots" content="noindex">\n' : '';
   return `<!doctype html>
 <html lang="zh-CN">
 <head>
@@ -98,7 +100,7 @@ function layout(opts: {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(fullTitle)}</title>
 <meta name="description" content="${esc(opts.description)}">
-<link rel="canonical" href="${esc(canonical)}">
+${robots}<link rel="canonical" href="${esc(canonical)}">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d6b57'/%3E%3Ctext x='16' y='22' font-size='17' text-anchor='middle' fill='white' font-family='sans-serif'%3E车%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="/assets/style.css">
 ${ld}
@@ -115,6 +117,7 @@ ${opts.headExtra ?? ''}
       <a href="/#popular">热门对比</a>
       <a href="/guide.html">新手选车</a>
       <a href="/shortlist.html">我的候选</a>
+      <a href="/compare/local.html">本地对比</a>
       <a href="/dictionary.html">参数解读</a>
       <a href="/api/cars.json">数据 API</a>
     </nav>
@@ -343,6 +346,10 @@ function renderSeriesPage(series: LoadedSeries, dataset: Dataset, popularPairs: 
   <h3>${esc(t.name)}</h3>
   <div class="price">${esc(fieldLabel('price', t.specs.price))}</div>
   <dl>${dl}</dl>
+  <div class="candidate-control">
+    <button class="add-candidate" type="button" data-trim-id="${esc(t.id)}">加入候选</button>
+    <span class="candidate-msg" role="status"></span>
+  </div>
 </div>`;
     })
     .join('\n');
@@ -574,6 +581,138 @@ ${sections}`;
   });
 }
 
+function renderGuidePage(): string {
+  const body = `<section class="hero">
+  <h1>新手选车</h1>
+  <p>按预算、车身类型、能源类型、座位数等硬条件筛选公开参数，只列出符合条件的配置，不排序、不打分。选择「在意的参数分组」只会调整结果页的参数分组展示顺序，不影响筛选结果。</p>
+  <div class="meta">
+    <a class="pill" href="/dictionary.html">看不懂参数？查看参数解读词典</a>
+    <a class="pill" href="/shortlist.html">查看我的候选</a>
+  </div>
+</section>
+
+<form id="guide-form" class="panel guide-form" novalidate>
+  <div class="filters guide-filters">
+    <label class="field">预算区间（必选）
+      <select id="g-budget" name="budget">
+        <option value="">请选择</option>
+        <option value="15-20">15–20 万元</option>
+        <option value="20-25">20–25 万元</option>
+        <option value="25-30">25–30 万元</option>
+      </select>
+    </label>
+    <label class="field">车身类型
+      <select id="g-body" name="body">
+        <option value="">不限</option>
+        <option value="suv">SUV</option>
+        <option value="sedan">轿车</option>
+        <option value="mpv">MPV</option>
+      </select>
+    </label>
+    <label class="field">能源类型
+      <select id="g-energy" name="energy">
+        <option value="">不限</option>
+        <option value="bev">纯电</option>
+        <option value="phev">插电混动</option>
+        <option value="erev">增程式</option>
+      </select>
+    </label>
+    <label class="field">座位数
+      <select id="g-seats" name="seats">
+        <option value="">不限</option>
+        <option value="5">5 座</option>
+        <option value="6">6 座</option>
+        <option value="7">7 座</option>
+      </select>
+    </label>
+    <label class="field">在意的参数分组（只调整分组顺序）
+      <select id="g-focus" name="focus">
+        <option value="">不限（基础顺序）</option>
+        <option value="space">空间</option>
+        <option value="range">续航与补能</option>
+        <option value="smart">智能驾驶</option>
+        <option value="comfort">座舱与舒适</option>
+        <option value="power">动力</option>
+      </select>
+    </label>
+  </div>
+  <p class="muted guide-hint">预算按指导价筛选：15–20 万元含 15 万不含 20 万，20–25 万元含 20 万不含 25 万，25–30 万元含 25 万与 30 万。选择条件后网址会自动更新，可复制分享。</p>
+  <noscript><p class="muted">需要启用 JavaScript 才能使用引导筛选。</p></noscript>
+</form>
+
+<section id="guide-results" class="guide-results">
+  <p class="muted">请选择预算区间后查看符合条件的配置。</p>
+</section>`;
+
+  return layout({
+    title: '新手选车',
+    description: '按预算、车身、能源与座位等硬条件筛选 15–30 万新能源车配置，不排序、不打分，并可按在意项调整参数分组展示顺序。',
+    path: '/guide.html',
+    body,
+    scripts: ['/assets/app.js'],
+  });
+}
+
+function renderShortlistPage(): string {
+  const body = `<section class="hero">
+  <h1>我的候选清单</h1>
+  <p>候选只保存在当前浏览器本地，不上传服务器，也不需要账号；最多保存 4 个配置。可随时移除，或在下方查看每个候选的到店确认清单并打印。</p>
+  <div class="meta">
+    <a class="pill" href="/guide.html">去新手选车</a>
+  </div>
+</section>
+
+<div class="shortlist-actions no-print">
+  <a id="shortlist-compare" class="button" href="/compare/local.html" aria-disabled="true">并排对比所选配置</a>
+  <span id="shortlist-compare-hint" class="muted" role="status">至少选择 2 个配置后可并排对比。</span>
+  <button id="print-checklist" class="button secondary" type="button">打印到店确认清单</button>
+</div>
+<p id="shortlist-notice" class="muted" role="status"></p>
+
+<section id="shortlist-list" class="shortlist-list">
+  <p class="muted">正在读取本地候选清单…</p>
+</section>
+<noscript><p class="muted">需要启用 JavaScript 才能读取本地候选清单。</p></noscript>`;
+
+  return layout({
+    title: '我的候选清单',
+    description: '浏览器本地保存的候选配置，并排对比并生成了到店确认清单，可打印。',
+    path: '/shortlist.html',
+    body,
+    scripts: ['/assets/app.js'],
+    noindex: true,
+  });
+}
+
+function renderLocalComparePage(): string {
+  const body = `<section class="hero">
+  <h1>本地对比</h1>
+  <p>并排对比 2–4 个所选配置的公开参数，只并列数值与差异，不标注优劣；缺失的参数显示“—”。点击参数名可查看参数解读词典。</p>
+  <div class="meta">
+    <a class="pill" href="/shortlist.html">返回我的候选</a>
+    <span class="muted">最多同时对比 4 个配置</span>
+  </div>
+</section>
+
+<p id="local-compare-status" class="panel local-compare-status" role="status">正在读取对比配置…</p>
+<div id="local-compare-wrap" hidden>
+  <div class="local-compare-toolbar no-print">
+    <label class="toggle"><input type="checkbox" id="diff-only"> 仅看差异项</label>
+  </div>
+  <div id="local-compare-table" class="panel table-wrap"></div>
+</div>
+<noscript><p class="muted">需要启用 JavaScript 才能渲染本地对比。</p></noscript>`;
+
+  return layout({
+    title: '本地对比',
+    description: '在浏览器本地并排对比 2–4 个所选配置的公开参数与差异，不标注优劣。',
+    path: '/compare/local.html',
+    body,
+    scripts: ['/assets/app.js'],
+    noindex: true,
+  });
+}
+
 function writeFile(path: string, content: string): void {
   mkdirSync(dirname(path), { recursive: true });
   writeFileSync(path, content, 'utf8');
@@ -601,6 +740,11 @@ async function main(): Promise<void> {
 
   // 参数解读词典页
   writeFile(join(DIST, 'dictionary.html'), renderDictionaryPage());
+
+  // 引导、候选清单与本地对比壳页
+  writeFile(join(DIST, 'guide.html'), renderGuidePage());
+  writeFile(join(DIST, 'shortlist.html'), renderShortlistPage());
+  writeFile(join(DIST, 'compare', 'local.html'), renderLocalComparePage());
 
   // 车系页
   for (const s of dataset.series) {
@@ -686,6 +830,7 @@ async function main(): Promise<void> {
   // sitemap 与 robots（对比页只列精选静态页）
   const urls = [
     '/',
+    '/guide.html',
     '/dictionary.html',
     ...dataset.series.map((s) => `/series/${s.slug}.html`),
     ...popularPairs.map(({ slug }) => `/compare/${slug}.html`),
