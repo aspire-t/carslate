@@ -1,0 +1,12 @@
+{
+  "pairs": [
+    ["xiaomi-yu7-2025-rwd", "tesla-model-y-2025-rwd"],
+    ["xiaomi-yu7-2025-rwd", "li-l6-2025-pro"],
+    ["xiaomi-yu7-2025-pro-awd", "li-l6-2025-max"],
+    ["li-l6-2025-pro", "tesla-model-y-2025-rwd"],
+    ["li-l6-2025-max", "tesla-model-y-2025-rwd"],
+    ["onvo-l60-2026-pro-60", "xpeng-g6-2025-625-tech"],
+    ["onvo-l60-2026-maxplus-85", "xiaomi-yu7-2025-rwd"],
+    ["onvo-l60-2026-maxplus-85", "xpeng-g6-2025-725-flagship"]
+  ]
+}

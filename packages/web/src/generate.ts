@@ -12,6 +12,7 @@ import {
   FIELDS,
   GROUP_LABELS,
   GLOSSARY,
+  DATA_DIR,
   type FieldGroup,
   type CompareResult,
   type LoadedSeries,
@@ -19,11 +20,29 @@ import {
   type Source,
   type Dataset,
 } from '@carcompare/data';
+import { loadPopularPairs } from './popular.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const WEB_ROOT = join(HERE, '..');
 const DIST = join(WEB_ROOT, 'dist');
 const SITE_URL = (process.env.SITE_URL || 'https://carcompare.example').replace(/\/$/, '');
+
+interface PopularPair {
+  a: LoadedTrim;
+  b: LoadedTrim;
+  /** 对比页与对比 API 的公共路径段：<a>-vs-<b> */
+  slug: string;
+}
+
+function resolvePopularPairs(dataset: Dataset): PopularPair[] {
+  const trimById = new Map(dataset.trims.map((t) => [t.id, t]));
+  const pairs = loadPopularPairs(join(DATA_DIR, 'popular-compares.json'), new Set(trimById.keys()));
+  return pairs.map(([a, b]) => ({
+    a: trimById.get(a)!,
+    b: trimById.get(b)!,
+    slug: `${a}-vs-${b}`,
+  }));
+}
 
 function esc(value: unknown): string {
   return String(value ?? '').replace(/[&<>"']/g, (c) => {
@@ -94,6 +113,8 @@ ${opts.headExtra ?? ''}
       <a href="/#series">按车系浏览</a>
       <a href="/#trims">全部配置</a>
       <a href="/#popular">热门对比</a>
+      <a href="/guide.html">新手选车</a>
+      <a href="/shortlist.html">我的候选</a>
       <a href="/dictionary.html">参数解读</a>
       <a href="/api/cars.json">数据 API</a>
     </nav>
@@ -165,7 +186,7 @@ ${groups}
 </div>`;
 }
 
-function renderIndexPage(dataset: Dataset): string {
+function renderIndexPage(dataset: Dataset, popularPairs: PopularPair[]): string {
   const index = buildIndex(dataset);
   const allSources = dataset.series.flatMap((s) => s.sources);
   const updated = latestDate(allSources);
@@ -203,21 +224,10 @@ function renderIndexPage(dataset: Dataset): string {
     })
     .join('\n');
 
-  const cheapestTrims = dataset.series.map((s) =>
-    [...s.trims].sort((a, b) => Number(a.specs.price ?? 0) - Number(b.specs.price ?? 0))[0]
-  );
-  const popular: Array<[LoadedTrim, LoadedTrim]> = [];
-  for (let i = 0; i < cheapestTrims.length; i++) {
-    for (let j = i + 1; j < cheapestTrims.length; j++) {
-      const a = dataset.trims.find((t) => t.id === cheapestTrims[i].id)!;
-      const b = dataset.trims.find((t) => t.id === cheapestTrims[j].id)!;
-      popular.push([a, b]);
-    }
-  }
-  const popularPills = popular
+  const popularPills = popularPairs
     .map(
-      ([a, b]) =>
-        `<a class="pill" href="/compare/${esc(a.id)}-vs-${esc(b.id)}.html">${esc(a.brand)} ${esc(a.series)} vs ${esc(b.brand)} ${esc(b.series)}</a>`
+      ({ a, b, slug }) =>
+        `<a class="pill" href="/compare/${esc(slug)}.html">${esc(a.brand)} ${esc(a.series)} ${esc(a.name)} vs ${esc(b.brand)} ${esc(b.series)} ${esc(b.name)}</a>`
     )
     .join('');
 
@@ -306,7 +316,7 @@ ${rows}
   });
 }
 
-function renderSeriesPage(series: LoadedSeries, dataset: Dataset): string {
+function renderSeriesPage(series: LoadedSeries, dataset: Dataset, popularPairs: PopularPair[]): string {
   const trims = series.trims.map((t) => dataset.trims.find((d) => d.id === t.id)!);
   const prices = trims
     .map((t) => t.specs.price)
@@ -337,19 +347,25 @@ function renderSeriesPage(series: LoadedSeries, dataset: Dataset): string {
     })
     .join('\n');
 
-  // 与其他车系入门配置的对比入口
-  const thisCheapest = [...trims].sort(
-    (a, b) => Number(a.specs.price ?? 0) - Number(b.specs.price ?? 0)
-  )[0];
-  const otherLinks = dataset.series
-    .filter((s) => s.slug !== series.slug)
-    .map((s) => {
-      const otherCheapest = [...s.trims].sort(
-        (a, b) => Number(a.specs.price ?? 0) - Number(b.specs.price ?? 0)
-      )[0];
-      return `<a class="pill" href="/compare/${esc(thisCheapest.id)}-vs-${esc(otherCheapest.id)}.html">对比 ${esc(s.brand)} ${esc(s.series)}</a>`;
+  // 与其他车系的精选对比入口（仅指向实际生成的静态对比页）
+  const otherLinks = popularPairs
+    .map(({ a, b, slug }) => {
+      if (a.seriesSlug === series.slug && b.seriesSlug !== series.slug) {
+        return `<a class="pill" href="/compare/${esc(slug)}.html">对比 ${esc(b.brand)} ${esc(b.series)} ${esc(b.name)}</a>`;
+      }
+      if (b.seriesSlug === series.slug && a.seriesSlug !== series.slug) {
+        return `<a class="pill" href="/compare/${esc(slug)}.html">对比 ${esc(a.brand)} ${esc(a.series)} ${esc(a.name)}</a>`;
+      }
+      return '';
     })
+    .filter(Boolean)
     .join('');
+  const otherSeriesSection = otherLinks
+    ? `<h2 class="section-title">对比其他车系</h2>
+<div class="pills">${otherLinks}</div>
+
+`
+    : '';
 
   const inSeriesCompare = compareResult
     ? `<h2 class="section-title" id="compare">${esc(series.brand)} ${esc(series.series)} 配置对比</h2>
@@ -376,10 +392,7 @@ ${renderCompareTable(compareResult)}
 ${cards}
 </div>
 
-<h2 class="section-title">对比其他车系</h2>
-<div class="pills">${otherLinks}</div>
-
-${inSeriesCompare}
+${otherSeriesSection}${inSeriesCompare}
 
 <h2 class="section-title">参数来源</h2>
 <section class="panel sources">
@@ -428,24 +441,30 @@ ${inSeriesCompare}
   });
 }
 
-function renderComparePage(a: LoadedTrim, b: LoadedTrim, result: CompareResult, allTrims: LoadedTrim[]): string {
+function renderComparePage(
+  a: LoadedTrim,
+  b: LoadedTrim,
+  result: CompareResult,
+  popularPairs: PopularPair[]
+): string {
   const sources = `${renderSources(a)}${renderSources(b)}`;
 
-  const allIds = allTrims.map((t) => t.id);
-  const related: LoadedTrim[] = [];
-  for (const id of allIds) {
-    if (id === a.id || id === b.id) continue;
-    related.push(allTrims.find((t) => t.id === id)!);
-    if (related.length >= 4) break;
-  }
-  const relatedPills = related
-    .map((t) => {
-      const [x, y] = [a, t].sort((p, q) => allTrims.indexOf(p) - allTrims.indexOf(q));
-      const [p, q] = [b, t].sort((m, n) => allTrims.indexOf(m) - allTrims.indexOf(n));
-      return `<a class="pill" href="/compare/${esc(x.id)}-vs-${esc(y.id)}.html">${esc(t.series)} vs ${esc(a.series)}</a>
-<a class="pill" href="/compare/${esc(p.id)}-vs-${esc(q.id)}.html">${esc(t.series)} vs ${esc(b.series)}</a>`;
+  const currentSlug = `${a.id}-vs-${b.id}`;
+  const relatedPills = popularPairs
+    .filter(({ slug }) => slug !== currentSlug)
+    .map(({ a: pai, b: pbi, slug }) => {
+      if (pai.id !== a.id && pai.id !== b.id && pbi.id !== a.id && pbi.id !== b.id) return '';
+      const other = pai.id === a.id || pai.id === b.id ? pbi : pai;
+      return `<a class="pill" href="/compare/${esc(slug)}.html">对比 ${esc(other.brand)} ${esc(other.series)} ${esc(other.name)}</a>`;
     })
+    .filter(Boolean)
     .join('');
+  const relatedSection = relatedPills
+    ? `<h2 class="section-title">扩展对比</h2>
+<div class="pills">${relatedPills}</div>
+
+`
+    : '';
 
   const body = `<section class="hero">
   <p class="muted"><a href="/series/${esc(a.seriesSlug)}.html">${esc(a.brand)} ${esc(a.series)}</a> 对比 <a href="/series/${esc(b.seriesSlug)}.html">${esc(b.brand)} ${esc(b.series)}</a></p>
@@ -458,10 +477,7 @@ function renderComparePage(a: LoadedTrim, b: LoadedTrim, result: CompareResult, 
 ${renderCompareTable(result, { linkSeries: true })}
 </div>
 
-<h2 class="section-title">扩展对比</h2>
-<div class="pills">${relatedPills}</div>
-
-<h2 class="section-title">数据来源</h2>
+${relatedSection}<h2 class="section-title">数据来源</h2>
 <section class="panel sources">
   ${sources}
 </section>`;
@@ -575,53 +591,63 @@ async function main(): Promise<void> {
     process.exit(1);
   }
 
+  const popularPairs = resolvePopularPairs(dataset);
+
   rmSync(DIST, { recursive: true, force: true });
   mkdirSync(join(DIST, 'assets'), { recursive: true });
 
   // 首页
-  writeFile(join(DIST, 'index.html'), renderIndexPage(dataset));
+  writeFile(join(DIST, 'index.html'), renderIndexPage(dataset, popularPairs));
 
   // 参数解读词典页
   writeFile(join(DIST, 'dictionary.html'), renderDictionaryPage());
 
   // 车系页
   for (const s of dataset.series) {
-    writeFile(join(DIST, 'series', `${s.slug}.html`), renderSeriesPage(s, dataset));
+    writeFile(join(DIST, 'series', `${s.slug}.html`), renderSeriesPage(s, dataset, popularPairs));
     writeFile(
       join(DIST, 'api', 'series', `${s.slug}.json`),
-      JSON.stringify({ slug: s.slug, brand: s.brand, series: s.series, sources: s.sources, trims: s.trims }, null, 2)
+      JSON.stringify(
+        {
+          slug: s.slug,
+          brand: s.brand,
+          series: s.series,
+          coverage: s.coverage,
+          sources: s.sources,
+          trims: s.trims,
+        },
+        null,
+        2
+      )
     );
   }
 
-  // 对比页：所有配置两两组合
+  // 精选对比页：只生成 data/popular-compares.json 中列出的对
   const trims = dataset.trims;
+  const generatedAt = new Date().toISOString().slice(0, 10);
   let compareCount = 0;
-  for (let i = 0; i < trims.length; i++) {
-    for (let j = i + 1; j < trims.length; j++) {
-      const a = trims[i];
-      const b = trims[j];
-      const result = compareTrims([a, b]);
-      const pair = `${a.id}-vs-${b.id}`;
-      writeFile(join(DIST, 'compare', `${pair}.html`), renderComparePage(a, b, result, trims));
-      const sources: Record<string, Source[]> = {};
-      for (const t of [a, b]) {
-        sources[t.id] = t.sources.filter((s) => t.sourceIds.includes(s.id));
-      }
-      writeFile(
-        join(DIST, 'api', 'compare', `${pair}.json`),
-        JSON.stringify(
-          {
-            pair: [a.id, b.id],
-            generatedAt: new Date().toISOString().slice(0, 10),
-            ...result,
-            sources,
-          },
-          null,
-          2
-        )
-      );
-      compareCount++;
+  for (const { a, b, slug } of popularPairs) {
+    const result = compareTrims([a, b]);
+    writeFile(join(DIST, 'compare', `${slug}.html`), renderComparePage(a, b, result, popularPairs));
+    const sources: Record<string, Source[]> = {};
+    for (const t of [a, b]) {
+      sources[t.id] = t.sources.filter((s) => t.sourceIds.includes(s.id));
     }
+    writeFile(
+      join(DIST, 'api', 'compare', `${slug}.json`),
+      JSON.stringify(
+        {
+          pair: [a.id, b.id],
+          generatedAt,
+          trims: result.trims,
+          sections: result.sections,
+          sources,
+        },
+        null,
+        2
+      )
+    );
+    compareCount++;
   }
 
   // 静态 API
@@ -629,13 +655,19 @@ async function main(): Promise<void> {
     join(DIST, 'api', 'cars.json'),
     JSON.stringify(
       {
-        generatedAt: new Date().toISOString().slice(0, 10),
+        generatedAt,
         count: trims.length,
         cars: buildIndex(dataset),
       },
       null,
       2
     )
+  );
+
+  // 全量配置 API：供浏览器本地筛选、候选清单与本地对比使用
+  writeFile(
+    join(DIST, 'api', 'trims.json'),
+    JSON.stringify({ generatedAt, trims }, null, 2)
   );
 
   // 资源
@@ -651,20 +683,12 @@ async function main(): Promise<void> {
     logLevel: 'warning',
   });
 
-  // sitemap 与 robots
+  // sitemap 与 robots（对比页只列精选静态页）
   const urls = [
     '/',
     '/dictionary.html',
     ...dataset.series.map((s) => `/series/${s.slug}.html`),
-    ...(() => {
-      const list: string[] = [];
-      for (let i = 0; i < trims.length; i++) {
-        for (let j = i + 1; j < trims.length; j++) {
-          list.push(`/compare/${trims[i].id}-vs-${trims[j].id}.html`);
-        }
-      }
-      return list;
-    })(),
+    ...popularPairs.map(({ slug }) => `/compare/${slug}.html`),
   ];
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
