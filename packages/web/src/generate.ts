@@ -26,11 +26,17 @@ import {
 } from '@carcompare/data';
 import { loadPopularPairs } from './popular.js';
 import { buildReviewIndex, renderReviewerViewsSection } from './reviews.js';
+import { renderAssistantPageBody } from './assistant-page.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const WEB_ROOT = join(HERE, '..');
 const DIST = join(WEB_ROOT, 'dist');
 const SITE_URL = (process.env.SITE_URL || 'https://carcompare.example').replace(/\/$/, '');
+const CHAT_API_URL = process.env.CHAT_API_URL?.trim() || '';
+const CHAT_ENABLED = CHAT_API_URL !== '';
+const ASSISTANT_NAV_LINK = CHAT_ENABLED
+  ? `      <a href="/assistant.html">问车参</a>\n`
+  : '';
 
 interface PopularPair {
   a: LoadedTrim;
@@ -124,7 +130,7 @@ ${opts.headExtra ?? ''}
       <a href="/shortlist.html">我的候选</a>
       <a href="/compare/local.html">本地对比</a>
       <a href="/dictionary.html">参数解读</a>
-      <a href="/api/cars.json">数据 API</a>
+${ASSISTANT_NAV_LINK}      <a href="/api/cars.json">数据 API</a>
     </nav>
   </div>
 </header>
@@ -403,11 +409,14 @@ ${renderCompareTable(compareResult)}
   const reviewMetaLink = reviewSection
     ? `<a href="#reviewer-views">车评人怎么看</a>`
     : '';
+  const assistantMetaLink = CHAT_ENABLED
+    ? `<a class="pill" href="/assistant.html">问车参助手</a>`
+    : '';
 
   const body = `<section class="hero">
   <h1>${esc(series.brand)} ${esc(series.series)} 参数配置与对比</h1>
   <p>${esc(series.brand)} ${esc(series.series)} 共 ${trims.length} 个在售配置，指导价 ${esc(priceRange)}。以下参数来自品牌官网与工信部公告，采集日期 ${esc(updated)}。</p>
-  <div class="meta"><span>${trims.length} 个配置</span><span>最近采集：${esc(updated)}</span>${reviewMetaLink}</div>
+  <div class="meta"><span>${trims.length} 个配置</span><span>最近采集：${esc(updated)}</span>${reviewMetaLink}${assistantMetaLink}</div>
 </section>
 
 <div class="trim-cards">
@@ -602,7 +611,7 @@ function renderGuidePage(): string {
   <p>按预算、车身类型、能源类型、座位数等硬条件筛选公开参数，只列出符合条件的配置，不排序、不打分。选择「在意的参数分组」只会调整结果页的参数分组展示顺序，不影响筛选结果。</p>
   <div class="meta">
     <a class="pill" href="/dictionary.html">看不懂参数？查看参数解读词典</a>
-    <a class="pill" href="/shortlist.html">查看我的候选</a>
+    <a class="pill" href="/shortlist.html">查看我的候选</a>${CHAT_ENABLED ? '\n    <a class="pill" href="/assistant.html">问车参：让助手按条件帮你筛选</a>' : ''}
   </div>
 </section>
 
@@ -772,6 +781,20 @@ async function main(): Promise<void> {
   writeFile(join(DIST, 'shortlist.html'), renderShortlistPage());
   writeFile(join(DIST, 'compare', 'local.html'), renderLocalComparePage());
 
+  // 站内对话助手页：仅在构建时设置 CHAT_API_URL 才生成
+  if (CHAT_ENABLED) {
+    writeFile(
+      join(DIST, 'assistant.html'),
+      layout({
+        title: '问车参',
+        description: '基于车参公开参数与车评人观点出处的选车对话助手，不评分、不排名、不推荐购买哪辆。',
+        path: '/assistant.html',
+        body: renderAssistantPageBody(CHAT_API_URL),
+        scripts: ['/assets/assistant.js'],
+      })
+    );
+  }
+
   // 车系页
   for (const s of dataset.series) {
     const seriesRef = { slug: s.slug, brand: s.brand, series: s.series };
@@ -874,6 +897,18 @@ async function main(): Promise<void> {
     outfile: join(DIST, 'assets', 'app.js'),
     logLevel: 'warning',
   });
+  if (CHAT_ENABLED) {
+    await build({
+      entryPoints: [join(WEB_ROOT, 'client', 'assistant.ts')],
+      bundle: true,
+      format: 'iife',
+      platform: 'browser',
+      target: ['es2020'],
+      minify: true,
+      outfile: join(DIST, 'assets', 'assistant.js'),
+      logLevel: 'warning',
+    });
+  }
 
   // sitemap 与 robots（对比页只列精选静态页）
   const urls = [

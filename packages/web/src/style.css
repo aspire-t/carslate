@@ -275,3 +275,73 @@ footer.site .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-conte
 @media (max-width: 640px) {
   .review-cards { grid-template-columns: 1fr; }
 }
+
+/* 站内对话助手 */
+.assistant-hero p { max-width: 760px; }
+.assistant-panel { padding: 18px 20px; }
+#assistant-app { display: flex; flex-direction: column; gap: 14px; }
+.assistant-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 120px;
+  max-height: 62vh;
+  overflow-y: auto;
+  padding: 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.assistant-message { display: flex; flex-direction: column; gap: 4px; max-width: 88%; }
+.assistant-message.user { align-self: flex-end; align-items: flex-end; }
+.assistant-message.assistant { align-self: flex-start; align-items: flex-start; }
+.assistant-role { font-size: 12px; color: var(--muted); }
+.assistant-bubble {
+  padding: 9px 12px;
+  border-radius: 10px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.65;
+  font-size: 14px;
+}
+.assistant-message.user .assistant-bubble {
+  background: var(--accent);
+  color: #fff;
+  border-bottom-right-radius: 3px;
+}
+.assistant-message.assistant .assistant-bubble {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-bottom-left-radius: 3px;
+}
+.assistant-prompts { display: flex; flex-wrap: wrap; gap: 8px; }
+.assistant-prompt { font: inherit; cursor: pointer; }
+.assistant-prompt:disabled { opacity: .5; cursor: not-allowed; }
+.assistant-status { margin: 0; min-height: 20px; font-size: 13px; color: var(--muted); }
+.assistant-form { display: flex; flex-direction: column; gap: 8px; }
+.assistant-label { font-size: 13px; color: var(--muted); }
+.assistant-form textarea {
+  width: 100%;
+  min-height: 84px;
+  resize: vertical;
+  font: inherit;
+  font-size: 14px;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 9px 11px;
+}
+.assistant-form textarea:focus { outline: 2px solid var(--accent-soft); border-color: var(--accent); }
+.assistant-form textarea:disabled { background: var(--bg); color: var(--muted); }
+.assistant-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.assistant-actions .button { font: inherit; cursor: pointer; }
+.assistant-actions .button:disabled { opacity: .55; cursor: not-allowed; }
+.assistant-privacy { margin: 0; font-size: 12px; }
+
+@media (max-width: 640px) {
+  .assistant-panel { padding: 14px; }
+  #assistant-messages { max-height: 54vh; padding: 10px; }
+  .assistant-message { max-width: 94%; }
+  .assistant-actions .button { flex: 1 1 auto; }
+}
