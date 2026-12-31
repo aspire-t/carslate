@@ -18,8 +18,9 @@
 - 销量数据只用于内部选品，不进入任何公开页面、API、MCP 或公开来源标注。
 - 纯静态、无后端、无账号、无手机号/线索/广告/UGC。
 - 预算区间为左闭右开：`15-20` 为 `15 <= price < 20`，`20-25` 为 `20 <= price < 25`，`25-30` 为 `25 <= price <= 30`。
-- 核心字段固定为 17 个：`price`、`level`、`bodyType`、`energyType`、`seats`、`year`、`length`、`width`、`height`、`wheelbase`、`batteryCapacity`、`batteryType`、`cltcRange`、`motorPower`、`zeroTo100`、`driveType`、`heatPump`。
-- `coverage: core` 要求 17 个核心字段完整；`coverage: full` 要求 `FIELDS` 全部字段完整。
+- 核心字段固定为 15 个：`price`、`level`、`bodyType`、`energyType`、`seats`、`length`、`width`、`height`、`wheelbase`、`batteryCapacity`、`batteryType`、`cltcRange`、`motorPower`、`motorTorque`、`driveType`。
+- `coverage: core` 要求 15 个核心字段完整；`coverage: full` 要求 `FIELDS` 全部字段完整。
+- `year`、`zeroTo100`、`heatPump` 为扩展字段：仅官网/工信部明确标注时填写；官网配置表没有“热泵”条目不得记为 `false`，系列级加速数据不得外推到具体配置。
 - 不得用推导值、第三方媒体值或推测值补位；官方/工信部确实未公布的值不得编造，该车系保持 `coverage: core` 并在报告/提交中说明。
 - 每个数据修改后运行 `npm run validate`、`npm test`、`npm run typecheck`；网站改动后额外运行 `npm run build:web`。
 
@@ -89,7 +90,7 @@ test('分层校验：core 缺扩展字段通过，full 缺任意字段报错', (
 });
 ```
 
-`coreSpecs()` 在测试内构造 17 个核心字段的合法值（参考现有 `fields.ts` 类型/枚举与范围），不含扩展字段。把原来“数据集恰好 5 车系 13 配置”和依赖整库精确条数的断言改为 `>=` 或基于固定测试夹具；保留真实数据集“无错误无警告、来源合法、必填齐全”断言。
+`coreSpecs()` 在测试内构造 15 个核心字段的合法值（参考现有 `fields.ts` 类型/枚举与范围），不含扩展字段。把原来“数据集恰好 5 车系 13 配置”和依赖整库精确条数的断言改为 `>=` 或基于固定测试夹具；保留真实数据集“无错误无警告、来源合法、必填齐全”断言。
 
 - [ ] **Step 2: 运行测试确认失败**
 
@@ -98,7 +99,7 @@ Expected: FAIL（`coverage` 相关校验未实现、核心字段函数不存在�
 
 - [ ] **Step 3: 实现类型与校验**
 
-在 `fields.ts` 给 17 个核心字段加 `core: true`，移除全部 `direction`/`required`；导出 `CORE_FIELD_KEYS` 与 `requiredFields(coverage)`。在 `validate.ts` 先校验 `s.coverage` 属于 `['core','full']`，再按 `requiredFields(s.coverage)` 检查缺失；类型/枚举/范围检查保持。`loader.ts` 透传 `coverage`。批量给现有 YAML 加 `coverage: core`（原有官网字段与来源保持不变，删除本任务新增的无官方依据的值与来源）。同步修正 `index.ts` 导出与 `compare.ts` 中因删除 `direction` 产生的编译错误（此步只删除“最优项”计算中对 `direction` 的依赖，完整去倾向化在 Task 2 完成）。
+在 `fields.ts` 给 15 个核心字段加 `core: true`，移除全部 `direction`/`required`；导出 `CORE_FIELD_KEYS` 与 `requiredFields(coverage)`。在 `validate.ts` 先校验 `s.coverage` 属于 `['core','full']`，再按 `requiredFields(s.coverage)` 检查缺失；类型/枚举/范围检查保持。`loader.ts` 透传 `coverage`。批量给现有 YAML 加 `coverage: core`（原有官网字段与来源保持不变，删除本任务新增的无官方依据的值与来源）。同步修正 `index.ts` 导出与 `compare.ts` 中因删除 `direction` 产生的编译错误（此步只删除“最优项”计算中对 `direction` 的依赖，完整去倾向化在 Task 2 完成）。
 
 - [ ] **Step 4: 运行校验与测试**
 
@@ -408,7 +409,7 @@ git commit -m "chore: add internal sales selection data and scripts"
 
 **Interfaces:**
 - 6 个车系取 `top20-series-2026.json` 中对应项，`coverage: core`
-- 每个车系录入全部主力在售配置；每个配置 17 个核心字段完整；每个来源为品牌官网或工信部公告，逐配置绑定 `sourceIds`，`retrievedAt` 2026-12-31
+- 每个车系录入全部主力在售配置；每个配置 15 个核心字段完整；每个来源为品牌官网或工信部公告，逐配置绑定 `sourceIds`，`retrievedAt` 2026-12-31
 - 覆盖分支：小米 SU7（轿车/纯电/5 座）、魏牌高山（MPV/插混/6–7 座）、领克 08 EM-P（SUV/插混/5 座）、银河 M9（SUV/6 座）、理想 i6（SUV/纯电）、零跑 C11（SUV/纯电）
 
 - [ ] **Step 1: 按官网/工信部逐条录入 6 个车系**
@@ -438,7 +439,7 @@ git commit -m "data: add core-tier sample series covering sedan, MPV, PHEV and 6
 - Test: 现有数据校验与 `tests/data.test.ts`
 
 **Interfaces:**
-- 所有新增车系 `coverage: core`；每车系全部主力在售配置；17 个核心字段完整；仅官网/工信部来源；slug 使用小写连字符并尽量遵循 `slugHint`
+- 所有新增车系 `coverage: core`；每车系全部主力在售配置；15 个核心字段完整；仅官网/工信部来源；slug 使用小写连字符并尽量遵循 `slugHint`
 
 - [ ] **Step 1: 确定本批 13 个车系**
 
