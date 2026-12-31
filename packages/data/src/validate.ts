@@ -34,11 +34,11 @@ export function validateDataset(series: Series[]): ValidationIssue[] {
     const err = (message: string) => issues.push({ file, level: 'error', message });
     const warn = (message: string) => issues.push({ file, level: 'warning', message });
 
-    const coverageValid = s.coverage === 'core' || s.coverage === 'full';
-    if (!coverageValid) {
+    if (s.coverage !== 'core' && s.coverage !== 'full') {
       err(`coverage 缺失或不合法: ${JSON.stringify(s.coverage)}（只允许 core 或 full）`);
     }
-    const required = requiredFields(coverageValid ? (s.coverage as Coverage) : 'full');
+    const coverage: Coverage = s.coverage === 'core' ? 'core' : 'full';
+    const required = requiredFields(coverage);
 
     if (!s.brand?.trim()) err('缺少 brand');
     if (!s.series?.trim()) err('缺少 series');
@@ -124,15 +124,15 @@ export function validateDataset(series: Series[]): ValidationIssue[] {
 export function coverageReport(
   dataset: Dataset
 ): Array<{ series: string; coverage: Coverage; trims: number; filled: number; total: number; percent: number }> {
-  const totalFields = FIELDS.length;
   return dataset.series.map((s) => {
+    const required = requiredFields(s.coverage);
     let filled = 0;
     for (const t of s.trims) {
-      for (const f of FIELDS) {
+      for (const f of required) {
         if (t.specs[f.key] !== undefined && t.specs[f.key] !== null) filled++;
       }
     }
-    const total = s.trims.length * totalFields;
+    const total = s.trims.length * required.length;
     return {
       series: `${s.brand} ${s.series}`,
       coverage: s.coverage,

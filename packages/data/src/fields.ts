@@ -1,6 +1,6 @@
 /**
  * 车型对比字段定义：约 60 个影响 15-30 万新能源车决策的字段。
- * 所有数值统一单位；core 标记分层录入的核心字段（18 个）。
+ * 所有数值统一单位；core 标记分层录入的核心字段（17 个）。
  */
 
 import type { Coverage } from './types.js';
@@ -88,7 +88,7 @@ export const FIELDS: FieldDef[] = [
   },
 
   // ---------- 补能 ----------
-  { key: 'fastChargePower', label: '最大快充功率', group: 'charging', type: 'number', unit: 'kW', core: true, min: 20, max: 600 },
+  { key: 'fastChargePower', label: '最大快充功率', group: 'charging', type: 'number', unit: 'kW', min: 20, max: 600 },
   { key: 'fastChargeTime30to80', label: '快充时间（10%-80%）', group: 'charging', type: 'number', unit: 'min', min: 5, max: 120 },
   { key: 'slowChargePower', label: '慢充功率', group: 'charging', type: 'number', unit: 'kW', min: 1, max: 22 },
   { key: 'v2lPower', label: '对外放电功率', group: 'charging', type: 'number', unit: 'kW', min: 0, max: 10 },
@@ -140,7 +140,7 @@ export const FIELDS: FieldDef[] = [
 
 export const FIELD_MAP: Map<string, FieldDef> = new Map(FIELDS.map((f) => [f.key, f]));
 
-/** 18 个核心字段（与设计文档 global constraints 一致） */
+/** 17 个核心字段（与设计文档 global constraints 一致） */
 export const CORE_FIELD_KEYS: readonly string[] = [
   'price',
   'level',
@@ -158,7 +158,6 @@ export const CORE_FIELD_KEYS: readonly string[] = [
   'motorPower',
   'zeroTo100',
   'driveType',
-  'fastChargePower',
   'heatPump',
 ];
 

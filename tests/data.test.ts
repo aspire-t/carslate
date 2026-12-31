@@ -35,7 +35,6 @@ function coreSpecs(): Record<string, SpecValue> {
     motorPower: 220,
     zeroTo100: 6,
     driveType: 'rwd',
-    fastChargePower: 200,
     heatPump: true,
   };
 }
@@ -61,13 +60,39 @@ test('分层校验：core 缺扩展字段通过，full 缺任意字段报错', (
   );
 });
 
-test('核心字段清单固定为 18 个，requiredFields 按档位返回', () => {
-  assert.equal(CORE_FIELD_KEYS.length, 18);
+test('分层校验：core 缺核心字段 heatPump 报错', () => {
+  const specs = coreSpecs();
+  delete specs.heatPump;
+  const base = {
+    brand: '测试',
+    series: '测试车',
+    slug: 'test-car',
+    coverage: 'core',
+    sources: [
+      { id: 's1', type: 'official', title: '官网', url: 'https://example.com', retrievedAt: '2026-12-01' },
+    ],
+    trims: [{ id: 'test-car-pro', name: 'Pro', sourceIds: ['s1'], specs }],
+  };
+  const errors = validateDataset([base as any]).filter((i) => i.level === 'error');
+  assert.ok(errors.some((i) => i.message.includes('缺少必填字段') && i.message.includes('heatPump')));
+});
+
+test('loader 将车系 coverage 透传到每个 LoadedTrim', () => {
+  for (const s of dataset.series) {
+    for (const t of s.trims) {
+      const loaded = getTrim(dataset, t.id)!;
+      assert.equal(loaded.coverage, s.coverage, `${t.id} 的 coverage 应与车系 ${s.slug} 一致`);
+    }
+  }
+});
+
+test('核心字段清单固定为 17 个，requiredFields 按档位返回', () => {
+  assert.equal(CORE_FIELD_KEYS.length, 17);
   for (const key of CORE_FIELD_KEYS) {
     assert.ok(FIELD_MAP.has(key), `核心字段 ${key} 应为已定义字段`);
     assert.equal(FIELD_MAP.get(key)!.core, true, `核心字段 ${key} 应标记 core`);
   }
-  assert.equal(requiredFields('core').length, 18);
+  assert.equal(requiredFields('core').length, 17);
   assert.equal(requiredFields('full').length, FIELDS.length);
   assert.equal(requiredFields().length, FIELDS.length);
 });

@@ -70,7 +70,7 @@
 - `export type Coverage = 'core' | 'full'`（`types.ts`）
 - `Series.coverage: Coverage`；`LoadedTrim.coverage: Coverage`
 - `FieldDef` 删除 `direction`、`required`，新增 `core?: boolean`
-- `export const CORE_FIELD_KEYS: readonly string[]`（18 个，与 Global Constraints 一致）
+- `export const CORE_FIELD_KEYS: readonly string[]`（17 个，与 Global Constraints 一致）
 - `export function requiredFields(coverage: Coverage = 'full'): FieldDef[]`：core 返回核心字段，full 返回全部 `FIELDS`
 - `validateDataset(series: Series[]): ValidationIssue[]`：缺/非法 `coverage` 报 error；full 缺任意字段报 error；core 只缺扩展字段不报错
 - `Loader`：加载时把车系 `coverage` 写入每个 `LoadedTrim.coverage`
@@ -408,12 +408,12 @@ git commit -m "chore: add internal sales selection data and scripts"
 
 **Interfaces:**
 - 6 个车系取 `top20-series-2026.json` 中对应项，`coverage: core`
-- 每个车系录入全部主力在售配置；每个配置 18 个核心字段完整；每个来源为品牌官网或工信部公告，逐配置绑定 `sourceIds`，`retrievedAt` 2026-12-31
+- 每个车系录入全部主力在售配置；每个配置 17 个核心字段完整；每个来源为品牌官网或工信部公告，逐配置绑定 `sourceIds`，`retrievedAt` 2026-12-31
 - 覆盖分支：小米 SU7（轿车/纯电/5 座）、魏牌高山（MPV/插混/6–7 座）、领克 08 EM-P（SUV/插混/5 座）、银河 M9（SUV/6 座）、理想 i6（SUV/纯电）、零跑 C11（SUV/纯电）
 
 - [ ] **Step 1: 按官网/工信部逐条录入 6 个车系**
 
-每个文件包含 `coverage: core`、官方来源、全部主力在售 trim 与 18 核心字段。缺失或官网未公布的核心字段先查工信部申报信息；仍无法核实的配置不要录入，并在提交说明记录原因。价格统一为万元，尺寸 mm，电池 kWh，续航 km，功率 kW，快充 kW。
+每个文件包含 `coverage: core`、官方来源、全部主力在售 trim 与 17 核心字段。缺失或官网未公布的核心字段先查工信部申报信息；仍无法核实的配置不要录入，并在提交说明记录原因。价格统一为万元，尺寸 mm，电池 kWh，续航 km，功率 kW，快充 kW。
 
 - [ ] **Step 2: 校验与覆盖率检查**
 
@@ -438,7 +438,7 @@ git commit -m "data: add core-tier sample series covering sedan, MPV, PHEV and 6
 - Test: 现有数据校验与 `tests/data.test.ts`
 
 **Interfaces:**
-- 所有新增车系 `coverage: core`；每车系全部主力在售配置；18 个核心字段完整；仅官网/工信部来源；slug 使用小写连字符并尽量遵循 `slugHint`
+- 所有新增车系 `coverage: core`；每车系全部主力在售配置；17 个核心字段完整；仅官网/工信部来源；slug 使用小写连字符并尽量遵循 `slugHint`
 
 - [ ] **Step 1: 确定本批 13 个车系**
 

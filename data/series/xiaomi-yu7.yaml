@@ -1,27 +1,17 @@
 brand: 小米汽车
 series: YU7
 slug: xiaomi-yu7
-coverage: full
+coverage: core
 sources:
   - id: yu7-official
     type: official
     title: 小米汽车官网 YU7 车型页
     url: https://www.xiaomiev.com/yu7
     retrievedAt: "2026-12-30"
-  - id: yu7-official-config
-    type: official
-    title: 小米汽车官网 YU7 参数配置表
-    url: https://www.xiaomiev.com/car-config?active=500015457
-    retrievedAt: "2026-12-31"
-  - id: xiaomi-charge
-    type: official
-    title: 小米汽车官网 充电补能
-    url: https://www.xiaomiev.com/charge
-    retrievedAt: "2026-12-31"
 trims:
   - id: xiaomi-yu7-2025-rwd
     name: 2025款 超长续航后驱版
-    sourceIds: [yu7-official, yu7-official-config, xiaomi-charge]
+    sourceIds: [yu7-official]
     specs:
       price: 25.35
       level: large
@@ -73,13 +63,9 @@ trims:
       powerTailgate: true
       rearScreen: false
 
-      fastChargePower: 337
-      slowChargePower: 7
-      audioBrand: 小米自研音响系统
-      speakerCount: 14
   - id: xiaomi-yu7-2025-pro-awd
     name: 2025款 超长续航四驱Pro版
-    sourceIds: [yu7-official, yu7-official-config, xiaomi-charge]
+    sourceIds: [yu7-official]
     specs:
       price: 27.99
       level: large
@@ -131,13 +117,9 @@ trims:
       powerTailgate: true
       rearScreen: false
 
-      fastChargePower: 337
-      slowChargePower: 7
-      audioBrand: 小米自研音响系统
-      speakerCount: 14
   - id: xiaomi-yu7-2025-max-awd
     name: 2025款 超长续航高性能四驱Max版
-    sourceIds: [yu7-official, yu7-official-config, xiaomi-charge]
+    sourceIds: [yu7-official]
     specs:
       price: 32.99
       level: large
@@ -189,6 +171,3 @@ trims:
       wirelessCharging: true
       powerTailgate: true
       rearScreen: false
-      fastChargePower: 529
-      slowChargePower: 7
-      audioBrand: 小米自研音响系统
