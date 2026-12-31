@@ -2,6 +2,7 @@ import {
   buildIndex,
   compareTrims,
   filterCars,
+  findReviewerViews,
   formatValue,
   FIELDS,
   FIELD_MAP,
@@ -10,6 +11,9 @@ import {
   type Coverage,
   type Dataset,
   type LoadedTrim,
+  type ReviewDataset,
+  type ReviewDimension,
+  type ReviewerViewsResult,
   type Source,
   type SpecValue,
 } from '@carcompare/data';
@@ -19,6 +23,7 @@ export const DISCLAIMER =
 
 export interface ToolContext {
   dataset: Dataset;
+  reviews: ReviewDataset;
   siteUrl: string;
 }
 
@@ -236,6 +241,23 @@ export function filterCarsTool(ctx: ToolContext, args: FilterCarsArgs) {
     })),
     disclaimer: DISCLAIMER,
   };
+}
+
+export interface GetReviewerViewsArgs {
+  series: string;
+  dimension?: ReviewDimension;
+}
+
+export function getReviewerViewsTool(
+  ctx: ToolContext,
+  args: GetReviewerViewsArgs
+): ReviewerViewsResult {
+  return findReviewerViews(
+    ctx.reviews,
+    ctx.dataset.series.map((s) => ({ slug: s.slug, brand: s.brand, series: s.series })),
+    args.series,
+    args.dimension
+  );
 }
 
 // 导出供描述/测试使用

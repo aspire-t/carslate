@@ -2,10 +2,16 @@ import { pathToFileURL } from 'node:url';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { z } from 'zod';
-import { loadDataset, type Dataset } from '@carcompare/data';
+import {
+  loadDataset,
+  loadReviewDataset,
+  type Dataset,
+  type ReviewDataset,
+} from '@carcompare/data';
 import {
   compareTrimsTool,
   filterCarsTool,
+  getReviewerViewsTool,
   getTrimDetail,
   searchCars,
   type ToolContext,
@@ -18,9 +24,12 @@ function jsonContent(value: unknown, isError = false) {
   };
 }
 
-export function createCarCompareServer(dataset: Dataset = loadDataset()): McpServer {
+export function createCarCompareServer(
+  dataset: Dataset = loadDataset(),
+  reviews: ReviewDataset = loadReviewDataset()
+): McpServer {
   const siteUrl = (process.env.SITE_URL || 'https://carcompare.example').replace(/\/$/, '');
-  const ctx: ToolContext = { dataset, siteUrl };
+  const ctx: ToolContext = { dataset, reviews, siteUrl };
 
   const server = new McpServer({ name: 'carcompare', version: '0.1.0' });
 
@@ -99,6 +108,23 @@ export function createCarCompareServer(dataset: Dataset = loadDataset()): McpSer
       },
     },
     async (args) => jsonContent(filterCarsTool(ctx, args))
+  );
+
+  server.registerTool(
+    'get_reviewer_views',
+    {
+      title: '获取车评人对某车系的观点',
+      description:
+        '按车系 slug 或名称返回车评人在原评测中的观点转述，按固定维度分组并附车评人、平台、发布日期与原文链接。只返回车评人观点与出处，不汇总评分、结论或推荐。',
+      inputSchema: {
+        series: z.string().describe('车系 slug 或名称，例如 li-l6、小米YU7'),
+        dimension: z
+          .enum(['space', 'range', 'smart', 'comfort', 'power', 'other'])
+          .optional()
+          .describe('可选维度：space/range/smart/comfort/power/other'),
+      },
+    },
+    async (args) => jsonContent(getReviewerViewsTool(ctx, args))
   );
 
   return server;

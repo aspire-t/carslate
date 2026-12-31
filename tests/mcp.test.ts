@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
 import { createCarCompareServer } from '../packages/mcp/src/server';
-import { loadDataset } from '@carcompare/data';
+import { loadDataset, loadReviewDataset } from '@carcompare/data';
 
 async function connect() {
   const server = createCarCompareServer(loadDataset());
@@ -18,11 +18,60 @@ function parseResult(res: any): any {
   return JSON.parse(text);
 }
 
-test('MCP：注册四个工具', async () => {
+test('MCP：注册五个工具', async () => {
   const { client, server } = await connect();
   const { tools } = await client.listTools();
   const names = tools.map((t) => t.name).sort();
-  assert.deepEqual(names, ['compare_trims', 'filter_cars', 'get_trim', 'search_cars']);
+  assert.deepEqual(names, [
+    'compare_trims',
+    'filter_cars',
+    'get_reviewer_views',
+    'get_trim',
+    'search_cars',
+  ]);
+  await client.close();
+  await server.close();
+});
+
+test('MCP：get_reviewer_views 返回带出处的观点与使用约束', async () => {
+  const reviewData = loadReviewDataset();
+  const target = reviewData.seriesReviews.find((sr) => sr.reviews.some((r) => r.points.length > 0));
+  assert.ok(target, '真实数据中应至少有一个车系的车评人观点');
+  const { client, server } = await connect();
+  const res = parseResult(await client.callTool({ name: 'get_reviewer_views', arguments: { series: target.seriesSlug } }));
+  assert.equal(res.status, 'ok');
+  assert.equal(res.dimensions.length, 6);
+  const points = res.dimensions.flatMap((d: any) => d.points);
+  assert.ok(points.length >= 1);
+  for (const p of points) {
+    assert.ok(p.reviewer?.name && p.platformLabel && p.publishedAt && p.url.startsWith('http') && p.summary);
+  }
+  assert.ok(res.usage.includes('原文链接') && res.usage.includes('不得'));
+  assert.equal(JSON.stringify(res).includes('"rating"'), false);
+  await client.close();
+  await server.close();
+});
+
+test('MCP：get_reviewer_views 不存在的车系返回 no_match', async () => {
+  const { client, server } = await connect();
+  const res = parseResult(await client.callTool({ name: 'get_reviewer_views', arguments: { series: '不存在的车系' } }));
+  assert.equal(res.status, 'no_match');
+  await client.close();
+  await server.close();
+});
+
+test('MCP：get_reviewer_views 指定维度只返回该维度', async () => {
+  const reviewData = loadReviewDataset();
+  const target = reviewData.seriesReviews.find((sr) => sr.reviews.some((r) => r.points.length > 0));
+  assert.ok(target);
+  const dimension = target.reviews.flatMap((r) => r.points)[0].dimension;
+  const { client, server } = await connect();
+  const res = parseResult(
+    await client.callTool({ name: 'get_reviewer_views', arguments: { series: target.seriesSlug, dimension } })
+  );
+  assert.equal(res.status, 'ok');
+  assert.deepEqual(res.dimensions.map((d: any) => d.key), [dimension]);
+  assert.ok(res.dimensions[0].points.length >= 1);
   await client.close();
   await server.close();
 });
