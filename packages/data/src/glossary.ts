@@ -192,8 +192,8 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
   },
   fastChargeTime30to80: {
     key: 'fastChargeTime30to80',
-    label: '快充时间（10%-80%）',
-    definition: '电量从低电量区间充至 80% 所需的时间，本站字段按 30% 至 80% 区间采集（字段名沿用“快充时间（10%-80%）”）。',
+    label: '快充时间（30%-80%）',
+    definition: '电量从 30% 充至 80% 所需的时间。',
     measurement: '按品牌官网在指定充电功率与环境温度下的公布数据填写，单位为分钟（min）；实际时间受充电桩功率、电池温度与初始电量影响。',
     impact: '用于估算长途途中一次补能的停留时间。',
   },

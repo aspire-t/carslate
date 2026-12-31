@@ -89,7 +89,7 @@ export const FIELDS: FieldDef[] = [
 
   // ---------- 补能 ----------
   { key: 'fastChargePower', label: '最大快充功率', group: 'charging', type: 'number', unit: 'kW', min: 20, max: 600 },
-  { key: 'fastChargeTime30to80', label: '快充时间（10%-80%）', group: 'charging', type: 'number', unit: 'min', min: 5, max: 120 },
+  { key: 'fastChargeTime30to80', label: '快充时间（30%-80%）', group: 'charging', type: 'number', unit: 'min', min: 5, max: 120 },
   { key: 'slowChargePower', label: '慢充功率', group: 'charging', type: 'number', unit: 'kW', min: 1, max: 22 },
   { key: 'v2lPower', label: '对外放电功率', group: 'charging', type: 'number', unit: 'kW', min: 0, max: 10 },
   { key: 'heatPump', label: '热泵空调', group: 'charging', type: 'bool', core: true },

@@ -143,6 +143,9 @@ footer.site .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-conte
   .count { margin-left: 0; padding-bottom: 0; }
   th, td { padding: 8px 8px; }
   body { font-size: 14px; }
+  header.site .wrap { height: auto; flex-wrap: wrap; gap: 8px 16px; padding-top: 10px; padding-bottom: 10px; }
+  nav.site { flex-wrap: wrap; gap: 8px 14px; }
+  .glossary-entry, .glossary-group, .glossary-list [id] { scroll-margin-top: 112px; }
   .glossary-list { grid-template-columns: 1fr; }
   .glossary-entry { padding: 12px 14px; }
   .glossary-entry dl { font-size: 14px; }
