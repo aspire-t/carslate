@@ -1,6 +1,7 @@
 brand: 乐道
 series: L60
 slug: onvo-l60
+coverage: full
 sources:
   - id: l60-official-config
     type: official
@@ -12,10 +13,15 @@ sources:
     title: 乐道官网 乐道L60 车型页
     url: https://www.onvo.cn/l60
     retrievedAt: "2026-12-30"
+  - id: l60-official-power
+    type: official
+    title: 乐道官网 充换电服务（7kW 交流家充桩）
+    url: https://www.onvo.cn/power
+    retrievedAt: "2026-12-31"
 trims:
   - id: onvo-l60-2026-pro-60
     name: 2026款 Pro 60kWh
-    sourceIds: [l60-official-config, l60-official]
+    sourceIds: [l60-official-config, l60-official, l60-official-power]
     specs:
       price: 19.28
       level: midsize
@@ -69,9 +75,11 @@ trims:
       powerTailgate: true
       rearScreen: true
 
+      fastChargePower: 168
+      slowChargePower: 7
   - id: onvo-l60-2026-maxplus-85
     name: 2026款 Max+ 85kWh
-    sourceIds: [l60-official-config, l60-official]
+    sourceIds: [l60-official-config, l60-official, l60-official-power]
     specs:
       price: 23.18
       level: midsize
@@ -125,9 +133,11 @@ trims:
       powerTailgate: true
       rearScreen: true
 
+      fastChargePower: 168
+      slowChargePower: 7
   - id: onvo-l60-2026-ultraplus-85
     name: 2026款 Ultra+ 85kWh
-    sourceIds: [l60-official-config, l60-official]
+    sourceIds: [l60-official-config, l60-official, l60-official-power]
     specs:
       price: 25.18
       level: midsize
@@ -180,3 +190,5 @@ trims:
       wirelessCharging: true
       powerTailgate: true
       rearScreen: true
+      fastChargePower: 168
+      slowChargePower: 7

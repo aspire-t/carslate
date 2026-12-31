@@ -1,5 +1,5 @@
 import { FIELDS, FIELD_MAP, requiredFields } from './fields.js';
-import type { Dataset, Series } from './types.js';
+import type { Coverage, Dataset, Series } from './types.js';
 
 export interface ValidationIssue {
   file: string;
@@ -28,12 +28,17 @@ export function validateDataset(series: Series[]): ValidationIssue[] {
   const issues: ValidationIssue[] = [];
   const slugSet = new Set<string>();
   const trimIdSet = new Set<string>();
-  const required = requiredFields();
 
   for (const s of series) {
     const file = s.slug ?? '(unknown)';
     const err = (message: string) => issues.push({ file, level: 'error', message });
     const warn = (message: string) => issues.push({ file, level: 'warning', message });
+
+    const coverageValid = s.coverage === 'core' || s.coverage === 'full';
+    if (!coverageValid) {
+      err(`coverage 缺失或不合法: ${JSON.stringify(s.coverage)}（只允许 core 或 full）`);
+    }
+    const required = requiredFields(coverageValid ? (s.coverage as Coverage) : 'full');
 
     if (!s.brand?.trim()) err('缺少 brand');
     if (!s.series?.trim()) err('缺少 series');
@@ -116,7 +121,9 @@ export function validateDataset(series: Series[]): ValidationIssue[] {
 }
 
 /** 字段填充率报告 */
-export function coverageReport(dataset: Dataset): Array<{ series: string; trims: number; filled: number; total: number; percent: number }> {
+export function coverageReport(
+  dataset: Dataset
+): Array<{ series: string; coverage: Coverage; trims: number; filled: number; total: number; percent: number }> {
   const totalFields = FIELDS.length;
   return dataset.series.map((s) => {
     let filled = 0;
@@ -128,6 +135,7 @@ export function coverageReport(dataset: Dataset): Array<{ series: string; trims:
     const total = s.trims.length * totalFields;
     return {
       series: `${s.brand} ${s.series}`,
+      coverage: s.coverage,
       trims: s.trims.length,
       filled,
       total,

@@ -1,16 +1,27 @@
 brand: 理想
 series: L6
 slug: li-l6
+coverage: full
 sources:
   - id: l6-official
     type: official
     title: 理想汽车官网 理想L6 车型页
     url: https://www.lixiang.com/l6
     retrievedAt: "2026-12-30"
+  - id: l6-official-news
+    type: official
+    title: 理想汽车官网 全新理想L6正式发布（快充与音响）
+    url: https://www.lixiang.com/news/97.html
+    retrievedAt: "2026-12-31"
+  - id: l6-home-charging
+    type: official
+    title: 理想汽车官网 家用充电桩
+    url: https://www.lixiang.com/help/detail/65.html
+    retrievedAt: "2026-12-31"
 trims:
   - id: li-l6-2025-pro
     name: 2025款 Pro 智能焕新版
-    sourceIds: [l6-official]
+    sourceIds: [l6-official, l6-official-news, l6-home-charging]
     specs:
       price: 24.98
       level: large
@@ -63,9 +74,12 @@ trims:
       powerTailgate: true
       rearScreen: false
 
+      fastChargeTime30to80: 20
+      slowChargePower: 7
+      audioBrand: 理想高级音响系统
   - id: li-l6-2025-max
     name: 2025款 Max 智能焕新版
-    sourceIds: [l6-official]
+    sourceIds: [l6-official, l6-official-news, l6-home-charging]
     specs:
       price: 27.98
       level: large
@@ -117,3 +131,6 @@ trims:
       wirelessCharging: true
       powerTailgate: true
       rearScreen: false
+      fastChargeTime30to80: 20
+      slowChargePower: 7
+      audioBrand: PSS 铂金音响系统

@@ -104,31 +104,17 @@ export function compareTrims(trims: LoadedTrim[], fields: FieldDef[] = FIELDS): 
         }
       }
 
-      // 最优项：仅有方向且所有值都存在时判定；缺值时在存在的数值间比较
-      const bestIndexes = new Set<number>();
-      if (differs && field.type === 'number' && field.direction !== 'none' && present.length >= 2) {
-        const nums = raw.map((v) => (typeof v === 'number' ? v : null));
-        const nonNull = nums.filter((v): v is number => v !== null);
-        if (nonNull.length >= 2) {
-          const bestVal = field.direction === 'higher' ? Math.max(...nonNull) : Math.min(...nonNull);
-          nums.forEach((v, i) => {
-            if (v !== null && Math.abs(v - bestVal) <= NUM_TOLERANCE) bestIndexes.add(i);
-          });
-          // 全部相同则不标最优
-          if (bestIndexes.size === raw.length) bestIndexes.clear();
-        }
-      }
-
       rows.push({
         key: field.key,
         label: field.label,
         unit: field.unit,
         differs,
         status: differs ? 'diff' : 'same',
-        cells: raw.map((value, i) => ({
+        cells: raw.map((value) => ({
           value,
           display: formatValue(field, value),
-          best: bestIndexes.has(i),
+          // 已移除方向性判断，不再标注更优项（字段保留给 Task 2 清理）
+          best: false,
         })),
       });
     }

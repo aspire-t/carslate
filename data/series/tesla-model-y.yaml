@@ -1,16 +1,27 @@
 brand: 特斯拉
 series: Model Y
 slug: tesla-model-y
+coverage: full
 sources:
   - id: modely-tesla
     type: official
     title: 特斯拉中国官网 Model Y 车型页
     url: https://www.tesla.cn/modely
     retrievedAt: "2026-12-30"
+  - id: modely-owners-manual
+    type: official
+    title: 特斯拉中国官网 Model Y 车主手册
+    url: https://www.tesla.cn/ownersmanual/modely/zh_cn/index.html
+    retrievedAt: "2026-12-31"
+  - id: tesla-home-charging
+    type: official
+    title: 特斯拉中国官网 家庭充电
+    url: https://www.tesla.cn/support/charging/home-charging
+    retrievedAt: "2026-12-31"
 trims:
   - id: tesla-model-y-2025-rwd
     name: 2025款 后轮驱动版
-    sourceIds: [modely-tesla]
+    sourceIds: [modely-tesla, modely-owners-manual, tesla-home-charging]
     specs:
       price: 26.35
       level: midsize
@@ -63,9 +74,12 @@ trims:
       powerTailgate: true
       rearScreen: true
 
+      fastChargeTime30to80: 28
+      slowChargePower: 11
+      audioBrand: 特斯拉高级音响系统
   - id: tesla-model-y-2025-lr-awd
     name: 2025款 改款 长续航全轮驱动版
-    sourceIds: [modely-tesla]
+    sourceIds: [modely-tesla, modely-owners-manual, tesla-home-charging]
     specs:
       price: 31.35
       level: midsize
@@ -117,3 +131,6 @@ trims:
       wirelessCharging: true
       powerTailgate: true
       rearScreen: true
+      fastChargeTime30to80: 27
+      slowChargePower: 11
+      audioBrand: 特斯拉高级音响系统

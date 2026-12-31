@@ -26,7 +26,14 @@ export function loadDataset(seriesDir: string = SERIES_DIR): Dataset {
     const s = loadSeriesFile(join(seriesDir, file));
     series.push(s);
     for (const t of s.trims) {
-      trims.push({ ...t, brand: s.brand, series: s.series, seriesSlug: s.slug, sources: s.sources });
+      trims.push({
+        ...t,
+        brand: s.brand,
+        series: s.series,
+        seriesSlug: s.slug,
+        coverage: s.coverage,
+        sources: s.sources,
+      });
     }
   }
   return { series, trims };

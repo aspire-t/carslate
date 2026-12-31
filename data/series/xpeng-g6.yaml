@@ -1,16 +1,22 @@
 brand: 小鹏
 series: G6
 slug: xpeng-g6
+coverage: full
 sources:
   - id: g6-official
     type: official
     title: 小鹏汽车官网 2025款G6参数配置表
     url: https://www.xiaopeng.com/g6_2025/configuration.html
     retrievedAt: "2026-12-30"
+  - id: g6-spec-official
+    type: official
+    title: 小鹏汽车官网 G6 规格表（海外版，交流充电功率与转弯半径）
+    url: https://www.xpeng.com/uz/downloads/specifications/XPENG-G6-Specification-UZ.pdf
+    retrievedAt: "2026-12-31"
 trims:
   - id: xpeng-g6-2025-625-tech
     name: 2025款 625 长续航 Max 科技版
-    sourceIds: [g6-official]
+    sourceIds: [g6-official, g6-spec-official]
     specs:
       price: 17.68
       level: midsize
@@ -63,9 +69,12 @@ trims:
       powerTailgate: true
       rearScreen: false
 
+      slowChargePower: 6.6
+      minTurningRadius: 5.8
+      audioBrand: Xopera 音响
   - id: xpeng-g6-2025-625-flagship
     name: 2025款 625 长续航 Max 旗舰版
-    sourceIds: [g6-official]
+    sourceIds: [g6-official, g6-spec-official]
     specs:
       price: 18.68
       level: midsize
@@ -118,9 +127,12 @@ trims:
       powerTailgate: true
       rearScreen: false
 
+      slowChargePower: 6.6
+      minTurningRadius: 5.8
+      audioBrand: Xopera 音响
   - id: xpeng-g6-2025-725-flagship
     name: 2025款 725 超长续航 Max 旗舰版
-    sourceIds: [g6-official]
+    sourceIds: [g6-official, g6-spec-official]
     specs:
       price: 19.88
       level: midsize
@@ -172,3 +184,6 @@ trims:
       wirelessCharging: true
       powerTailgate: true
       rearScreen: false
+      slowChargePower: 6.6
+      minTurningRadius: 5.8
+      audioBrand: Xopera 音响

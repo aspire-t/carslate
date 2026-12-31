@@ -15,7 +15,7 @@ if (cmd === 'validate') {
 } else if (cmd === 'coverage') {
   const rows = coverageReport(dataset);
   for (const r of rows) {
-    console.log(`${r.series}: ${r.trims} 个配置，字段填充 ${r.filled}/${r.total}（${r.percent}%）`);
+    console.log(`[${r.coverage}] ${r.series}: ${r.trims} 个配置，字段填充 ${r.filled}/${r.total}（${r.percent}%）`);
   }
   const total = rows.reduce((a, r) => ({ filled: a.filled + r.filled, total: a.total + r.total }), { filled: 0, total: 0 });
   console.log(`合计填充率 ${total.total ? Math.round((total.filled / total.total) * 1000) / 10 : 0}%`);
