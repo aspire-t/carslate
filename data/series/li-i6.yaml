@@ -32,6 +32,7 @@ trims:
       batteryType: lfp
       cltcRange: 780
       motorPower: 250
+      motorTorque: 425
       zeroTo100: 6.8
       topSpeed: 200
       driveType: rwd

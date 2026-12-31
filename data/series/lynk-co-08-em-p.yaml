@@ -14,6 +14,64 @@ sources:
     url: https://www.lynkco.com.cn/cars/08
     retrievedAt: "2026-12-31"
 trims:
+  - id: lynk-co-08-em-p-2027-230-max
+    name: 230超长续航Max
+    sourceIds: [lynk-08-official-config, lynk-08-official]
+    specs:
+      price: 17.18
+      level: midsize
+      bodyType: suv
+      energyType: phev
+      seats: 5
+      year: 2027
+      length: 4813
+      width: 1915
+      height: 1660
+      wheelbase: 2842
+      curbWeight: 2100
+      trunkVolume: 545
+      batteryCapacity: 38.2
+      batteryType: lfp
+      cltcRange: 230
+      motorPower: 180
+      motorTorque: 350
+      topSpeed: 190
+      driveType: fwd
+      fastChargeTime30to80: 15
+      v2lPower: 6
+      frontSuspension: macpherson
+      rearSuspension: multilink
+      minTurningRadius: 6
+
+  - id: lynk-co-08-em-p-2027-230-ultra
+    name: 230超长续航Ultra
+    sourceIds: [lynk-08-official-config, lynk-08-official]
+    specs:
+      price: 18.58
+      level: midsize
+      bodyType: suv
+      energyType: phev
+      seats: 5
+      year: 2027
+      length: 4813
+      width: 1915
+      height: 1660
+      wheelbase: 2842
+      curbWeight: 2100
+      trunkVolume: 545
+      batteryCapacity: 38.2
+      batteryType: lfp
+      cltcRange: 230
+      motorPower: 180
+      motorTorque: 350
+      topSpeed: 190
+      driveType: fwd
+      fastChargeTime30to80: 15
+      v2lPower: 6
+      frontSuspension: macpherson
+      rearSuspension: multilink
+      minTurningRadius: 6
+
   - id: lynk-co-08-em-p-2027-210-awd-ultra
     name: 210四驱性能Ultra
     sourceIds: [lynk-08-official-config, lynk-08-official]
@@ -34,12 +92,12 @@ trims:
       batteryType: lfp
       cltcRange: 210
       motorPower: 336
+      motorTorque: 640
       zeroTo100: 4.6
       topSpeed: 200
       driveType: awd
       fastChargeTime30to80: 15
       v2lPower: 6
-      heatPump: false
       frontSuspension: macpherson
       rearSuspension: multilink
       minTurningRadius: 6

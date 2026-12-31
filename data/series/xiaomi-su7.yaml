@@ -22,8 +22,6 @@ trims:
       level: large
       bodyType: sedan
       energyType: bev
-      seats: 5
-      year: 2026
       length: 4997
       width: 1963
       height: 1460
@@ -33,11 +31,11 @@ trims:
       batteryType: lfp
       cltcRange: 720
       motorPower: 235
+      motorTorque: 505
       zeroTo100: 5.28
       topSpeed: 240
       driveType: rwd
       v2lPower: 6.6
-      heatPump: false
       frontSuspension: double_wishbone
       rearSuspension: multilink
       minTurningRadius: 5.7
@@ -50,8 +48,6 @@ trims:
       level: large
       bodyType: sedan
       energyType: bev
-      seats: 5
-      year: 2026
       length: 4997
       width: 1963
       height: 1445
@@ -61,11 +57,11 @@ trims:
       batteryType: lfp
       cltcRange: 902
       motorPower: 235
+      motorTorque: 505
       zeroTo100: 5.7
       topSpeed: 240
       driveType: rwd
       v2lPower: 6.6
-      heatPump: false
       frontSuspension: double_wishbone
       rearSuspension: multilink
       minTurningRadius: 5.7
@@ -78,8 +74,6 @@ trims:
       level: large
       bodyType: sedan
       energyType: bev
-      seats: 5
-      year: 2026
       length: 4997
       width: 1963
       height: 1445
@@ -89,11 +83,11 @@ trims:
       batteryType: nmc
       cltcRange: 835
       motorPower: 508
+      motorTorque: 866
       zeroTo100: 3.08
       topSpeed: 265
       driveType: awd
       v2lPower: 6.6
-      heatPump: false
       frontSuspension: double_wishbone
       rearSuspension: multilink
       minTurningRadius: 5.7

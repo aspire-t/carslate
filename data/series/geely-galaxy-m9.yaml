@@ -18,7 +18,6 @@ trims:
       bodyType: suv
       energyType: phev
       seats: 6
-      year: 2026
       length: 5205
       width: 1999
       height: 1800
@@ -28,12 +27,12 @@ trims:
       batteryType: lfp
       cltcRange: 100
       motorPower: 180
+      motorTorque: 350
       zeroTo100: 7.7
       topSpeed: 200
       driveType: fwd
       fastChargeTime30to80: 20
       v2lPower: 6
-      heatPump: false
       frontSuspension: double_wishbone
       rearSuspension: multilink
 
@@ -46,7 +45,6 @@ trims:
       bodyType: suv
       energyType: phev
       seats: 6
-      year: 2026
       length: 5205
       width: 1999
       height: 1800
@@ -56,12 +54,12 @@ trims:
       batteryType: lfp
       cltcRange: 100
       motorPower: 180
+      motorTorque: 350
       zeroTo100: 7.7
       topSpeed: 200
       driveType: fwd
       fastChargeTime30to80: 20
       v2lPower: 6
-      heatPump: false
       frontSuspension: double_wishbone
       rearSuspension: multilink
 
@@ -74,7 +72,6 @@ trims:
       bodyType: suv
       energyType: phev
       seats: 6
-      year: 2026
       length: 5205
       width: 1999
       height: 1800
@@ -84,12 +81,12 @@ trims:
       batteryType: lfp
       cltcRange: 230
       motorPower: 180
+      motorTorque: 350
       zeroTo100: 7.3
       topSpeed: 200
       driveType: fwd
       fastChargeTime30to80: 15
       v2lPower: 6
-      heatPump: false
       frontSuspension: double_wishbone
       rearSuspension: multilink
 
@@ -102,7 +99,6 @@ trims:
       bodyType: suv
       energyType: phev
       seats: 6
-      year: 2026
       length: 5205
       width: 1999
       height: 1800
@@ -112,12 +108,12 @@ trims:
       batteryType: lfp
       cltcRange: 230
       motorPower: 180
+      motorTorque: 350
       zeroTo100: 7.3
       topSpeed: 200
       driveType: fwd
       fastChargeTime30to80: 15
       v2lPower: 6
-      heatPump: false
       frontSuspension: double_wishbone
       rearSuspension: multilink
 
@@ -130,7 +126,6 @@ trims:
       bodyType: suv
       energyType: phev
       seats: 6
-      year: 2026
       length: 5205
       width: 1999
       height: 1800
@@ -140,12 +135,12 @@ trims:
       batteryType: lfp
       cltcRange: 230
       motorPower: 180
+      motorTorque: 350
       zeroTo100: 7.3
       topSpeed: 200
       driveType: fwd
       fastChargeTime30to80: 15
       v2lPower: 6
-      heatPump: false
       frontSuspension: double_wishbone
       rearSuspension: multilink
 
@@ -158,7 +153,6 @@ trims:
       bodyType: suv
       energyType: phev
       seats: 6
-      year: 2026
       length: 5205
       width: 1999
       height: 1800
@@ -168,12 +162,12 @@ trims:
       batteryType: lfp
       cltcRange: 210
       motorPower: 520
+      motorTorque: 910
       zeroTo100: 4.5
       topSpeed: 210
       driveType: awd
       fastChargeTime30to80: 15
       v2lPower: 6
-      heatPump: false
       frontSuspension: double_wishbone
       rearSuspension: multilink
 
@@ -186,7 +180,6 @@ trims:
       bodyType: suv
       energyType: phev
       seats: 6
-      year: 2026
       length: 5205
       width: 1999
       height: 1800
@@ -196,11 +189,11 @@ trims:
       batteryType: lfp
       cltcRange: 210
       motorPower: 520
+      motorTorque: 910
       zeroTo100: 4.5
       topSpeed: 210
       driveType: awd
       fastChargeTime30to80: 15
       v2lPower: 6
-      heatPump: false
       frontSuspension: double_wishbone
       rearSuspension: multilink

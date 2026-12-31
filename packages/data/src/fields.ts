@@ -1,6 +1,6 @@
 /**
  * 车型对比字段定义：约 60 个影响 15-30 万新能源车决策的字段。
- * 所有数值统一单位；core 标记分层录入的核心字段（17 个）。
+ * 所有数值统一单位；core 标记分层录入的核心字段（15 个）。
  */
 
 import type { Coverage } from './types.js';
@@ -57,8 +57,8 @@ export const FIELDS: FieldDef[] = [
     key: 'energyType', label: '能源类型', group: 'basic', type: 'enum', core: true,
     options: { bev: '纯电', phev: '插电混动', erev: '增程式', hev: '油电混动' },
   },
-  { key: 'seats', label: '座位数', group: 'basic', type: 'number', unit: '座', core: true, min: 2, max: 9 },
-  { key: 'year', label: '年款', group: 'basic', type: 'number', unit: '年', core: true, min: 2020, max: 2030 },
+  { key: 'seats', label: '座位数', group: 'basic', type: 'number', unit: '座', min: 2, max: 9 },
+  { key: 'year', label: '年款', group: 'basic', type: 'number', unit: '年', min: 2020, max: 2030 },
 
   // ---------- 车身 ----------
   { key: 'length', label: '车长', group: 'body', type: 'number', unit: 'mm', core: true, min: 3000, max: 6000 },
@@ -79,9 +79,9 @@ export const FIELDS: FieldDef[] = [
   { key: 'cltcRange', label: 'CLTC 纯电续航', group: 'powertrain', type: 'number', unit: 'km', core: true, min: 50, max: 1500 },
   { key: 'cltcConsumption', label: 'CLTC 百公里电耗', group: 'powertrain', type: 'number', unit: 'kWh/100km', min: 8, max: 35 },
   { key: 'motorPower', label: '电机总功率', group: 'powertrain', type: 'number', unit: 'kW', core: true, min: 30, max: 1200 },
-  { key: 'motorTorque', label: '电机总扭矩', group: 'powertrain', type: 'number', unit: 'N·m', min: 60, max: 2000 },
-  { key: 'zeroTo100', label: '0-100km/h 加速', group: 'powertrain', type: 'number', unit: 's', core: true, min: 1.5, max: 20 },
-  { key: 'topSpeed', label: '最高车速', group: 'powertrain', type: 'number', unit: 'km/h', min: 100, max: 350 },
+  { key: 'motorTorque', label: '电机总扭矩', group: 'powertrain', type: 'number', unit: 'N·m', core: true, min: 60, max: 2000 },
+  { key: 'zeroTo100', label: '0-100km/h 加速', group: 'powertrain', type: 'number', unit: 's', min: 1.5, max: 20 },
+  { key: 'topSpeed', label: '最高车速', group: 'powertrain', type: 'number', unit: 'km/h', core: true, min: 100, max: 350 },
   {
     key: 'driveType', label: '驱动方式', group: 'powertrain', type: 'enum', core: true,
     options: { fwd: '前置前驱', rwd: '后置后驱', awd: '双电机四驱' },
@@ -92,7 +92,7 @@ export const FIELDS: FieldDef[] = [
   { key: 'fastChargeTime30to80', label: '快充时间（30%-80%）', group: 'charging', type: 'number', unit: 'min', min: 5, max: 120 },
   { key: 'slowChargePower', label: '慢充功率', group: 'charging', type: 'number', unit: 'kW', min: 1, max: 22 },
   { key: 'v2lPower', label: '对外放电功率', group: 'charging', type: 'number', unit: 'kW', min: 0, max: 10 },
-  { key: 'heatPump', label: '热泵空调', group: 'charging', type: 'bool', core: true },
+  { key: 'heatPump', label: '热泵空调', group: 'charging', type: 'bool' },
 
   // ---------- 底盘转向 ----------
   {
@@ -140,14 +140,12 @@ export const FIELDS: FieldDef[] = [
 
 export const FIELD_MAP: Map<string, FieldDef> = new Map(FIELDS.map((f) => [f.key, f]));
 
-/** 17 个核心字段（与设计文档 global constraints 一致） */
+/** 15 个核心字段（与设计文档 global constraints 一致） */
 export const CORE_FIELD_KEYS: readonly string[] = [
   'price',
   'level',
   'bodyType',
   'energyType',
-  'seats',
-  'year',
   'length',
   'width',
   'height',
@@ -156,9 +154,9 @@ export const CORE_FIELD_KEYS: readonly string[] = [
   'batteryType',
   'cltcRange',
   'motorPower',
-  'zeroTo100',
+  'motorTorque',
   'driveType',
-  'heatPump',
+  'topSpeed',
 ];
 
 /** 按覆盖档位返回必填字段：core 只返回核心字段，full 返回全部字段 */

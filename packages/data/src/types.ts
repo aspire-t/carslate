@@ -1,6 +1,6 @@
 export type SpecValue = number | string | boolean;
 
-/** 数据覆盖档位：core 只要求 17 个核心字段，full 要求全部字段 */
+/** 数据覆盖档位：core 只要求 15 个核心字段，full 要求全部字段 */
 export type Coverage = 'core' | 'full';
 
 export interface Source {

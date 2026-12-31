@@ -29,6 +29,7 @@ trims:
       batteryType: lfp
       cltcRange: 640
       motorPower: 220
+      motorTorque: 360
       zeroTo100: 6.1
       topSpeed: 190
       driveType: rwd
@@ -57,6 +58,7 @@ trims:
       batteryType: lfp
       cltcRange: 640
       motorPower: 220
+      motorTorque: 360
       zeroTo100: 6.1
       topSpeed: 190
       driveType: rwd
@@ -85,6 +87,7 @@ trims:
       batteryType: lfp
       cltcRange: 640
       motorPower: 220
+      motorTorque: 360
       zeroTo100: 6.1
       topSpeed: 190
       driveType: rwd

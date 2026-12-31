@@ -23,8 +23,6 @@ function coreSpecs(): Record<string, SpecValue> {
     level: 'midsize',
     bodyType: 'suv',
     energyType: 'bev',
-    seats: 5,
-    year: 2025,
     length: 4800,
     width: 1920,
     height: 1600,
@@ -33,9 +31,9 @@ function coreSpecs(): Record<string, SpecValue> {
     batteryType: 'lfp',
     cltcRange: 600,
     motorPower: 220,
-    zeroTo100: 6,
+    motorTorque: 400,
     driveType: 'rwd',
-    heatPump: true,
+    topSpeed: 200,
   };
 }
 
@@ -60,9 +58,9 @@ test('分层校验：core 缺扩展字段通过，full 缺任意字段报错', (
   );
 });
 
-test('分层校验：core 缺核心字段 heatPump 报错', () => {
+test('分层校验：core 缺核心字段 motorTorque 报错', () => {
   const specs = coreSpecs();
-  delete specs.heatPump;
+  delete specs.motorTorque;
   const base = {
     brand: '测试',
     series: '测试车',
@@ -74,7 +72,7 @@ test('分层校验：core 缺核心字段 heatPump 报错', () => {
     trims: [{ id: 'test-car-pro', name: 'Pro', sourceIds: ['s1'], specs }],
   };
   const errors = validateDataset([base as any]).filter((i) => i.level === 'error');
-  assert.ok(errors.some((i) => i.message.includes('缺少必填字段') && i.message.includes('heatPump')));
+  assert.ok(errors.some((i) => i.message.includes('缺少必填字段') && i.message.includes('motorTorque')));
 });
 
 test('loader 将车系 coverage 透传到每个 LoadedTrim', () => {
@@ -86,13 +84,13 @@ test('loader 将车系 coverage 透传到每个 LoadedTrim', () => {
   }
 });
 
-test('核心字段清单固定为 17 个，requiredFields 按档位返回', () => {
-  assert.equal(CORE_FIELD_KEYS.length, 17);
+test('核心字段清单固定为 15 个，requiredFields 按档位返回', () => {
+  assert.equal(CORE_FIELD_KEYS.length, 15);
   for (const key of CORE_FIELD_KEYS) {
     assert.ok(FIELD_MAP.has(key), `核心字段 ${key} 应为已定义字段`);
     assert.equal(FIELD_MAP.get(key)!.core, true, `核心字段 ${key} 应标记 core`);
   }
-  assert.equal(requiredFields('core').length, 17);
+  assert.equal(requiredFields('core').length, 15);
   assert.equal(requiredFields('full').length, FIELDS.length);
   assert.equal(requiredFields().length, FIELDS.length);
 });
