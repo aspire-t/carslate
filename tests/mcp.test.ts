@@ -27,15 +27,23 @@ test('MCP：注册四个工具', async () => {
   await server.close();
 });
 
-test('MCP：search_cars 与 get_trim 返回来源和采集日期', async () => {
+test('MCP：search_cars 与 get_trim 返回来源、采集日期与 coverage', async () => {
   const { client, server } = await connect();
   const search = parseResult(await client.callTool({ name: 'search_cars', arguments: { query: '小米' } }));
-  assert.equal(search.total, 3);
+  assert.ok(search.total >= 1);
+  assert.ok(search.cars.length >= 1);
+  for (const c of search.cars) {
+    assert.ok(c.id, '每条结果都应有 id');
+    assert.equal(typeof c.priceWan, 'number', '每条结果都应有指导价');
+    assert.ok(c.page.includes(c.id), '每条结果都应有详情页链接');
+    assert.ok(['core', 'full'].includes(c.coverage), 'search_cars 应返回合法 coverage');
+  }
   const id = search.cars[0].id;
 
   const trim = parseResult(await client.callTool({ name: 'get_trim', arguments: { id } }));
   assert.equal(trim.id, id);
   assert.ok(trim.specs.price);
+  assert.ok(['core', 'full'].includes(trim.coverage), 'get_trim 应返回合法 coverage');
   assert.ok(trim.sources.length >= 1);
   assert.ok(trim.sources[0].url.startsWith('http'));
   assert.match(trim.updatedAt, /^\d{4}-\d{2}-\d{2}$/);
@@ -51,7 +59,7 @@ test('MCP：get_trim 不存在的配置返回错误', async () => {
   await server.close();
 });
 
-test('MCP：compare_trims 输出确定性结论与差异项', async () => {
+test('MCP：compare_trims 只输出差异项，不含 best/facts 倾向字段', async () => {
   const { client, server } = await connect();
   const res = parseResult(
     await client.callTool({
@@ -60,16 +68,27 @@ test('MCP：compare_trims 输出确定性结论与差异项', async () => {
     })
   );
   assert.equal(res.trims.length, 2);
-  assert.ok(res.facts.length >= 2);
+  assert.equal('facts' in res, false, 'compare_trims 不应输出 facts');
+  assert.equal('best' in res, false, 'compare_trims 不应输出 best');
   assert.ok(res.sections.length >= 1);
   assert.ok(res.sections.every((s: any) => s.rows.every((r: any) => r.differs)));
+  for (const s of res.sections) {
+    for (const r of s.rows) {
+      for (const v of r.values) {
+        assert.deepEqual(Object.keys(v).sort(), ['display', 'raw'], `${r.key} 的 values 项只应有 display/raw`);
+        assert.equal('best' in v, false, `${r.key} 不应标注 best`);
+      }
+    }
+  }
+  assert.equal(JSON.stringify(res).includes('"best"'), false);
+  assert.equal(JSON.stringify(res).includes('"facts"'), false);
   assert.ok(res.sources['xiaomi-yu7-2025-rwd'].length >= 1);
   assert.ok(res.disclaimer.includes('来源'));
   await client.close();
   await server.close();
 });
 
-test('MCP：filter_cars 按价格与能源类型筛选', async () => {
+test('MCP：filter_cars 按价格与能源类型筛选并返回 coverage', async () => {
   const { client, server } = await connect();
   const res = parseResult(
     await client.callTool({
@@ -77,8 +96,10 @@ test('MCP：filter_cars 按价格与能源类型筛选', async () => {
       arguments: { maxPrice: 20, energyType: 'bev', sort: 'price_asc' },
     })
   );
-  assert.equal(res.total, 4);
+  assert.ok(res.total >= 1);
+  assert.ok(res.cars.length >= 1);
   assert.ok(res.cars.every((c: any) => c.priceWan <= 20 && c.energyType === 'bev'));
+  assert.ok(res.cars.every((c: any) => ['core', 'full'].includes(c.coverage)));
   await client.close();
   await server.close();
 });

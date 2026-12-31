@@ -13,7 +13,6 @@ export interface CompareCell {
   value: SpecValue | null;
   /** 展示文本 */
   display: string;
-  best: boolean;
 }
 
 export interface CompareRow {
@@ -35,8 +34,6 @@ export interface CompareSection {
 export interface CompareResult {
   trims: CompareTrim[];
   sections: CompareSection[];
-  /** 基于数据生成的确定性结论 */
-  facts: string[];
 }
 
 const NUM_TOLERANCE = 0.005;
@@ -113,8 +110,6 @@ export function compareTrims(trims: LoadedTrim[], fields: FieldDef[] = FIELDS): 
         cells: raw.map((value) => ({
           value,
           display: formatValue(field, value),
-          // 已移除方向性判断，不再标注更优项（字段保留给 Task 2 清理）
-          best: false,
         })),
       });
     }
@@ -124,95 +119,5 @@ export function compareTrims(trims: LoadedTrim[], fields: FieldDef[] = FIELDS): 
     }
   }
 
-  return { trims: meta, sections, facts: buildFacts(trims, fields) };
-}
-
-function delta(a: number, b: number): string {
-  const d = Math.round(Math.abs(a - b) * 100) / 100;
-  return String(d);
-}
-
-/** 确定性结论：只陈述数据，不做主观推荐 */
-export function buildFacts(trims: LoadedTrim[], fields: FieldDef[] = FIELDS): string[] {
-  const facts: string[] = [];
-  const names = trims.map((t) => `${t.series} ${t.name}`);
-
-  const num = (t: LoadedTrim, key: string): number | null => {
-    const v = t.specs[key];
-    return typeof v === 'number' ? v : null;
-  };
-
-  // 价格
-  const prices = trims.map((t) => num(t, 'price')).filter((v): v is number => v !== null);
-  if (prices.length === trims.length) {
-    const min = Math.min(...prices);
-    const max = Math.max(...prices);
-    if (max - min > NUM_TOLERANCE) {
-      const cheapest = trims.filter((t) => Math.abs(num(t, 'price')! - min) <= NUM_TOLERANCE).map((t) => t.series);
-      facts.push(
-        `指导价区间 ${min}–${max} 万元，相差 ${delta(min, max)} 万元；最低为 ${[...new Set(cheapest)].join('、')}。`
-      );
-    } else {
-      facts.push(`指导价同为 ${min} 万元。`);
-    }
-  }
-
-  // 续航
-  const ranges = trims.map((t) => num(t, 'cltcRange')).filter((v): v is number => v !== null);
-  if (ranges.length === trims.length && Math.max(...ranges) - Math.min(...ranges) > NUM_TOLERANCE) {
-    const maxRange = Math.max(...ranges);
-    const top = trims.filter((t) => Math.abs(num(t, 'cltcRange')! - maxRange) <= NUM_TOLERANCE);
-    facts.push(`CLTC 纯电续航最长的是 ${top.map((t) => `${t.series}`).join('、')}，达 ${maxRange} km，与最短者相差 ${delta(Math.min(...ranges), maxRange)} km。`);
-  }
-
-  // 加速
-  const acc = trims.map((t) => num(t, 'zeroTo100')).filter((v): v is number => v !== null);
-  if (acc.length === trims.length && Math.max(...acc) - Math.min(...acc) > NUM_TOLERANCE) {
-    const fastest = Math.min(...acc);
-    const top = trims.filter((t) => Math.abs(num(t, 'zeroTo100')! - fastest) <= NUM_TOLERANCE);
-    facts.push(`0-100km/h 加速最快的是 ${top.map((t) => `${t.series}`).join('、')}，${fastest} s。`);
-  }
-
-  // 动力
-  const power = trims.map((t) => num(t, 'motorPower')).filter((v): v is number => v !== null);
-  if (power.length === trims.length && Math.max(...power) - Math.min(...power) > NUM_TOLERANCE) {
-    const topPower = Math.max(...power);
-    const top = trims.filter((t) => Math.abs(num(t, 'motorPower')! - topPower) <= NUM_TOLERANCE);
-    facts.push(`电机总功率最高的是 ${top.map((t) => `${t.series}`).join('、')}，${topPower} kW。`);
-  }
-
-  // 快充
-  const fast = trims.map((t) => num(t, 'fastChargePower')).filter((v): v is number => v !== null);
-  if (fast.length === trims.length && Math.max(...fast) - Math.min(...fast) > NUM_TOLERANCE) {
-    const topFast = Math.max(...fast);
-    const top = trims.filter((t) => Math.abs(num(t, 'fastChargePower')! - topFast) <= NUM_TOLERANCE);
-    facts.push(`最大快充功率最高的是 ${top.map((t) => `${t.series}`).join('、')}，${topFast} kW。`);
-  }
-
-  // 独有配置（布尔字段）
-  const boolFields = fields.filter((f) => f.type === 'bool' && f.group !== 'basic');
-  const exclusive: string[] = [];
-  for (const f of boolFields) {
-    const vals = trims.map((t) => t.specs[f.key]);
-    if (vals.some((v) => typeof v !== 'boolean')) continue;
-    const trueCount = vals.filter((v) => v === true).length;
-    if (trueCount === 1) {
-      const idx = vals.findIndex((v) => v === true);
-      exclusive.push(`${trims[idx].series} 独有${f.label}`);
-    } else if (trueCount > 1 && trueCount < trims.length) {
-      const idxs = vals.map((v, i) => (v === true ? i : -1)).filter((i) => i >= 0);
-      exclusive.push(`${idxs.map((i) => trims[i].series).join('、')} 配备${f.label}`);
-    }
-  }
-  if (exclusive.length > 0) {
-    facts.push(`配置差异：${exclusive.slice(0, 8).join('；')}${exclusive.length > 8 ? ' 等' : ''}。`);
-  }
-
-  const dates = [...new Set(trims.flatMap((t) => t.sources.map((s) => s.retrievedAt)))].sort();
-  if (dates.length > 0) {
-    facts.push(`参数来源为品牌官网及工信部公告等公开信息，采集日期 ${dates.join('、')}；具体配置与价格以官方最新公布为准。`);
-  }
-
-  void names;
-  return facts;
+  return { trims: meta, sections };
 }

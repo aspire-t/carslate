@@ -29,7 +29,7 @@ export function createCarCompareServer(dataset: Dataset = loadDataset()): McpSer
     {
       title: '搜索车型配置',
       description:
-        '按关键词（品牌、车系或配置名）搜索 15–30 万新能源车配置。返回配置 id、指导价、能源类型、续航、加速等摘要。只返回数据，不做推荐。',
+        '按关键词（品牌、车系或配置名）搜索 15–30 万新能源车配置。返回配置 id、指导价、能源类型、续航、加速与数据覆盖档位 coverage（core/full）等摘要。只返回数据，不做推荐。',
       inputSchema: {
         query: z.string().optional().describe('关键词，例如“小米”“理想 L6”“Model Y”'),
         limit: z.number().int().min(1).max(50).optional().describe('返回条数，默认 10，最大 50'),
@@ -43,7 +43,7 @@ export function createCarCompareServer(dataset: Dataset = loadDataset()): McpSer
     {
       title: '获取单个配置详情',
       description:
-        '按配置 id 返回完整参数（统一单位、中文标签）、来源列表与采集日期。参数均来自品牌官网与工信部公告等公开信息。',
+        '按配置 id 返回已收录参数（统一单位、中文标签）、数据覆盖档位 coverage（core/full）、来源列表与采集日期。参数均来自品牌官网与工信部公告等公开信息；未收录的字段不出现。',
       inputSchema: {
         id: z.string().describe('配置 id，例如 xiaomi-yu7-2025-rwd'),
       },
@@ -65,7 +65,7 @@ export function createCarCompareServer(dataset: Dataset = loadDataset()): McpSer
     {
       title: '对比多个配置',
       description:
-        '对比 2–4 个配置的公开参数，返回确定性结论（价格差、续航最长、加速最快等）与逐项差异；数值字段按统一方向标注更优一方。默认仅返回存在差异的参数项。',
+        '对比 2–4 个配置的公开参数，逐项并列各配置的数值与差异，不做优劣标注、排名或推荐。默认仅返回存在差异的参数项。',
       inputSchema: {
         ids: z.array(z.string()).min(2).max(4).describe('2–4 个配置 id，例如 ["xiaomi-yu7-2025-rwd","tesla-model-y-2025-rwd"]'),
         includeSame: z.boolean().optional().describe('是否返回所有参数项，默认 false（仅差异项）'),
@@ -83,7 +83,7 @@ export function createCarCompareServer(dataset: Dataset = loadDataset()): McpSer
     {
       title: '按条件筛选配置',
       description:
-        '按价格区间、能源类型（bev/phev/erev/hev）、车身形式（sedan/suv/mpv/hatchback）、座位数、最低续航和排序方式筛选配置。只返回数据，不做推荐。',
+        '按价格区间、能源类型（bev/phev/erev/hev）、车身形式（sedan/suv/mpv/hatchback）、座位数、最低续航和排序方式筛选配置，返回结果含数据覆盖档位 coverage（core/full）。只返回数据，不做推荐。',
       inputSchema: {
         query: z.string().optional().describe('可选关键词'),
         minPrice: z.number().optional().describe('最低指导价（万元）'),

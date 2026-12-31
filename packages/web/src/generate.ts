@@ -136,10 +136,7 @@ function renderCompareTable(result: CompareResult, opts: { linkSeries?: boolean 
         .map((row) => {
           const isNum = FIELD_MAP.get(row.key)?.type === 'number';
           const cells = row.cells
-            .map(
-              (c) =>
-                `<td class="${isNum ? 'num' : ''}${c.best ? ' best' : ''}">${esc(c.display)}</td>`
-            )
+            .map((c) => `<td class="${isNum ? 'num' : ''}">${esc(c.display)}</td>`)
             .join('');
           return `<tr data-differs="${row.differs ? 1 : 0}"><td>${esc(row.label)}${row.unit ? `（${esc(row.unit)}）` : ''}</td>${cells}</tr>`;
         })
@@ -423,7 +420,6 @@ ${inSeriesCompare}
 }
 
 function renderComparePage(a: LoadedTrim, b: LoadedTrim, result: CompareResult, allTrims: LoadedTrim[]): string {
-  const facts = result.facts.map((f) => `<li>${esc(f)}</li>`).join('');
   const sources = `${renderSources(a)}${renderSources(b)}`;
 
   const allIds = allTrims.map((t) => t.id);
@@ -445,12 +441,7 @@ function renderComparePage(a: LoadedTrim, b: LoadedTrim, result: CompareResult, 
   const body = `<section class="hero">
   <p class="muted"><a href="/series/${esc(a.seriesSlug)}.html">${esc(a.brand)} ${esc(a.series)}</a> 对比 <a href="/series/${esc(b.seriesSlug)}.html">${esc(b.brand)} ${esc(b.series)}</a></p>
   <h1>${esc(a.brand)} ${esc(a.series)} ${esc(a.name)} vs ${esc(b.brand)} ${esc(b.series)} ${esc(b.name)}</h1>
-  <p>基于公开参数的逐项对比，绿色底纹为该项数据更优的一方（仅数值字段按统一方向标注，不代表主观推荐）。</p>
-</section>
-
-<section class="panel">
-  <strong>数据结论</strong>
-  <ul class="facts">${facts}</ul>
+  <p>基于公开参数的逐项并列对比，只展示各配置的数值与差异，未标注优劣；缺失的字段显示“—”，具体配置与价格以官方最新公布为准。</p>
 </section>
 
 <label class="toggle"><input type="checkbox" id="diff-only"> 仅看差异项</label>

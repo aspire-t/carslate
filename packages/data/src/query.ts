@@ -1,4 +1,4 @@
-import type { Dataset, LoadedTrim } from './types.js';
+import type { Coverage, Dataset, LoadedTrim } from './types.js';
 
 export interface CarIndexItem {
   id: string;
@@ -6,6 +6,7 @@ export interface CarIndexItem {
   brand: string;
   series: string;
   seriesSlug: string;
+  coverage: Coverage;
   price: number | null;
   energyType: string | null;
   level: string | null;
@@ -32,6 +33,7 @@ export function buildIndex(dataset: Dataset): CarIndexItem[] {
     brand: t.brand,
     series: t.series,
     seriesSlug: t.seriesSlug,
+    coverage: t.coverage,
     price: num(t, 'price'),
     energyType: str(t, 'energyType'),
     level: str(t, 'level'),

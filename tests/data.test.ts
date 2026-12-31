@@ -139,7 +139,7 @@ test('formatValue 输出单位与中文枚举', () => {
   assert.equal(formatValue(FIELD_MAP.get('price')!, 25), '25 万元');
 });
 
-test('双车对比：差异识别与最优项', () => {
+test('双车对比：差异识别且不输出倾向标记', () => {
   const a = getTrim(dataset, 'xiaomi-yu7-2025-rwd')!;
   const b = getTrim(dataset, 'tesla-model-y-2025-rwd')!;
   const res = compareTrims([a, b]);
@@ -149,15 +149,15 @@ test('双车对比：差异识别与最优项', () => {
   const basic = res.sections.find((s) => s.group === 'basic')!;
   const priceRow = basic.rows.find((r) => r.key === 'price')!;
   assert.equal(priceRow.differs, true);
-  assert.equal(priceRow.cells[0].best, false, '已去掉方向，不应标更优');
-  assert.equal(priceRow.cells[1].best, false);
+  assert.deepEqual(Object.keys(priceRow.cells[0]).sort(), ['display', 'value']);
+  assert.equal('best' in priceRow.cells[0], false, '对比单元格不应含 best');
+  assert.equal('best' in priceRow.cells[1], false);
 
   const energy = res.sections.find((s) => s.group === 'powertrain')!;
   const rangeRow = energy.rows.find((r) => r.key === 'cltcRange')!;
-  assert.equal(rangeRow.cells[0].best, false);
+  assert.equal('best' in rangeRow.cells[0], false);
 
-  assert.ok(res.facts.some((f) => f.includes('指导价')), '应生成价格结论');
-  assert.ok(res.facts.some((f) => f.includes('续航')), '应生成续航结论');
+  assert.equal('facts' in res, false, '对比结果不应含评价性 facts');
 });
 
 test('对比引擎：至少两个配置', () => {
@@ -165,14 +165,31 @@ test('对比引擎：至少两个配置', () => {
   assert.throws(() => compareTrims([a]));
 });
 
-test('对比引擎：全同项不标最优，缺值不参与最优', () => {
+test('对比引擎：缺值显示“—”，不把缺失当作“无”', () => {
+  const base = getTrim(dataset, 'xiaomi-yu7-2025-rwd')!;
+  const a = { ...base, id: 'test-missing-a', specs: { ...base.specs } } as typeof base;
+  const b = { ...base, id: 'test-missing-b', specs: { ...base.specs, fastChargePower: 120 } } as typeof base;
+  delete (a.specs as Record<string, SpecValue>).fastChargePower;
+  const res = compareTrims([a, b]);
+  const row = res.sections.flatMap((s) => s.rows).find((r) => r.key === 'fastChargePower');
+  assert.ok(row, '存在一方有值时该行应保留');
+  assert.equal(row.cells[0].value, null);
+  assert.equal(row.cells[0].display, '—');
+  assert.equal(row.cells[1].display, '120 kW');
+  assert.equal('best' in row.cells[0], false);
+});
+
+test('对比引擎：所有单元格仅含 value/display，相同项 differs 为 false', () => {
   const a = getTrim(dataset, 'xiaomi-yu7-2025-rwd')!;
   const b = getTrim(dataset, 'xiaomi-yu7-2025-pro-awd')!;
   const res = compareTrims([a, b]);
   for (const s of res.sections) {
     for (const r of s.rows) {
+      for (const c of r.cells) {
+        assert.deepEqual(Object.keys(c).sort(), ['display', 'value'], `${r.key} 单元格只应有 value/display`);
+      }
       if (!r.differs) {
-        assert.ok(r.cells.every((c) => !c.best), `${r.key} 相同项不应标最优`);
+        assert.equal(r.status, 'same');
       }
     }
   }

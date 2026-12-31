@@ -7,6 +7,7 @@ import {
   FIELD_MAP,
   getTrim as findTrim,
   type CarFilter,
+  type Coverage,
   type Dataset,
   type LoadedTrim,
   type Source,
@@ -39,6 +40,7 @@ export function searchCars(ctx: ToolContext, args: SearchCarsArgs) {
       brand: c.brand,
       series: c.series,
       name: c.name,
+      coverage: c.coverage,
       priceWan: c.price,
       energyType: c.energyType,
       level: c.level,
@@ -63,6 +65,7 @@ export interface TrimDetail {
   series: string;
   name: string;
   seriesSlug: string;
+  coverage: Coverage;
   page: string;
   specs: Record<string, { label: string; value: string; raw: SpecValue | null; unit?: string }>;
   sources: Source[];
@@ -91,6 +94,7 @@ export function getTrimDetail(ctx: ToolContext, args: TrimDetailArgs): TrimDetai
     series: trim.series,
     name: trim.name,
     seriesSlug: trim.seriesSlug,
+    coverage: trim.coverage,
     page: `${ctx.siteUrl}/series/${trim.seriesSlug}.html#trim-${trim.id}`,
     specs,
     sources,
@@ -105,7 +109,6 @@ export interface CompareTrimsArgs {
 
 export interface CompareTrimsOutput {
   trims: Array<{ id: string; brand: string; series: string; name: string; page: string }>;
-  facts: string[];
   sections: Array<{
     group: string;
     label: string;
@@ -113,7 +116,7 @@ export interface CompareTrimsOutput {
       key: string;
       label: string;
       differs: boolean;
-      values: Array<{ display: string; raw: SpecValue | null; best: boolean }>;
+      values: Array<{ display: string; raw: SpecValue | null }>;
     }>;
   }>;
   sources: Record<string, Source[]>;
@@ -157,7 +160,6 @@ export function compareTrimsTool(
         name: t.name,
         page: `${ctx.siteUrl}/series/${t.seriesSlug}.html#trim-${t.id}`,
       })),
-      facts: cmp.facts,
       sections: cmp.sections
         .map((s) => ({
           group: s.group,
@@ -168,7 +170,7 @@ export function compareTrimsTool(
               key: r.key,
               label: r.label,
               differs: r.differs,
-              values: r.cells.map((c) => ({ display: c.display, raw: c.value, best: c.best })),
+              values: r.cells.map((c) => ({ display: c.display, raw: c.value })),
             })),
         }))
         .filter((s) => s.rows.length > 0),
@@ -221,6 +223,7 @@ export function filterCarsTool(ctx: ToolContext, args: FilterCarsArgs) {
       brand: c.brand,
       series: c.series,
       name: c.name,
+      coverage: c.coverage,
       priceWan: c.price,
       energyType: c.energyType,
       level: c.level,

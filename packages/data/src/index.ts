@@ -4,7 +4,6 @@ export { loadDataset, loadSeriesFile, DATA_DIR, SERIES_DIR } from './loader.js';
 export { validateDataset, coverageReport, type ValidationIssue } from './validate.js';
 export {
   compareTrims,
-  buildFacts,
   formatValue,
   type CompareResult,
   type CompareRow,
