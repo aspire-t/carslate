@@ -1,0 +1,49 @@
+seriesSlug: xpeng-g6
+reviews:
+  - id: xpeng-g6-38hao-2025
+    reviewerId: 38hao
+    platform: bilibili
+    title: 详细测评小鹏G6
+    url: https://www.bilibili.com/video/BV12UT6z4EhR/
+    publishedAt: "2025-06-10"
+    type: video
+    points:
+      - dimension: other
+        summary: 该车评人全面测评新款小鹏G6并评估其行业竞争力。
+
+  - id: xpeng-g6-hanlu-2023
+    reviewerId: hanlu
+    platform: weibo
+    title: 老司机试车详细对比 小鹏G6 vs Model Y...
+    url: https://weibo.com/1192966660/Nat6lCgeS
+    publishedAt: "2023-07-18"
+    type: video
+    points:
+      - dimension: other
+        summary: 该车评人详细对比小鹏G6与特斯拉Model Y。
+
+  - id: xpeng-g6-xiadong-2023
+    reviewerId: xiadong
+    platform: dongchedi
+    title: 夏东评车 小鹏G6，走别人的路做自己的车
+    url: https://www.dongchedi.com/video/7239901720669749817
+    publishedAt: "2023-06-02"
+    type: video
+    points:
+      - dimension: space
+        summary: 该车评人认为小鹏G6重视后排空间与行李厢容积。
+      - dimension: comfort
+        summary: 该车评人提到小鹏G6在减震舒适、静谧性与人机交互上的考虑。
+      - dimension: smart
+        summary: 该车评人认为若高速与城市领航辅助能无缝衔接，G6接近自动驾驶梦想。
+
+  - id: xpeng-g6-yyp-2023
+    reviewerId: yyp
+    platform: bilibili
+    title: 新势力底盘不行？它是来打脸的【小鹏G6】
+    url: https://www.bilibili.com/video/BV1A94y1C7pf/
+    publishedAt: "2023-08-04"
+    type: video
+    points:
+      - dimension: power
+        summary: 该车评人拆解小鹏G6底盘，展示平时不易看见的底盘设计。

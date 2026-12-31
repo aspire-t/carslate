@@ -1,0 +1,34 @@
+seriesSlug: tesla-model-y
+reviews:
+  - id: tesla-model-y-38hao-2025-06
+    reviewerId: 38hao
+    platform: bilibili
+    title: 测评2025款特斯拉Model Y
+    url: https://www.bilibili.com/video/BV1d6NezDERP/
+    publishedAt: "2025-06-18"
+    type: video
+    points:
+      - dimension: other
+        summary: 该车评人全面测评2025款特斯拉Model Y的改款产品力。
+
+  - id: tesla-model-y-38hao-2025-08
+    reviewerId: 38hao
+    platform: bilibili
+    title: 38号咬牙切齿被迫买了Model Y
+    url: https://www.bilibili.com/video/BV1QNtJzZEDZ/
+    publishedAt: "2025-08-04"
+    type: video
+    points:
+      - dimension: other
+        summary: 该车评人分享购买Model Y的原因与心路历程。
+
+  - id: tesla-model-y-38hao-2025-10
+    reviewerId: 38hao
+    platform: bilibili
+    title: 双车主超详细对比理想i6和特斯拉Model Y
+    url: https://www.bilibili.com/video/BV1WqsXzNEvM/
+    publishedAt: "2025-10-27"
+    type: video
+    points:
+      - dimension: other
+        summary: 该车评人作为双车车主对比理想i6与特斯拉Model Y的产品力。

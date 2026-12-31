@@ -1,0 +1,34 @@
+seriesSlug: onvo-l60
+reviews:
+  - id: onvo-l60-38hao-2024-10-14
+    reviewerId: 38hao
+    platform: bilibili
+    title: 38号买了一台乐道L60
+    url: https://www.bilibili.com/video/BV19qmgY5Eor/
+    publishedAt: "2024-10-14"
+    type: video
+    points:
+      - dimension: other
+        summary: 该车评人分享自购乐道L60并准备进行评测的原因。
+
+  - id: onvo-l60-38hao-2024-10-25
+    reviewerId: 38hao
+    platform: bilibili
+    title: 测评乐道L60
+    url: https://www.bilibili.com/video/BV1kgy6YeE3X/
+    publishedAt: "2024-10-25"
+    type: video
+    points:
+      - dimension: other
+        summary: 该车评人对自购的乐道L60进行深度全面测试。
+
+  - id: onvo-l60-yyp-2024
+    reviewerId: yyp
+    platform: bilibili
+    title: 14.99万买乐道L60，租电这笔账到底怎么算？
+    url: https://www.bilibili.com/video/BV11Ybce3EeA/
+    publishedAt: "2024-09-20"
+    type: video
+    points:
+      - dimension: range
+        summary: 该车评人解读乐道L60的换电与BaaS租电方案。

@@ -1,0 +1,66 @@
+seriesSlug: xiaomi-yu7
+reviews:
+  - id: xiaomi-yu7-yyp-2025
+    reviewerId: yyp
+    platform: bilibili
+    title: 小米YU7：开起来跟看起来不一样？
+    url: https://www.bilibili.com/video/BV1BkKdzXE6p/
+    publishedAt: "2025-06-26"
+    type: video
+    points:
+      - dimension: power
+        summary: 该车评人试驾小米YU7，讨论其驾驶感受与外观印象的差异。
+
+  - id: xiaomi-yu7-hanlu-2025
+    reviewerId: hanlu
+    platform: bilibili
+    title: 全网最详细！韩路试小米YU7
+    url: https://www.bilibili.com/video/BV1hRKdzyEDg/
+    publishedAt: "2025-06-26"
+    type: video
+    points:
+      - dimension: space
+        timestamp: "21:25"
+        summary: 该车评人详细体验小米YU7的内饰与空间。
+      - dimension: comfort
+        timestamp: "31:53"
+        summary: 该车评人对小米YU7的悬架进行测试。
+      - dimension: smart
+        timestamp: "36:49"
+        summary: 该车评人体验小米YU7的高阶辅助驾驶。
+      - dimension: range
+        timestamp: "44:55"
+        summary: 该车评人进行小米YU7的充电测试。
+
+  - id: xiaomi-yu7-38hao-2025-06
+    reviewerId: 38hao
+    platform: bilibili
+    title: 38号首次体验小米YU7
+    url: https://www.bilibili.com/video/BV11b3FzXEb2/
+    publishedAt: "2025-06-30"
+    type: video
+    points:
+      - dimension: other
+        summary: 该车评人动态体验小米YU7并分享感受。
+
+  - id: xiaomi-yu7-38hao-2025-08
+    reviewerId: 38hao
+    platform: bilibili
+    title: 深度解析小米YU7为啥能卖这么好
+    url: https://www.bilibili.com/video/BV1zqtdzkErw/
+    publishedAt: "2025-08-11"
+    type: video
+    points:
+      - dimension: other
+        summary: 该车评人详细测试小米YU7并分析其市场表现。
+
+  - id: xiaomi-yu7-dabiache-2025
+    reviewerId: dabiache
+    platform: other
+    title: 小米YU7：底盘究竟行不行？一起拆开看看
+    url: https://pcauto.pcvideo.com.cn/hj/video/2995905.html
+    publishedAt: "2025-07-25"
+    type: video
+    points:
+      - dimension: power
+        summary: 该车评人拆解小米YU7底盘并讨论其悬架结构。

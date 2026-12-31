@@ -1,0 +1,23 @@
+seriesSlug: li-l6
+reviews:
+  - id: li-l6-hanlu-2024
+    reviewerId: hanlu
+    platform: bilibili
+    title: 详细分析理想L6值不值
+    url: https://www.bilibili.com/video/BV1aE421M7YN/
+    publishedAt: "2024-04-18"
+    type: video
+    points:
+      - dimension: other
+        summary: 该车评人从配置与价格等角度详细分析理想L6。
+
+  - id: li-l6-38hao-2024
+    reviewerId: 38hao
+    platform: bilibili
+    title: 理想L6为什么卖得这么好
+    url: https://www.bilibili.com/video/BV1pXxeedEfM/
+    publishedAt: "2024-10-02"
+    type: video
+    points:
+      - dimension: other
+        summary: 该车评人详细测评理想L6的产品力表现。

@@ -233,12 +233,13 @@ test('findReviewerViews：精确 slug、模糊多匹配、无匹配、无观点�
 });
 
 test('真实数据：首批 11 位车评人与现有车系 review 校验通过', () => {
-  const dataset = loadDataset();
-  const known = new Set(dataset.series.map((s) => s.slug));
+  const seriesSlugs = new Set(loadDataset().series.map((s) => s.slug));
   const reviewData = loadReviewDataset();
+  assert.deepEqual(validateReviews(reviewData, seriesSlugs).filter((i) => i.level === 'error'), []);
   assert.equal(reviewData.reviewers.length, 11);
-  assert.deepEqual(
-    validateReviews(reviewData, known).filter((i) => i.level === 'error'),
-    []
-  );
+  assert.ok(reviewData.seriesReviews.length >= 1);
+  for (const sr of reviewData.seriesReviews) {
+    assert.ok(seriesSlugs.has(sr.seriesSlug));
+    assert.ok(sr.reviews.some((r) => r.points.length > 0));
+  }
 });
