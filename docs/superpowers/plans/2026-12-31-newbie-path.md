@@ -18,9 +18,9 @@
 - 销量数据只用于内部选品，不进入任何公开页面、API、MCP 或公开来源标注。
 - 纯静态、无后端、无账号、无手机号/线索/广告/UGC。
 - 预算区间为左闭右开：`15-20` 为 `15 <= price < 20`，`20-25` 为 `20 <= price < 25`，`25-30` 为 `25 <= price <= 30`。
-- 核心字段固定为 15 个：`price`、`level`、`bodyType`、`energyType`、`seats`、`length`、`width`、`height`、`wheelbase`、`batteryCapacity`、`batteryType`、`cltcRange`、`motorPower`、`motorTorque`、`driveType`。
+- 核心字段固定为 15 个：`price`、`level`、`bodyType`、`energyType`、`length`、`width`、`height`、`wheelbase`、`batteryCapacity`、`batteryType`、`cltcRange`、`motorPower`、`motorTorque`、`driveType`、`topSpeed`。
 - `coverage: core` 要求 15 个核心字段完整；`coverage: full` 要求 `FIELDS` 全部字段完整。
-- `year`、`zeroTo100`、`heatPump` 为扩展字段：仅官网/工信部明确标注时填写；官网配置表没有“热泵”条目不得记为 `false`，系列级加速数据不得外推到具体配置。
+- `seats`、`year`、`zeroTo100`、`heatPump` 为扩展字段：仅官网/工信部明确标注时填写；官网配置表没有“热泵”条目不得记为 `false`，系列级加速数据不得外推到具体配置；官方未标座位数时留空（不按车型常识推断），引导按座位筛选时该配置不匹配具体座位条件。
 - 不得用推导值、第三方媒体值或推测值补位；官方/工信部确实未公布的值不得编造，该车系保持 `coverage: core` 并在报告/提交中说明。
 - 每个数据修改后运行 `npm run validate`、`npm test`、`npm run typecheck`；网站改动后额外运行 `npm run build:web`。
 
