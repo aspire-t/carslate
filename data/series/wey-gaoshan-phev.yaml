@@ -1,0 +1,145 @@
+brand: 魏牌
+series: 高山
+slug: wey-gaoshan-phev
+coverage: core
+sources:
+  - id: wey-gaoshan-official
+    type: official
+    title: 魏牌官网 魏牌高山 车型页（参数配置）
+    url: https://www.wey.com/gaoshan.html
+    retrievedAt: "2026-12-31"
+trims:
+  - id: wey-gaoshan-phev-2026-gaoshan7
+    name: 高山7
+    sourceIds: [wey-gaoshan-official]
+    specs:
+      price: 28.58
+      level: mpv
+      bodyType: mpv
+      energyType: phev
+      seats: 7
+      year: 2026
+      length: 5050
+      width: 1960
+      height: 1900
+      wheelbase: 3085
+      batteryCapacity: 44.28
+      batteryType: nmc
+      cltcRange: 206
+      motorPower: 215
+      zeroTo100: 5.7
+      topSpeed: 200
+      driveType: awd
+      fastChargeTime30to80: 26
+      v2lPower: 3.3
+      heatPump: false
+      frontSuspension: macpherson
+      rearSuspension: multilink
+
+  - id: wey-gaoshan-phev-2026-gaoshan7-suv
+    name: 高山7 SUV版
+    sourceIds: [wey-gaoshan-official]
+    specs:
+      price: 28.58
+      level: mpv
+      bodyType: mpv
+      energyType: phev
+      seats: 7
+      year: 2026
+      length: 5149
+      width: 2005
+      height: 1925
+      wheelbase: 3085
+      batteryCapacity: 44.28
+      batteryType: nmc
+      cltcRange: 206
+      motorPower: 215
+      zeroTo100: 5.7
+      topSpeed: 200
+      driveType: awd
+      fastChargeTime30to80: 26
+      v2lPower: 3.3
+      heatPump: false
+      frontSuspension: macpherson
+      rearSuspension: multilink
+
+  - id: wey-gaoshan-phev-2026-gaoshan8
+    name: 高山8
+    sourceIds: [wey-gaoshan-official]
+    specs:
+      price: 30.98
+      level: mpv
+      bodyType: mpv
+      energyType: phev
+      seats: 7
+      year: 2026
+      length: 5280
+      width: 1960
+      height: 1900
+      wheelbase: 3145
+      batteryCapacity: 44.28
+      batteryType: nmc
+      cltcRange: 206
+      motorPower: 215
+      zeroTo100: 5.7
+      topSpeed: 200
+      driveType: awd
+      fastChargeTime30to80: 26
+      v2lPower: 3.3
+      heatPump: false
+      frontSuspension: macpherson
+      rearSuspension: multilink
+
+  - id: wey-gaoshan-phev-2026-gaoshan9
+    name: 高山9
+    sourceIds: [wey-gaoshan-official]
+    specs:
+      price: 35.38
+      level: mpv
+      bodyType: mpv
+      energyType: phev
+      seats: 6
+      year: 2026
+      length: 5410
+      width: 1960
+      height: 1890
+      wheelbase: 3275
+      batteryCapacity: 51.55
+      batteryType: nmc
+      cltcRange: 241
+      motorPower: 215
+      zeroTo100: 5.7
+      topSpeed: 200
+      driveType: awd
+      fastChargeTime30to80: 26
+      v2lPower: 3.3
+      heatPump: false
+      frontSuspension: macpherson
+      rearSuspension: multilink
+
+  - id: wey-gaoshan-phev-2026-fuzhi
+    name: 高山福祉版
+    sourceIds: [wey-gaoshan-official]
+    specs:
+      price: 34.98
+      level: mpv
+      bodyType: mpv
+      energyType: phev
+      seats: 6
+      year: 2026
+      length: 5280
+      width: 1960
+      height: 1900
+      wheelbase: 3145
+      batteryCapacity: 44.28
+      batteryType: nmc
+      cltcRange: 206
+      motorPower: 215
+      zeroTo100: 5.7
+      topSpeed: 200
+      driveType: awd
+      fastChargeTime30to80: 26
+      v2lPower: 3.3
+      heatPump: false
+      frontSuspension: macpherson
+      rearSuspension: multilink

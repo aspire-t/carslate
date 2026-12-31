@@ -1,0 +1,94 @@
+brand: 零跑
+series: C11
+slug: leapmotor-c11
+coverage: core
+sources:
+  - id: c11-official-config
+    type: official
+    title: 零跑汽车官网 零跑C11 参数配置
+    url: https://cn.leapmotor.com/parameter-pk-web.html?carTypeId=3
+    retrievedAt: "2026-12-31"
+trims:
+  - id: leapmotor-c11-2027-640-zhixiang
+    name: C11 640智享版
+    sourceIds: [c11-official-config]
+    specs:
+      price: 14.38
+      level: midsize
+      bodyType: suv
+      energyType: bev
+      seats: 5
+      year: 2027
+      length: 4780
+      width: 1905
+      height: 1658
+      wheelbase: 2930
+      curbWeight: 2110
+      trunkVolume: 537
+      batteryCapacity: 81.9
+      batteryType: lfp
+      cltcRange: 640
+      motorPower: 220
+      zeroTo100: 6.1
+      topSpeed: 190
+      driveType: rwd
+      fastChargeTime30to80: 16
+      heatPump: true
+      frontSuspension: double_wishbone
+      rearSuspension: multilink
+
+  - id: leapmotor-c11-2027-640-lidar
+    name: C11 640激光雷达版
+    sourceIds: [c11-official-config]
+    specs:
+      price: 14.98
+      level: midsize
+      bodyType: suv
+      energyType: bev
+      seats: 5
+      year: 2027
+      length: 4780
+      width: 1905
+      height: 1658
+      wheelbase: 2930
+      curbWeight: 2110
+      trunkVolume: 537
+      batteryCapacity: 81.9
+      batteryType: lfp
+      cltcRange: 640
+      motorPower: 220
+      zeroTo100: 6.1
+      topSpeed: 190
+      driveType: rwd
+      fastChargeTime30to80: 16
+      heatPump: true
+      frontSuspension: double_wishbone
+      rearSuspension: multilink
+
+  - id: leapmotor-c11-2027-640-lidar-zun
+    name: C11 640激光雷达智尊版
+    sourceIds: [c11-official-config]
+    specs:
+      price: 15.98
+      level: midsize
+      bodyType: suv
+      energyType: bev
+      seats: 5
+      year: 2027
+      length: 4780
+      width: 1905
+      height: 1658
+      wheelbase: 2930
+      curbWeight: 2110
+      trunkVolume: 537
+      batteryCapacity: 81.9
+      batteryType: lfp
+      cltcRange: 640
+      motorPower: 220
+      zeroTo100: 6.1
+      topSpeed: 190
+      driveType: rwd
+      fastChargeTime30to80: 16
+      heatPump: true
+      frontSuspension: double_wishbone
+      rearSuspension: multilink

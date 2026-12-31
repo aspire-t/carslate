@@ -1,0 +1,43 @@
+brand: 理想
+series: i6
+slug: li-i6
+coverage: core
+sources:
+  - id: li-i6-official
+    type: official
+    title: 理想汽车官网 理想i6 车型页
+    url: https://www.lixiang.com/i6
+    retrievedAt: "2026-12-31"
+  - id: li-i6-official-config
+    type: official
+    title: 理想汽车官网 理想i6 参数配置
+    url: https://www.lixiang.com/configuration.html?carModel=i6
+    retrievedAt: "2026-12-31"
+trims:
+  - id: li-i6-2026-rwd
+    name: 2026款理想i6
+    sourceIds: [li-i6-official-config, li-i6-official]
+    specs:
+      price: 24.98
+      level: large
+      bodyType: suv
+      energyType: bev
+      seats: 5
+      year: 2026
+      length: 4950
+      width: 1935
+      height: 1655
+      wheelbase: 3000
+      batteryCapacity: 96
+      batteryType: lfp
+      cltcRange: 780
+      motorPower: 250
+      zeroTo100: 6.8
+      topSpeed: 200
+      driveType: rwd
+      v2lPower: 3.5
+      heatPump: true
+      frontSuspension: double_wishbone
+      rearSuspension: multilink
+      airSuspension: true
+      fridge: true

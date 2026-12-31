@@ -1,0 +1,206 @@
+brand: 吉利银河
+series: M9
+slug: geely-galaxy-m9
+coverage: core
+sources:
+  - id: galaxy-m9-official
+    type: official
+    title: 吉利银河官网 吉利银河M9 车型页（参数配置）
+    url: https://www.galaxy-geely.com/M9
+    retrievedAt: "2026-12-31"
+trims:
+  - id: galaxy-m9-2026-100-fwd-qihang
+    name: 100km 两驱启航版
+    sourceIds: [galaxy-m9-official]
+    specs:
+      price: 18.38
+      level: large
+      bodyType: suv
+      energyType: phev
+      seats: 6
+      year: 2026
+      length: 5205
+      width: 1999
+      height: 1800
+      wheelbase: 3030
+      curbWeight: 2180
+      batteryCapacity: 18.4
+      batteryType: lfp
+      cltcRange: 100
+      motorPower: 180
+      zeroTo100: 7.7
+      topSpeed: 200
+      driveType: fwd
+      fastChargeTime30to80: 20
+      v2lPower: 6
+      heatPump: false
+      frontSuspension: double_wishbone
+      rearSuspension: multilink
+
+  - id: galaxy-m9-2026-100-fwd-zhihang
+    name: 100km 两驱智航版
+    sourceIds: [galaxy-m9-official]
+    specs:
+      price: 19.28
+      level: large
+      bodyType: suv
+      energyType: phev
+      seats: 6
+      year: 2026
+      length: 5205
+      width: 1999
+      height: 1800
+      wheelbase: 3030
+      curbWeight: 2180
+      batteryCapacity: 18.4
+      batteryType: lfp
+      cltcRange: 100
+      motorPower: 180
+      zeroTo100: 7.7
+      topSpeed: 200
+      driveType: fwd
+      fastChargeTime30to80: 20
+      v2lPower: 6
+      heatPump: false
+      frontSuspension: double_wishbone
+      rearSuspension: multilink
+
+  - id: galaxy-m9-2026-230-fwd-yuanhang
+    name: 230km 两驱远航版
+    sourceIds: [galaxy-m9-official]
+    specs:
+      price: 19.88
+      level: large
+      bodyType: suv
+      energyType: phev
+      seats: 6
+      year: 2026
+      length: 5205
+      width: 1999
+      height: 1800
+      wheelbase: 3030
+      curbWeight: 2400
+      batteryCapacity: 41.46
+      batteryType: lfp
+      cltcRange: 230
+      motorPower: 180
+      zeroTo100: 7.3
+      topSpeed: 200
+      driveType: fwd
+      fastChargeTime30to80: 15
+      v2lPower: 6
+      heatPump: false
+      frontSuspension: double_wishbone
+      rearSuspension: multilink
+
+  - id: galaxy-m9-2026-230-fwd-zhihang
+    name: 230km 两驱智航版
+    sourceIds: [galaxy-m9-official]
+    specs:
+      price: 20.78
+      level: large
+      bodyType: suv
+      energyType: phev
+      seats: 6
+      year: 2026
+      length: 5205
+      width: 1999
+      height: 1800
+      wheelbase: 3030
+      curbWeight: 2400
+      batteryCapacity: 41.46
+      batteryType: lfp
+      cltcRange: 230
+      motorPower: 180
+      zeroTo100: 7.3
+      topSpeed: 200
+      driveType: fwd
+      fastChargeTime30to80: 15
+      v2lPower: 6
+      heatPump: false
+      frontSuspension: double_wishbone
+      rearSuspension: multilink
+
+  - id: galaxy-m9-2026-230-fwd-tansuo
+    name: 230km 两驱探索版
+    sourceIds: [galaxy-m9-official]
+    specs:
+      price: 22.68
+      level: large
+      bodyType: suv
+      energyType: phev
+      seats: 6
+      year: 2026
+      length: 5205
+      width: 1999
+      height: 1800
+      wheelbase: 3030
+      curbWeight: 2400
+      batteryCapacity: 41.46
+      batteryType: lfp
+      cltcRange: 230
+      motorPower: 180
+      zeroTo100: 7.3
+      topSpeed: 200
+      driveType: fwd
+      fastChargeTime30to80: 15
+      v2lPower: 6
+      heatPump: false
+      frontSuspension: double_wishbone
+      rearSuspension: multilink
+
+  - id: galaxy-m9-2026-210-awd-linghang
+    name: 210km 四驱领航版
+    sourceIds: [galaxy-m9-official]
+    specs:
+      price: 24.88
+      level: large
+      bodyType: suv
+      energyType: phev
+      seats: 6
+      year: 2026
+      length: 5205
+      width: 1999
+      height: 1800
+      wheelbase: 3030
+      curbWeight: 2530
+      batteryCapacity: 41.46
+      batteryType: lfp
+      cltcRange: 210
+      motorPower: 520
+      zeroTo100: 4.5
+      topSpeed: 210
+      driveType: awd
+      fastChargeTime30to80: 15
+      v2lPower: 6
+      heatPump: false
+      frontSuspension: double_wishbone
+      rearSuspension: multilink
+
+  - id: galaxy-m9-2026-210-awd-heijin
+    name: 210km 四驱黑金智曜版
+    sourceIds: [galaxy-m9-official]
+    specs:
+      price: 26.98
+      level: large
+      bodyType: suv
+      energyType: phev
+      seats: 6
+      year: 2026
+      length: 5205
+      width: 1999
+      height: 1800
+      wheelbase: 3030
+      curbWeight: 2530
+      batteryCapacity: 41.46
+      batteryType: lfp
+      cltcRange: 210
+      motorPower: 520
+      zeroTo100: 4.5
+      topSpeed: 210
+      driveType: awd
+      fastChargeTime30to80: 15
+      v2lPower: 6
+      heatPump: false
+      frontSuspension: double_wishbone
+      rearSuspension: multilink

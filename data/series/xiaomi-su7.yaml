@@ -1,0 +1,99 @@
+brand: 小米汽车
+series: SU7
+slug: xiaomi-su7
+coverage: core
+sources:
+  - id: su7-official-config
+    type: official
+    title: 小米汽车官网 新一代SU7 参数配置表
+    url: https://www.xiaomiev.com/xiaomi/car-config?active=500023067
+    retrievedAt: "2026-12-31"
+  - id: su7-official
+    type: official
+    title: 小米汽车官网 新一代SU7 车型页
+    url: https://www.xiaomiev.com/su7
+    retrievedAt: "2026-12-31"
+trims:
+  - id: xiaomi-su7-2026-su7
+    name: 新一代 SU7
+    sourceIds: [su7-official-config, su7-official]
+    specs:
+      price: 21.99
+      level: large
+      bodyType: sedan
+      energyType: bev
+      seats: 5
+      year: 2026
+      length: 4997
+      width: 1963
+      height: 1460
+      wheelbase: 3000
+      trunkVolume: 493
+      batteryCapacity: 73
+      batteryType: lfp
+      cltcRange: 720
+      motorPower: 235
+      zeroTo100: 5.28
+      topSpeed: 240
+      driveType: rwd
+      v2lPower: 6.6
+      heatPump: false
+      frontSuspension: double_wishbone
+      rearSuspension: multilink
+      minTurningRadius: 5.7
+
+  - id: xiaomi-su7-2026-pro
+    name: 新一代 SU7 Pro
+    sourceIds: [su7-official-config, su7-official]
+    specs:
+      price: 24.99
+      level: large
+      bodyType: sedan
+      energyType: bev
+      seats: 5
+      year: 2026
+      length: 4997
+      width: 1963
+      height: 1445
+      wheelbase: 3000
+      trunkVolume: 493
+      batteryCapacity: 96.3
+      batteryType: lfp
+      cltcRange: 902
+      motorPower: 235
+      zeroTo100: 5.7
+      topSpeed: 240
+      driveType: rwd
+      v2lPower: 6.6
+      heatPump: false
+      frontSuspension: double_wishbone
+      rearSuspension: multilink
+      minTurningRadius: 5.7
+
+  - id: xiaomi-su7-2026-max
+    name: 新一代 SU7 Max
+    sourceIds: [su7-official-config, su7-official]
+    specs:
+      price: 30.39
+      level: large
+      bodyType: sedan
+      energyType: bev
+      seats: 5
+      year: 2026
+      length: 4997
+      width: 1963
+      height: 1445
+      wheelbase: 3000
+      trunkVolume: 493
+      batteryCapacity: 101.7
+      batteryType: nmc
+      cltcRange: 835
+      motorPower: 508
+      zeroTo100: 3.08
+      topSpeed: 265
+      driveType: awd
+      v2lPower: 6.6
+      heatPump: false
+      frontSuspension: double_wishbone
+      rearSuspension: multilink
+      minTurningRadius: 5.7
