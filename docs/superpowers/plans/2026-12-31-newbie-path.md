@@ -71,7 +71,7 @@
 - `export type Coverage = 'core' | 'full'`（`types.ts`）
 - `Series.coverage: Coverage`；`LoadedTrim.coverage: Coverage`
 - `FieldDef` 删除 `direction`、`required`，新增 `core?: boolean`
-- `export const CORE_FIELD_KEYS: readonly string[]`（17 个，与 Global Constraints 一致）
+- `export const CORE_FIELD_KEYS: readonly string[]`（15 个，与 Global Constraints 一致）
 - `export function requiredFields(coverage: Coverage = 'full'): FieldDef[]`：core 返回核心字段，full 返回全部 `FIELDS`
 - `validateDataset(series: Series[]): ValidationIssue[]`：缺/非法 `coverage` 报 error；full 缺任意字段报 error；core 只缺扩展字段不报错
 - `Loader`：加载时把车系 `coverage` 写入每个 `LoadedTrim.coverage`
@@ -414,7 +414,7 @@ git commit -m "chore: add internal sales selection data and scripts"
 
 - [ ] **Step 1: 按官网/工信部逐条录入 6 个车系**
 
-每个文件包含 `coverage: core`、官方来源、全部主力在售 trim 与 17 核心字段。缺失或官网未公布的核心字段先查工信部申报信息；仍无法核实的配置不要录入，并在提交说明记录原因。价格统一为万元，尺寸 mm，电池 kWh，续航 km，功率 kW，快充 kW。
+每个文件包含 `coverage: core`、官方来源、全部主力在售 trim 与 15 核心字段。缺失或官网未公布的核心字段先查工信部申报信息；仍无法核实的配置不要录入，并在提交说明记录原因。价格统一为万元，尺寸 mm，电池 kWh，续航 km，功率 kW，快充 kW。
 
 - [ ] **Step 2: 校验与覆盖率检查**
 
