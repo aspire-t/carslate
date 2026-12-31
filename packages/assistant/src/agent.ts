@@ -15,6 +15,8 @@ export interface RunAgentTurnOptions {
   onEvent?: (event: AgentEvent) => void;
 }
 
+const MAX_TOOL_CALLS_PER_ROUND = 8;
+
 export async function runAgentTurn(
   opts: RunAgentTurnOptions
 ): Promise<{ text: string }> {
@@ -42,13 +44,25 @@ export async function runAgentTurn(
       throw new Error('tool_round_limit');
     }
 
+    if (typeof response.content === 'string' && response.content.length > 0) {
+      opts.onEvent?.({ type: 'delta', text: response.content });
+    }
+
     working.push({
       role: 'assistant',
       content: response.content,
       tool_calls: response.toolCalls,
     });
 
-    for (const call of response.toolCalls) {
+    for (const [index, call] of response.toolCalls.entries()) {
+      if (index >= MAX_TOOL_CALLS_PER_ROUND) {
+        working.push({
+          role: 'tool',
+          tool_call_id: call.id,
+          content: JSON.stringify({ error: 'too_many_tool_calls' }),
+        });
+        continue;
+      }
       const name = call.function.name;
       opts.onEvent?.({ type: 'status', message: '正在查询：' + name });
       let args: Record<string, unknown>;

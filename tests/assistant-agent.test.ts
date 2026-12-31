@@ -135,6 +135,40 @@ test('runAgentTurn：工具参数非法不崩溃；超过轮数发 error 事件�
   assert.equal(events.some((e) => e.type === 'done'), false);
 });
 
+test('runAgentTurn：单轮工具调用数封顶，附带文本作为 delta 发出', async () => {
+  const calls: ChatMessage[][] = [];
+  const events: AgentEvent[] = [];
+  const manyCalls = Array.from({ length: 9 }, (_, i) => ({
+    id: `c${i}`,
+    type: 'function' as const,
+    function: { name: 'search_cars', arguments: '{"query":"小米"}' },
+  }));
+  const scripted = [
+    { content: '我先查一下公开参数。', toolCalls: manyCalls },
+    { content: '查完了。', toolCalls: [] },
+  ];
+  const client: ModelClient = {
+    async complete(messages) {
+      calls.push(messages);
+      return scripted.shift()!;
+    },
+  };
+  const result = await runAgentTurn({
+    messages: [{ role: 'user', content: '查一下' }],
+    client,
+    ctx: makeCtx(),
+    maxToolRounds: 6,
+    onEvent: (e) => events.push(e),
+  });
+  assert.equal(result.text, '查完了。');
+  assert.equal(events[0].type, 'delta');
+  assert.equal(events[0].type === 'delta' && events[0].text, '我先查一下公开参数。');
+  const toolMessages = calls[1].filter((m) => m.role === 'tool');
+  assert.equal(toolMessages.length, 9);
+  assert.equal(toolMessages[8].content, '{"error":"too_many_tool_calls"}');
+  assert.notEqual(toolMessages[0].content, '{"error":"too_many_tool_calls"}');
+});
+
 test('createOpenAIClient：请求 URL/头/体正确并映射 tool_calls', async () => {
   let requestedUrl = '';
   let requestedInit: RequestInit | undefined;

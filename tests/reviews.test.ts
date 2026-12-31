@@ -98,6 +98,48 @@ test('review 校验：合法数据无错误，非法字段逐项报错', () => {
   );
 });
 
+test('review 校验：文件名与系列不一致、points 超过 4 条、非数组 points 与解析错误', () => {
+  const valid = validReviewData();
+  const mismatched = structuredClone(valid);
+  mismatched.seriesReviews[0].fileName = 'other-car.yaml';
+  assert.match(
+    validateReviews(mismatched, new Set(['test-car'])).map((i) => i.message).join('\n'),
+    /文件名不一致/
+  );
+
+  const tooMany = structuredClone(valid);
+  tooMany.seriesReviews[0].reviews[0].points = Array.from({ length: 5 }, () => ({
+    dimension: 'space' as const,
+    summary: '观点',
+  }));
+  assert.match(
+    validateReviews(tooMany, new Set(['test-car'])).map((i) => i.message).join('\n'),
+    /不能超过 4 条/
+  );
+
+  const nonArray = structuredClone(valid);
+  (nonArray.seriesReviews[0].reviews[0] as any).points = 'bad';
+  assert.match(
+    validateReviews(nonArray, new Set(['test-car'])).map((i) => i.message).join('\n'),
+    /points 不能为空/
+  );
+  const view = buildSeriesReviewView(
+    { slug: 'test-car', brand: '测试', series: '车型' },
+    nonArray.seriesReviews[0],
+    nonArray.reviewers
+  );
+  assert.ok(view.dimensions.every((d) => d.points.length === 0));
+
+  const loadError: ReviewDataset = {
+    reviewers: valid.reviewers,
+    seriesReviews: [{ seriesSlug: '', reviews: [], fileName: 'broken.yaml', loadError: 'YAML 解析失败: bad' }],
+  };
+  assert.match(
+    validateReviews(loadError, new Set(['test-car'])).map((i) => i.message).join('\n'),
+    /YAML 解析失败/
+  );
+});
+
 test('review 视图：六维度固定顺序、按日期倒序、空维度存在', () => {
   const series: SeriesRef = { slug: 'test-car', brand: '测试', series: '车型' };
   const reviewers = [{ id: 'chenzhen', name: '陈震（萝卜报告）' }];

@@ -174,6 +174,7 @@ export function createAssistantServer(opts: CreateAssistantServerOptions = {}): 
     res.setHeader('Content-Type', 'text/event-stream; charset=utf-8');
     res.setHeader('Cache-Control', 'no-cache');
     res.setHeader('Connection', 'keep-alive');
+    res.setHeader('X-Accel-Buffering', 'no');
     res.flushHeaders();
 
     const writeEvent = (event: AgentEvent) => {

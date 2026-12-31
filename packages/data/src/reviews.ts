@@ -57,11 +57,21 @@ export function loadReviewDataset(
       .filter((f) => f.endsWith('.yaml') || f.endsWith('.yml'))
       .sort();
     for (const file of files) {
-      const parsed = parse(readFileSync(join(reviewsDir, file), 'utf8')) as Partial<SeriesReviews> | null;
-      seriesReviews.push({
-        seriesSlug: parsed?.seriesSlug ?? '',
-        reviews: Array.isArray(parsed?.reviews) ? parsed.reviews : [],
-      });
+      try {
+        const parsed = parse(readFileSync(join(reviewsDir, file), 'utf8')) as Partial<SeriesReviews> | null;
+        seriesReviews.push({
+          seriesSlug: parsed?.seriesSlug ?? '',
+          reviews: Array.isArray(parsed?.reviews) ? parsed.reviews : [],
+          fileName: file,
+        });
+      } catch (err) {
+        seriesReviews.push({
+          seriesSlug: '',
+          reviews: [],
+          fileName: file,
+          loadError: `YAML 解析失败: ${err instanceof Error ? err.message : String(err)}`,
+        });
+      }
     }
   }
 
@@ -100,10 +110,20 @@ export function validateReviews(
 
   for (const sr of seriesReviews) {
     const slug = sr?.seriesSlug;
-    const file = `reviews/${slug || '(unknown)'}`;
+    const file = `reviews/${sr?.fileName || slug || '(unknown)'}`;
+    if (sr?.loadError) {
+      err(file, sr.loadError);
+      continue;
+    }
     if (!slug || typeof slug !== 'string') {
       err(file, 'seriesSlug 缺失');
       continue;
+    }
+    if (sr.fileName) {
+      const base = sr.fileName.replace(/\.(?:yaml|yml)$/, '');
+      if (base !== slug) {
+        err(file, `seriesSlug 与文件名不一致: ${slug} ≠ ${base}`);
+      }
     }
     if (!knownSeriesSlugs.has(slug)) err(file, `seriesSlug 不在已有车系中: ${slug}`);
     if (seenSeries.has(slug)) err(file, `seriesSlug 重复: ${slug}`);
@@ -141,6 +161,7 @@ export function validateReviews(
       }
       const points = Array.isArray(review?.points) ? review.points : [];
       if (points.length === 0) err(file, `[${rid}] points 不能为空`);
+      else if (points.length > 4) err(file, `[${rid}] points 不能超过 4 条`);
 
       for (const point of points) {
         if (!REVIEW_DIMENSIONS.includes(point?.dimension as ReviewDimension)) {
@@ -183,7 +204,8 @@ export function buildSeriesReviewView(
   const dimensions: ReviewDimensionGroup[] = REVIEW_DIMENSIONS.map((key) => {
     const entries: Array<{ view: ReviewPointView; reviewId: string }> = [];
     for (const review of reviews) {
-      for (const point of review.points ?? []) {
+      const points = Array.isArray(review.points) ? review.points : [];
+      for (const point of points) {
         if (point.dimension !== key) continue;
         entries.push({
           reviewId: review.id,

@@ -74,6 +74,10 @@ export interface Review {
 export interface SeriesReviews {
   seriesSlug: string;
   reviews: Review[];
+  /** 加载时记录来源文件名，用于校验 seriesSlug 与文件名一致 */
+  fileName?: string;
+  /** YAML 解析失败等加载阶段错误 */
+  loadError?: string;
 }
 
 export interface ReviewDataset {

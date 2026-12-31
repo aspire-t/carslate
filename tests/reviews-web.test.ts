@@ -113,6 +113,7 @@ test('buildReviewIndex：只列有观点车系，按数据集顺序，维度固�
   };
   const index = buildReviewIndex(list, data, '2026-12-31');
   assert.equal(index.generatedAt, '2026-12-31');
+  assert.equal(index.updatedAt, '2026-12-31');
   assert.deepEqual(index.series.map((s) => s.slug), ['first', 'third']);
   assert.deepEqual(index.series[0].dimensions, ['smart']);
   assert.deepEqual(index.series[1].dimensions, ['space', 'power']);

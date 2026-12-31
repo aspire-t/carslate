@@ -63,6 +63,7 @@ export function buildReviewIndex(
   generatedAt: string
 ): {
   generatedAt: string;
+  updatedAt: string;
   series: Array<{ slug: string; brand: string; series: string; dimensions: ReviewDimension[] }>;
 } {
   const series = [] as Array<{ slug: string; brand: string; series: string; dimensions: ReviewDimension[] }>;
@@ -76,5 +77,5 @@ export function buildReviewIndex(
     if (dimensions.length === 0) continue;
     series.push({ slug: item.slug, brand: item.brand, series: item.series, dimensions });
   }
-  return { generatedAt, series };
+  return { generatedAt, updatedAt: generatedAt, series };
 }

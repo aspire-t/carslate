@@ -66,7 +66,7 @@ export function renderAssistantPageBody(chatApiUrl: string): string {
     <p id="assistant-status" class="assistant-status" role="status"></p>
     <form id="assistant-form" class="assistant-form">
       <label class="assistant-label" for="assistant-input">输入你的选车问题</label>
-      <textarea id="assistant-input" name="message" rows="3" placeholder="例如：20 万以内有哪些 5 座纯电 SUV？" autocomplete="off"></textarea>
+      <textarea id="assistant-input" name="message" rows="3" maxlength="4000" placeholder="例如：20 万以内有哪些 5 座纯电 SUV？" autocomplete="off"></textarea>
       <div class="assistant-actions">
         <button id="assistant-send" type="submit" class="button">发送</button>
         <button id="assistant-stop" type="button" class="button secondary" disabled>停止</button>

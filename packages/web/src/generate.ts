@@ -1,5 +1,5 @@
 import { mkdirSync, copyFileSync, writeFileSync, rmSync } from 'node:fs';
-import { join, dirname } from 'node:path';
+import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
 import {
@@ -30,7 +30,9 @@ import { renderAssistantPageBody } from './assistant-page.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const WEB_ROOT = join(HERE, '..');
-const DIST = join(WEB_ROOT, 'dist');
+const DIST = process.env.WEB_DIST?.trim()
+  ? resolve(process.env.WEB_DIST)
+  : join(WEB_ROOT, 'dist');
 const SITE_URL = (process.env.SITE_URL || 'https://carcompare.example').replace(/\/$/, '');
 const CHAT_API_URL = process.env.CHAT_API_URL?.trim() || '';
 const CHAT_ENABLED = CHAT_API_URL !== '';
@@ -791,6 +793,7 @@ async function main(): Promise<void> {
         path: '/assistant.html',
         body: renderAssistantPageBody(CHAT_API_URL),
         scripts: ['/assets/assistant.js'],
+        noindex: true,
       })
     );
   }

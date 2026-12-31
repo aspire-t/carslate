@@ -1,37 +1,23 @@
-interface ChatMessage {
-  role: 'user' | 'assistant';
-  content: string;
-}
+import {
+  buildRequestMessages,
+  errorMessage as mapErrorMessage,
+  parseSseBuffer,
+  parseSseChunk,
+  parseStoredMessages,
+  STORAGE_KEY,
+  type ChatEvent,
+  type ChatMessage,
+} from './assistant-core';
 
-interface ChatEvent {
-  type?: string;
-  message?: string;
-  text?: string;
-}
-
-const STORAGE_KEY = 'carcompare.assistant.messages.v1';
 const UNAVAILABLE_TEXT = '助手暂不可用';
 
 function el<T extends HTMLElement>(id: string): T | null {
   return document.getElementById(id) as T | null;
 }
 
-function isChatMessage(value: unknown): value is ChatMessage {
-  if (!value || typeof value !== 'object') return false;
-  const item = value as { role?: unknown; content?: unknown };
-  return (
-    (item.role === 'user' || item.role === 'assistant') &&
-    typeof item.content === 'string'
-  );
-}
-
 function loadMessages(): ChatMessage[] {
   try {
-    const raw = window.sessionStorage.getItem(STORAGE_KEY);
-    if (!raw) return [];
-    const parsed: unknown = JSON.parse(raw);
-    if (!Array.isArray(parsed)) return [];
-    return parsed.filter(isChatMessage).map((m) => ({ role: m.role, content: m.content }));
+    return parseStoredMessages(window.sessionStorage.getItem(STORAGE_KEY));
   } catch {
     return [];
   }
@@ -65,14 +51,9 @@ class ChatRequestError extends Error {
   }
 }
 
-function errorMessage(error: unknown): string {
-  if (error instanceof ChatRequestError) {
-    if (error.status === 503 || error.code === 'assistant_not_configured') return UNAVAILABLE_TEXT;
-    if (error.status === 429 || error.code === 'rate_limited') return '请求过于频繁，请稍后重试';
-    if (error.status === 413 || error.code === 'payload_too_large') return '问题内容过长，请精简后重试';
-    if (error.status === 400 || error.code === 'invalid_request') return '请求内容不合法，请检查后重试';
-  }
-  return '请求失败，请稍后重试';
+function describeError(error: unknown): string {
+  if (error instanceof ChatRequestError) return mapErrorMessage(error.status, error.code);
+  return mapErrorMessage(0, '');
 }
 
 function makeMessageElement(role: ChatMessage['role'], text: string): { wrapper: HTMLElement; bubble: HTMLElement } {
@@ -162,23 +143,6 @@ function bootAssistantPage(): void {
     void bubble;
   };
 
-  const handleSseChunk = (
-    chunk: string,
-    onEvent: (event: ChatEvent) => void
-  ): void => {
-    for (const line of chunk.split(/\r?\n/)) {
-      if (!line.startsWith('data:')) continue;
-      const payload = line.slice('data:'.length).trim();
-      if (!payload) continue;
-      try {
-        const event = JSON.parse(payload) as ChatEvent;
-        if (event && typeof event === 'object') onEvent(event);
-      } catch {
-        // 忽略格式不完整的单个事件，继续读取后续事件
-      }
-    }
-  };
-
   const streamChat = async (
     body: { messages: ChatMessage[] },
     signal: AbortSignal,
@@ -209,16 +173,14 @@ function bootAssistantPage(): void {
       const { value, done } = await reader.read();
       if (done) break;
       buffer += decoder.decode(value, { stream: true });
-      let boundary = buffer.indexOf('\n\n');
-      while (boundary !== -1) {
-        const chunk = buffer.slice(0, boundary);
-        buffer = buffer.slice(boundary + 2);
-        handleSseChunk(chunk, onEvent);
-        boundary = buffer.indexOf('\n\n');
-      }
+      const parsed = parseSseBuffer(buffer);
+      buffer = parsed.rest;
+      for (const event of parsed.events) onEvent(event);
     }
     buffer += decoder.decode();
-    if (buffer.trim()) handleSseChunk(buffer, onEvent);
+    if (buffer.trim()) {
+      for (const event of parseSseChunk(buffer)) onEvent(event);
+    }
   };
 
   const sendMessage = async (): Promise<void> => {
@@ -229,7 +191,7 @@ function bootAssistantPage(): void {
       return;
     }
     if (!chatUrl) {
-      setStatus(errorMessage(undefined));
+      setStatus(describeError(undefined));
       return;
     }
 
@@ -269,13 +231,16 @@ function bootAssistantPage(): void {
 
     try {
       await streamChat(
-        { messages: messages.map(({ role, content: text }) => ({ role, content: text })) },
+        { messages: buildRequestMessages(messages) },
         controller.signal,
         onEvent
       );
       if (myRun !== runSeq) return;
+      const hasReply = assistantText.trim().length > 0;
       finishAssistantMessage(wrapper, bubble, assistantText);
-      if (!statusEl.textContent || statusEl.textContent === '正在思考…' || statusEl.textContent.startsWith('正在查询')) {
+      if (!hasReply) {
+        setStatus('未获得回答，请重试');
+      } else if (!statusEl.textContent || statusEl.textContent === '正在思考…' || statusEl.textContent.startsWith('正在查询')) {
         setStatus('');
       }
     } catch (error) {
@@ -285,7 +250,7 @@ function bootAssistantPage(): void {
         setStatus('已停止');
       } else {
         finishAssistantMessage(wrapper, bubble, assistantText);
-        setStatus(errorMessage(error));
+        setStatus(describeError(error));
       }
     } finally {
       if (myRun === runSeq) {

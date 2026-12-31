@@ -103,7 +103,7 @@ reviews:
 - `/guide.html` 新手选车：按预算、车身、能源、座位等硬条件筛选，不排序、不打分
 - `/shortlist.html` 我的候选、`/compare/local.html` 本地对比、`/dictionary.html` 参数解读
 - `/api/cars.json`、`/api/trims.json`、`/api/series/<slug>.json`、`/api/compare/<pair>.json` 静态 JSON API
-- `/api/reviews/<slug>.json`（所有车系均生成，无观点时 `dimensions` 为空数组）与 `/api/reviews/index.json`（仅列有观点车系，按数据集顺序）
+- `/api/reviews/<slug>.json`（所有车系均生成，无观点时 `dimensions` 为空数组）与 `/api/reviews/index.json`（仅列有观点车系，按数据集顺序；`generatedAt` 与 `updatedAt` 同值）
 - `/assistant.html` 问车参对话页（仅构建时设置 `CHAT_API_URL` 后存在，不写入 sitemap）
 - `/sitemap.xml`、`/robots.txt`
 
@@ -154,6 +154,7 @@ npm run dev:assistant
 - 模型配置（三者都非空才视为已配置）：`LLM_BASE_URL`（OpenAI 兼容 `/chat/completions` 基础地址）、`LLM_API_KEY`、`LLM_MODEL`。未配置时 `GET /api/health` 返回 `configured: false`，`POST /api/chat` 返回 503
 - `PORT`：助手服务监听端口，默认 `8787`
 - `WEB_DIST`：静态站产物目录，默认 `packages/web/dist/`
+- `SITE_URL`：工具返回的页面链接所用站点地址，默认 `https://carcompare.example`
 - `ALLOWED_ORIGIN`：需要跨域调用时允许的来源；为空则不强加 CORS 响应头
 - `TRUST_PROXY=1`：信任反向代理的 `X-Forwarded-For` 作为限流客户端 IP
 - 可选限制：`MAX_BODY_BYTES`、`MAX_MESSAGES`、`MAX_MESSAGE_CHARS`、`MAX_TOOL_ROUNDS`、`REQUEST_TIMEOUT_MS`、`RATE_LIMIT_PER_MINUTE`
@@ -162,6 +163,8 @@ npm run dev:assistant
 
 - `GET /api/health`：返回 `{ "status": "ok", "configured": true|false }`
 - `POST /api/chat`：请求体 `{ "messages": [{ "role": "user"|"assistant", "content": "..." }] }`，以 SSE 返回 `data: { "type": "status"|"delta"|"error"|"done", ... }` 事件；服务端无状态、不落库，对话历史由浏览器 `sessionStorage` 保存
+
+助手服务启动时加载一次数据，修改 `data/` 后需重启进程。
 
 静态站构建时设置 `CHAT_API_URL` 才会生成助手页并显示入口，例如：
 
