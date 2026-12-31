@@ -1,0 +1,528 @@
+{
+  "period": "2026-01..2026-11",
+  "rule": "每月指导价区间与15-30万有交集的车型取销量Top20，按月数降序、并列按单月最高销量降序",
+  "series": [
+    {
+      "name": "Model Y",
+      "brand": "特斯拉",
+      "slugHint": "tesla-model-y",
+      "monthsInTop20": 11,
+      "maxMonthlySales": 50359,
+      "inTop20": true,
+      "inFullTier": true
+    },
+    {
+      "name": "小米YU7",
+      "brand": "小米汽车",
+      "slugHint": "xiaomi-yu7",
+      "monthsInTop20": 11,
+      "maxMonthlySales": 37869,
+      "inTop20": true,
+      "inFullTier": true
+    },
+    {
+      "name": "钛7 PHEV",
+      "brand": "方程豹",
+      "slugHint": "fangchengbao-tai7-phev",
+      "monthsInTop20": 11,
+      "maxMonthlySales": 17116,
+      "inTop20": true,
+      "inFullTier": true
+    },
+    {
+      "name": "海狮06EV",
+      "brand": "比亚迪",
+      "slugHint": "byd-haishi-06ev",
+      "monthsInTop20": 11,
+      "maxMonthlySales": 15659,
+      "inTop20": true,
+      "inFullTier": true
+    },
+    {
+      "name": "理想i6",
+      "brand": "理想汽车",
+      "slugHint": "li-i6",
+      "monthsInTop20": 10,
+      "maxMonthlySales": 24198,
+      "inTop20": true,
+      "inFullTier": true
+    },
+    {
+      "name": "小米SU7",
+      "brand": "小米汽车",
+      "slugHint": "xiaomi-su7",
+      "monthsInTop20": 9,
+      "maxMonthlySales": 26826,
+      "inTop20": true,
+      "inFullTier": true
+    },
+    {
+      "name": "小鹏MONA M03",
+      "brand": "小鹏汽车",
+      "slugHint": "xpeng-mona-m03",
+      "monthsInTop20": 8,
+      "maxMonthlySales": 14160,
+      "inTop20": true,
+      "inFullTier": true
+    },
+    {
+      "name": "Model 3",
+      "brand": "特斯拉",
+      "slugHint": "tesla-model-3",
+      "monthsInTop20": 7,
+      "maxMonthlySales": 20787,
+      "inTop20": true,
+      "inFullTier": true
+    },
+    {
+      "name": "理想L6",
+      "brand": "理想汽车",
+      "slugHint": "li-l6",
+      "monthsInTop20": 7,
+      "maxMonthlySales": 10666,
+      "inTop20": true,
+      "inFullTier": true
+    },
+    {
+      "name": "宋Ultra EV",
+      "brand": "比亚迪",
+      "slugHint": "byd-song-ultra-ev",
+      "monthsInTop20": 7,
+      "maxMonthlySales": 9877,
+      "inTop20": true,
+      "inFullTier": true
+    },
+    {
+      "name": "长安启源A06",
+      "brand": "长安启源",
+      "slugHint": "changan-qiyuan-a06",
+      "monthsInTop20": 6,
+      "maxMonthlySales": 6326,
+      "inTop20": true,
+      "inFullTier": true
+    },
+    {
+      "name": "问界M7",
+      "brand": "AITO问界",
+      "slugHint": "aito-m7",
+      "monthsInTop20": 5,
+      "maxMonthlySales": 26454,
+      "inTop20": true,
+      "inFullTier": true
+    },
+    {
+      "name": "问界M6",
+      "brand": "AITO问界",
+      "slugHint": "aito-m6",
+      "monthsInTop20": 5,
+      "maxMonthlySales": 18148,
+      "inTop20": true,
+      "inFullTier": true
+    },
+    {
+      "name": "钛7 EV",
+      "brand": "方程豹",
+      "slugHint": "fangchengbao-tai7-ev",
+      "monthsInTop20": 5,
+      "maxMonthlySales": 13871,
+      "inTop20": true,
+      "inFullTier": true
+    },
+    {
+      "name": "firefly萤火虫",
+      "brand": "firefly萤火虫",
+      "slugHint": "firefly",
+      "monthsInTop20": 5,
+      "maxMonthlySales": 10367,
+      "inTop20": true,
+      "inFullTier": true
+    },
+    {
+      "name": "深蓝L06",
+      "brand": "深蓝汽车",
+      "slugHint": "deepal-l06",
+      "monthsInTop20": 5,
+      "maxMonthlySales": 7977,
+      "inTop20": true,
+      "inFullTier": true
+    },
+    {
+      "name": "零跑C11",
+      "brand": "零跑汽车",
+      "slugHint": "leapmotor-c11",
+      "monthsInTop20": 5,
+      "maxMonthlySales": 7935,
+      "inTop20": true,
+      "inFullTier": true
+    },
+    {
+      "name": "银河E5",
+      "brand": "吉利银河",
+      "slugHint": "geely-galaxy-e5",
+      "monthsInTop20": 5,
+      "maxMonthlySales": 6897,
+      "inTop20": true,
+      "inFullTier": true
+    },
+    {
+      "name": "高山 PHEV",
+      "brand": "魏牌",
+      "slugHint": "wey-gaoshan-phev",
+      "monthsInTop20": 5,
+      "maxMonthlySales": 6707,
+      "inTop20": true,
+      "inFullTier": true
+    },
+    {
+      "name": "长城H10",
+      "brand": "哈弗",
+      "slugHint": "haval-h10",
+      "monthsInTop20": 4,
+      "maxMonthlySales": 16820,
+      "inTop20": true,
+      "inFullTier": true
+    },
+    {
+      "name": "小鹏MONA L03",
+      "brand": "小鹏汽车",
+      "slugHint": "xpeng-mona-l03",
+      "monthsInTop20": 4,
+      "maxMonthlySales": 16563,
+      "inTop20": false,
+      "inFullTier": false
+    },
+    {
+      "name": "大唐EV",
+      "brand": "比亚迪",
+      "slugHint": "byd-datang-ev",
+      "monthsInTop20": 4,
+      "maxMonthlySales": 11658,
+      "inTop20": false,
+      "inFullTier": false
+    },
+    {
+      "name": "零跑D19",
+      "brand": "零跑汽车",
+      "slugHint": "leapmotor-d19",
+      "monthsInTop20": 4,
+      "maxMonthlySales": 10043,
+      "inTop20": false,
+      "inFullTier": false
+    },
+    {
+      "name": "宋Ultra DM",
+      "brand": "比亚迪",
+      "slugHint": "byd-song-ultra-dm",
+      "monthsInTop20": 4,
+      "maxMonthlySales": 8408,
+      "inTop20": false,
+      "inFullTier": false
+    },
+    {
+      "name": "ZEEKR 7X",
+      "brand": "极氪",
+      "slugHint": "zeekr-7x",
+      "monthsInTop20": 4,
+      "maxMonthlySales": 6468,
+      "inTop20": false,
+      "inFullTier": false
+    },
+    {
+      "name": "小米澎程N70",
+      "brand": "小米汽车",
+      "slugHint": "xiaomi-pengcheng-n70",
+      "monthsInTop20": 3,
+      "maxMonthlySales": 14545,
+      "inTop20": false,
+      "inFullTier": false
+    },
+    {
+      "name": "MG 07 EV",
+      "brand": "MG",
+      "slugHint": "mg-07-ev",
+      "monthsInTop20": 3,
+      "maxMonthlySales": 13307,
+      "inTop20": false,
+      "inFullTier": false
+    },
+    {
+      "name": "哈弗猛龙PHEV",
+      "brand": "哈弗",
+      "slugHint": "haval-menglong-phev",
+      "monthsInTop20": 3,
+      "maxMonthlySales": 7603,
+      "inTop20": false,
+      "inFullTier": false
+    },
+    {
+      "name": "华境S",
+      "brand": "华境",
+      "slugHint": "huajing-s",
+      "monthsInTop20": 3,
+      "maxMonthlySales": 7416,
+      "inTop20": false,
+      "inFullTier": false
+    },
+    {
+      "name": "小鹏GX",
+      "brand": "小鹏汽车",
+      "slugHint": "xpeng-gx",
+      "monthsInTop20": 3,
+      "maxMonthlySales": 7016,
+      "inTop20": false,
+      "inFullTier": false
+    },
+    {
+      "name": "钛3",
+      "brand": "方程豹",
+      "slugHint": "fangchengbao-tai3",
+      "monthsInTop20": 3,
+      "maxMonthlySales": 6086,
+      "inTop20": false,
+      "inFullTier": false
+    },
+    {
+      "name": "宋L DM",
+      "brand": "比亚迪",
+      "slugHint": "byd-song-l-dm",
+      "monthsInTop20": 3,
+      "maxMonthlySales": 5581,
+      "inTop20": false,
+      "inFullTier": false
+    },
+    {
+      "name": "小米澎程N90",
+      "brand": "小米汽车",
+      "slugHint": "xiaomi-pengcheng-n90",
+      "monthsInTop20": 2,
+      "maxMonthlySales": 20038,
+      "inTop20": false,
+      "inFullTier": false
+    },
+    {
+      "name": "ID.AURA T6",
+      "brand": "大众",
+      "slugHint": "vw-id-aura-t6",
+      "monthsInTop20": 2,
+      "maxMonthlySales": 12032,
+      "inTop20": false,
+      "inFullTier": false
+    },
+    {
+      "name": "银河TT",
+      "brand": "吉利银河",
+      "slugHint": "geely-galaxy-tt",
+      "monthsInTop20": 2,
+      "maxMonthlySales": 10491,
+      "inTop20": false,
+      "inFullTier": false
+    },
+    {
+      "name": "长安启源Q06",
+      "brand": "长安启源",
+      "slugHint": "changan-qiyuan-q06",
+      "monthsInTop20": 2,
+      "maxMonthlySales": 10403,
+      "inTop20": false,
+      "inFullTier": false
+    },
+    {
+      "name": "极狐 阿尔法T7",
+      "brand": "ARCFOX极狐",
+      "slugHint": "arcfox-alpha-t7",
+      "monthsInTop20": 2,
+      "maxMonthlySales": 10321,
+      "inTop20": false,
+      "inFullTier": false
+    },
+    {
+      "name": "ZEEKR 007GT",
+      "brand": "极氪",
+      "slugHint": "zeekr-007gt",
+      "monthsInTop20": 2,
+      "maxMonthlySales": 7837,
+      "inTop20": false,
+      "inFullTier": false
+    },
+    {
+      "name": "银河M9",
+      "brand": "吉利银河",
+      "slugHint": "geely-galaxy-m9",
+      "monthsInTop20": 2,
+      "maxMonthlySales": 6592,
+      "inTop20": false,
+      "inFullTier": false
+    },
+    {
+      "name": "海狮06DM",
+      "brand": "比亚迪",
+      "slugHint": "byd-haishi-06dm",
+      "monthsInTop20": 2,
+      "maxMonthlySales": 6503,
+      "inTop20": false,
+      "inFullTier": false
+    },
+    {
+      "name": "尚界Z7",
+      "brand": "尚界",
+      "slugHint": "shangjie-z7",
+      "monthsInTop20": 2,
+      "maxMonthlySales": 6296,
+      "inTop20": false,
+      "inFullTier": false
+    },
+    {
+      "name": "尚界H5",
+      "brand": "尚界",
+      "slugHint": "shangjie-h5",
+      "monthsInTop20": 2,
+      "maxMonthlySales": 4681,
+      "inTop20": false,
+      "inFullTier": false
+    },
+    {
+      "name": "银河星耀8 PHEV",
+      "brand": "吉利银河",
+      "slugHint": "geely-galaxy-xingyao-8-phev",
+      "monthsInTop20": 2,
+      "maxMonthlySales": 3817,
+      "inTop20": false,
+      "inFullTier": false
+    },
+    {
+      "name": "小鹏MONA L05",
+      "brand": "小鹏汽车",
+      "slugHint": "xpeng-mona-l05",
+      "monthsInTop20": 1,
+      "maxMonthlySales": 15050,
+      "inTop20": false,
+      "inFullTier": false
+    },
+    {
+      "name": "别克至境E7",
+      "brand": "别克",
+      "slugHint": "buick-zhijing-e7",
+      "monthsInTop20": 1,
+      "maxMonthlySales": 7668,
+      "inTop20": false,
+      "inFullTier": false
+    },
+    {
+      "name": "海豹06EV",
+      "brand": "比亚迪",
+      "slugHint": "byd-haibao-06ev",
+      "monthsInTop20": 1,
+      "maxMonthlySales": 7081,
+      "inTop20": false,
+      "inFullTier": false
+    },
+    {
+      "name": "海豹08EV",
+      "brand": "比亚迪",
+      "slugHint": "byd-haibao-08ev",
+      "monthsInTop20": 1,
+      "maxMonthlySales": 6926,
+      "inTop20": false,
+      "inFullTier": false
+    },
+    {
+      "name": "零跑C16",
+      "brand": "零跑汽车",
+      "slugHint": "leapmotor-c16",
+      "monthsInTop20": 1,
+      "maxMonthlySales": 6462,
+      "inTop20": false,
+      "inFullTier": false
+    },
+    {
+      "name": "领克07GT",
+      "brand": "领克",
+      "slugHint": "lynk-co-07gt",
+      "monthsInTop20": 1,
+      "maxMonthlySales": 6056,
+      "inTop20": false,
+      "inFullTier": false
+    },
+    {
+      "name": "极狐 阿尔法S5",
+      "brand": "ARCFOX极狐",
+      "slugHint": "arcfox-alpha-s5",
+      "monthsInTop20": 1,
+      "maxMonthlySales": 6046,
+      "inTop20": false,
+      "inFullTier": false
+    },
+    {
+      "name": "深蓝S07",
+      "brand": "深蓝汽车",
+      "slugHint": "deepal-s07",
+      "monthsInTop20": 1,
+      "maxMonthlySales": 5988,
+      "inTop20": false,
+      "inFullTier": false
+    },
+    {
+      "name": "乐道L80",
+      "brand": "乐道",
+      "slugHint": "onvo-l80",
+      "monthsInTop20": 1,
+      "maxMonthlySales": 5949,
+      "inTop20": false,
+      "inFullTier": false
+    },
+    {
+      "name": "秦PLUS EV",
+      "brand": "比亚迪",
+      "slugHint": "byd-qin-plus-ev",
+      "monthsInTop20": 1,
+      "maxMonthlySales": 5332,
+      "inTop20": false,
+      "inFullTier": false
+    },
+    {
+      "name": "领克08 EM-P",
+      "brand": "领克",
+      "slugHint": "lynk-co-08-em-p",
+      "monthsInTop20": 1,
+      "maxMonthlySales": 4124,
+      "inTop20": false,
+      "inFullTier": false
+    },
+    {
+      "name": "智界R7",
+      "brand": "智界",
+      "slugHint": "luxeed-r7",
+      "monthsInTop20": 1,
+      "maxMonthlySales": 3821,
+      "inTop20": false,
+      "inFullTier": false
+    },
+    {
+      "name": "红旗HS6 PHEV",
+      "brand": "红旗",
+      "slugHint": "hongqi-hs6-phev",
+      "monthsInTop20": 1,
+      "maxMonthlySales": 3767,
+      "inTop20": false,
+      "inFullTier": false
+    },
+    {
+      "name": "岚图FREE",
+      "brand": "岚图",
+      "slugHint": "voyah-free",
+      "monthsInTop20": 1,
+      "maxMonthlySales": 3565,
+      "inTop20": false,
+      "inFullTier": false
+    },
+    {
+      "name": "ZEEKR 001",
+      "brand": "极氪",
+      "slugHint": "zeekr-001",
+      "monthsInTop20": 1,
+      "maxMonthlySales": 3205,
+      "inTop20": false,
+      "inFullTier": false
+    }
+  ]
+}

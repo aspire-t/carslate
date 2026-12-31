@@ -8,6 +8,7 @@
     "packages/*"
   ],
   "scripts": {
+    "sales:analyze": "node internal/sales/analyze.mjs",
     "validate": "node --import tsx packages/data/src/cli.ts validate",
     "coverage": "node --import tsx packages/data/src/cli.ts coverage",
     "test": "node --import tsx --test tests/*.test.ts",
