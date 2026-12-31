@@ -13,6 +13,29 @@ export {
 } from './compare.js';
 export { buildIndex, filterCars, type CarIndexItem, type CarFilter } from './query.js';
 export { GLOSSARY, type GlossaryEntry } from './glossary.js';
+export {
+  parseGuideParams,
+  toGuideParams,
+  filterGuideTrims,
+  prioritizedGroups,
+  type BudgetRange,
+  type GuideBodyType,
+  type GuideEnergyType,
+  type FocusArea,
+  type GuideFilters,
+} from './guide.js';
+export {
+  SHORTLIST_KEY,
+  SHORTLIST_MAX,
+  readShortlist,
+  addToShortlist,
+  removeFromShortlist,
+  clearShortlist,
+  type ShortlistStorage,
+  type AddShortlistResult,
+  type AddShortlistOutcome,
+} from './shortlist.js';
+export { buildChecklist, type ChecklistSection, type ChecklistTrim } from './checklist.js';
 
 import type { Dataset, LoadedSeries, LoadedTrim } from './types.js';
 
