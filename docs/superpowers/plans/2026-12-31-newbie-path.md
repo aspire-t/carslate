@@ -18,8 +18,9 @@
 - 销量数据只用于内部选品，不进入任何公开页面、API、MCP 或公开来源标注。
 - 纯静态、无后端、无账号、无手机号/线索/广告/UGC。
 - 预算区间为左闭右开：`15-20` 为 `15 <= price < 20`，`20-25` 为 `20 <= price < 25`，`25-30` 为 `25 <= price <= 30`。
-- 核心字段固定为 18 个：`price`、`level`、`bodyType`、`energyType`、`seats`、`year`、`length`、`width`、`height`、`wheelbase`、`batteryCapacity`、`batteryType`、`cltcRange`、`motorPower`、`zeroTo100`、`driveType`、`fastChargePower`、`heatPump`。
-- `coverage: core` 要求 18 个核心字段完整；`coverage: full` 要求 `FIELDS` 全部字段完整。
+- 核心字段固定为 17 个：`price`、`level`、`bodyType`、`energyType`、`seats`、`year`、`length`、`width`、`height`、`wheelbase`、`batteryCapacity`、`batteryType`、`cltcRange`、`motorPower`、`zeroTo100`、`driveType`、`heatPump`。
+- `coverage: core` 要求 17 个核心字段完整；`coverage: full` 要求 `FIELDS` 全部字段完整。
+- 不得用推导值、第三方媒体值或推测值补位；官方/工信部确实未公布的值不得编造，该车系保持 `coverage: core` 并在报告/提交中说明。
 - 每个数据修改后运行 `npm run validate`、`npm test`、`npm run typecheck`；网站改动后额外运行 `npm run build:web`。
 
 ## Review Focus
@@ -62,7 +63,7 @@
 - Modify: `packages/data/src/validate.ts`
 - Modify: `packages/data/src/index.ts`
 - Modify: `packages/data/src/cli.ts`
-- Modify: `data/series/*.yaml`（现有 5 个文件补 `coverage: full`）
+- Modify: `data/series/*.yaml`（现有 5 个文件先设 `coverage: core`，保留原有官网真实值，不补造扩展值）
 - Test: `tests/data.test.ts`
 
 **Interfaces:**
@@ -88,7 +89,7 @@ test('分层校验：core 缺扩展字段通过，full 缺任意字段报错', (
 });
 ```
 
-`coreSpecs()` 在测试内构造 18 个核心字段的合法值（参考现有 `fields.ts` 类型/枚举与范围），不含扩展字段。把原来“数据集恰好 5 车系 13 配置”和依赖整库精确条数的断言改为 `>=` 或基于固定测试夹具；保留真实数据集“无错误无警告、来源合法、必填齐全”断言。
+`coreSpecs()` 在测试内构造 17 个核心字段的合法值（参考现有 `fields.ts` 类型/枚举与范围），不含扩展字段。把原来“数据集恰好 5 车系 13 配置”和依赖整库精确条数的断言改为 `>=` 或基于固定测试夹具；保留真实数据集“无错误无警告、来源合法、必填齐全”断言。
 
 - [ ] **Step 2: 运行测试确认失败**
 
@@ -97,12 +98,12 @@ Expected: FAIL（`coverage` 相关校验未实现、核心字段函数不存在�
 
 - [ ] **Step 3: 实现类型与校验**
 
-在 `fields.ts` 给 18 个核心字段加 `core: true`，移除全部 `direction`/`required`；导出 `CORE_FIELD_KEYS` 与 `requiredFields(coverage)`。在 `validate.ts` 先校验 `s.coverage` 属于 `['core','full']`，再按 `requiredFields(s.coverage)` 检查缺失；类型/枚举/范围检查保持。`loader.ts` 透传 `coverage`。批量给现有 YAML 加 `coverage: full`。同步修正 `index.ts` 导出与 `compare.ts` 中因删除 `direction` 产生的编译错误（此步只删除“最优项”计算中对 `direction` 的依赖，完整去倾向化在 Task 2 完成）。
+在 `fields.ts` 给 17 个核心字段加 `core: true`，移除全部 `direction`/`required`；导出 `CORE_FIELD_KEYS` 与 `requiredFields(coverage)`。在 `validate.ts` 先校验 `s.coverage` 属于 `['core','full']`，再按 `requiredFields(s.coverage)` 检查缺失；类型/枚举/范围检查保持。`loader.ts` 透传 `coverage`。批量给现有 YAML 加 `coverage: core`（原有官网字段与来源保持不变，删除本任务新增的无官方依据的值与来源）。同步修正 `index.ts` 导出与 `compare.ts` 中因删除 `direction` 产生的编译错误（此步只删除“最优项”计算中对 `direction` 的依赖，完整去倾向化在 Task 2 完成）。
 
 - [ ] **Step 4: 运行校验与测试**
 
 Run: `npm run validate && npm test && npm run typecheck`
-Expected: 全部通过；现有 full 车系若缺扩展字段，按官网补充真实值（禁止编造），直到校验通过。
+Expected: 全部通过；现有 5 个车系以 `coverage: core` 通过，且数值全部来自原有官网/工信部来源。
 
 - [ ] **Step 5: 提交**
 
