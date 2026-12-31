@@ -1,5 +1,16 @@
 export * from './fields.js';
 export * from './types.js';
+export * from './review-types.js';
+export {
+  loadReviewDataset,
+  validateReviews,
+  buildSeriesReviewView,
+  findReviewerViews,
+  REVIEWERS_FILE,
+  REVIEWS_DIR,
+  REVIEW_DISCLAIMER,
+  REVIEW_USAGE,
+} from './reviews.js';
 export { loadDataset, loadSeriesFile, DATA_DIR, SERIES_DIR } from './loader.js';
 export { validateDataset, coverageReport, type ValidationIssue } from './validate.js';
 export {

@@ -1,16 +1,24 @@
 #!/usr/bin/env node
 import { loadDataset } from './loader.js';
+import { loadReviewDataset, validateReviews } from './reviews.js';
 import { validateDataset, coverageReport } from './validate.js';
 
 const cmd = process.argv[2] ?? 'validate';
 const dataset = loadDataset();
 
 if (cmd === 'validate') {
-  const issues = validateDataset(dataset.series);
+  const reviewData = loadReviewDataset();
+  const dataIssues = validateDataset(dataset.series);
+  const reviewIssues = validateReviews(reviewData, new Set(dataset.series.map((s) => s.slug)));
+  const issues = [...dataIssues, ...reviewIssues];
   const errors = issues.filter((i) => i.level === 'error');
   const warnings = issues.filter((i) => i.level === 'warning');
   for (const i of issues) console.log(`${i.level === 'error' ? 'ERROR' : 'WARN '} [${i.file}] ${i.message}`);
   console.log(`\n车系 ${dataset.series.length} 个，配置 ${dataset.trims.length} 个；错误 ${errors.length}，警告 ${warnings.length}。`);
+  const reviewCount = reviewData.seriesReviews.reduce((sum, sr) => sum + sr.reviews.length, 0);
+  const reviewErrors = reviewIssues.filter((i) => i.level === 'error').length;
+  const reviewWarnings = reviewIssues.filter((i) => i.level === 'warning').length;
+  console.log(`车评人 ${reviewData.reviewers.length} 位，评测 ${reviewCount} 条；错误 ${reviewErrors}，警告 ${reviewWarnings}。`);
   if (errors.length > 0) process.exit(1);
 } else if (cmd === 'coverage') {
   const rows = coverageReport(dataset);
