@@ -13,14 +13,19 @@ import {
   GROUP_LABELS,
   GLOSSARY,
   DATA_DIR,
+  loadReviewDataset,
+  validateReviews,
+  buildSeriesReviewView,
   type FieldGroup,
   type CompareResult,
   type LoadedSeries,
   type LoadedTrim,
   type Source,
   type Dataset,
+  type SeriesReviewView,
 } from '@carcompare/data';
 import { loadPopularPairs } from './popular.js';
+import { buildReviewIndex, renderReviewerViewsSection } from './reviews.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const WEB_ROOT = join(HERE, '..');
@@ -319,7 +324,12 @@ ${rows}
   });
 }
 
-function renderSeriesPage(series: LoadedSeries, dataset: Dataset, popularPairs: PopularPair[]): string {
+function renderSeriesPage(
+  series: LoadedSeries,
+  dataset: Dataset,
+  popularPairs: PopularPair[],
+  reviewView: SeriesReviewView
+): string {
   const trims = series.trims.map((t) => dataset.trims.find((d) => d.id === t.id)!);
   const prices = trims
     .map((t) => t.specs.price)
@@ -389,10 +399,15 @@ ${renderCompareTable(compareResult)}
     )
     .join('');
 
+  const reviewSection = renderReviewerViewsSection(reviewView);
+  const reviewMetaLink = reviewSection
+    ? `<a href="#reviewer-views">车评人怎么看</a>`
+    : '';
+
   const body = `<section class="hero">
   <h1>${esc(series.brand)} ${esc(series.series)} 参数配置与对比</h1>
   <p>${esc(series.brand)} ${esc(series.series)} 共 ${trims.length} 个在售配置，指导价 ${esc(priceRange)}。以下参数来自品牌官网与工信部公告，采集日期 ${esc(updated)}。</p>
-  <div class="meta"><span>${trims.length} 个配置</span><span>最近采集：${esc(updated)}</span></div>
+  <div class="meta"><span>${trims.length} 个配置</span><span>最近采集：${esc(updated)}</span>${reviewMetaLink}</div>
 </section>
 
 <div class="trim-cards">
@@ -401,7 +416,7 @@ ${cards}
 
 ${otherSeriesSection}${inSeriesCompare}
 
-<h2 class="section-title">参数来源</h2>
+${reviewSection ? `${reviewSection}\n\n` : ''}<h2 class="section-title">参数来源</h2>
 <section class="panel sources">
   <ul>${sourceList}</ul>
 </section>`;
@@ -730,7 +745,18 @@ async function main(): Promise<void> {
     process.exit(1);
   }
 
+  const reviewData = loadReviewDataset();
+  const reviewIssues = validateReviews(
+    reviewData,
+    new Set(dataset.series.map((s) => s.slug))
+  ).filter((i) => i.level === 'error');
+  if (reviewIssues.length > 0) {
+    console.error(`车评人观点校验失败，发现 ${reviewIssues.length} 个错误，请先运行 npm run validate`);
+    process.exit(1);
+  }
+
   const popularPairs = resolvePopularPairs(dataset);
+  const generatedAt = new Date().toISOString().slice(0, 10);
 
   rmSync(DIST, { recursive: true, force: true });
   mkdirSync(join(DIST, 'assets'), { recursive: true });
@@ -748,7 +774,13 @@ async function main(): Promise<void> {
 
   // 车系页
   for (const s of dataset.series) {
-    writeFile(join(DIST, 'series', `${s.slug}.html`), renderSeriesPage(s, dataset, popularPairs));
+    const seriesRef = { slug: s.slug, brand: s.brand, series: s.series };
+    const seriesReviews = reviewData.seriesReviews.find((sr) => sr.seriesSlug === s.slug);
+    const reviewView = buildSeriesReviewView(seriesRef, seriesReviews, reviewData.reviewers);
+    writeFile(
+      join(DIST, 'series', `${s.slug}.html`),
+      renderSeriesPage(s, dataset, popularPairs, reviewView)
+    );
     writeFile(
       join(DIST, 'api', 'series', `${s.slug}.json`),
       JSON.stringify(
@@ -764,11 +796,27 @@ async function main(): Promise<void> {
         2
       )
     );
+    writeFile(
+      join(DIST, 'api', 'reviews', `${s.slug}.json`),
+      JSON.stringify(reviewView, null, 2)
+    );
   }
+
+  writeFile(
+    join(DIST, 'api', 'reviews', 'index.json'),
+    JSON.stringify(
+      buildReviewIndex(
+        dataset.series.map((s) => ({ slug: s.slug, brand: s.brand, series: s.series })),
+        reviewData,
+        generatedAt
+      ),
+      null,
+      2
+    )
+  );
 
   // 精选对比页：只生成 data/popular-compares.json 中列出的对
   const trims = dataset.trims;
-  const generatedAt = new Date().toISOString().slice(0, 10);
   let compareCount = 0;
   for (const { a, b, slug } of popularPairs) {
     const result = compareTrims([a, b]);

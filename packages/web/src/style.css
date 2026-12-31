@@ -260,3 +260,18 @@ footer.site .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-conte
   .checklist { border-top: 1px solid #ccc; }
   .checklist-section ul { font-size: 11pt; }
 }
+
+.reviewer-views { margin-top: 28px; }
+.review-disclaimer { color: var(--muted); font-size: 13px; margin: 0 0 16px; }
+.review-dimension { margin: 18px 0; }
+.review-dimension h3 { font-size: 16px; margin: 0 0 10px; }
+.review-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.review-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+.review-meta { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; color: var(--muted); font-size: 12px; margin-bottom: 8px; }
+.review-reviewer { color: var(--text); font-weight: 600; }
+.review-timestamp { background: var(--accent-soft); color: var(--accent); border-radius: 5px; padding: 1px 6px; }
+.review-summary { margin: 0 0 10px; }
+.review-source { font-size: 13px; }
+@media (max-width: 640px) {
+  .review-cards { grid-template-columns: 1fr; }
+}

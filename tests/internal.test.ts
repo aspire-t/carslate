@@ -101,7 +101,7 @@ test('公开产物 packages/web/dist 不含 internal/ 或内部销量/媒体标�
   if (!existsSync(dist)) return; // 未构建时没有可扫描的产物
 
   const textExtensions = new Set(['.html', '.json', '.xml', '.js', '.css', '.txt', '.md', '.svg', '.map']);
-  const forbidden = ['internal/sales', 'dongchedi', 'autohome', 'top20-series-2026'];
+  const forbidden = ['internal/sales', 'top20-series-2026'];
   const leaks: string[] = [];
 
   const walk = (dir: string, relative: string) => {
@@ -123,6 +123,38 @@ test('公开产物 packages/web/dist 不含 internal/ 或内部销量/媒体标�
   };
   walk(dist, '');
   assert.deepEqual(leaks, [], `公开产物发现内部数据/来源泄漏: ${leaks.join('; ')}`);
+});
+
+test('参数 JSON 不得包含第三方车评平台来源', () => {
+  const dist = fileURLToPath(new URL('../packages/web/dist', import.meta.url));
+  if (!existsSync(dist)) return;
+
+  const tokens = ['dongchedi', 'autohome', 'autohome.com.cn', 'dongchedi.com'];
+  const leaks: string[] = [];
+  const checkFile = (full: string, rel: string) => {
+    const content = readFileSync(full, 'utf8').toLowerCase();
+    for (const token of tokens) {
+      if (content.includes(token)) leaks.push(`${rel} 包含 "${token}"`);
+    }
+  };
+  const walkJson = (dir: string, relative: string) => {
+    if (!existsSync(dir)) return;
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      const rel = `${relative}/${entry.name}`;
+      const full = join(dir, entry.name);
+      if (entry.isDirectory()) walkJson(full, rel);
+      else if (entry.name.endsWith('.json')) checkFile(full, rel);
+    }
+  };
+
+  for (const file of ['api/cars.json', 'api/trims.json']) {
+    const full = join(dist, file);
+    if (existsSync(full)) checkFile(full, file);
+  }
+  walkJson(join(dist, 'api', 'series'), 'api/series');
+  walkJson(join(dist, 'api', 'compare'), 'api/compare');
+
+  assert.deepEqual(leaks, [], `参数 JSON 发现第三方平台来源: ${leaks.join('; ')}`);
 });
 
 interface FetchRankModule {
