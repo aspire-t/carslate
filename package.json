@@ -16,6 +16,8 @@
     "build:mcp": "node --import tsx packages/mcp/src/build.ts",
     "build": "npm run build:web && npm run build:mcp",
     "dev:web": "node --import tsx packages/web/src/serve.ts",
+    "dev:assistant": "node --import tsx packages/assistant/src/server.ts",
+    "start:assistant": "node --import tsx packages/assistant/src/server.ts",
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
